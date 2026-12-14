@@ -125,7 +125,7 @@ read -r -p "Pubblicare? [s/N] " RISPOSTA
 [[ "$RISPOSTA" =~ ^[sS]$ ]] || { echo "Annullato."; exit 0; }
 
 # ---------- 3. Release su GitHub ----------
-echo "▸ Creazione della release $TAG…"
+echo "▸ Creazione della release ${TAG}…"
 gh release create "$TAG" "$DMG" "$PKG" \
     --repo "$APP_REPO" --title "Finder SSH $VERSION" --notes "$NOTE"
 
@@ -138,7 +138,7 @@ if [ "$REMOTE_SHA" != "$SHA256" ]; then
 fi
 
 # ---------- 4. Aggiornamento del tap ----------
-echo "▸ Aggiornamento di Casks/$CASK_NAME.rb in $TAP_REPO…"
+echo "▸ Aggiornamento di Casks/${CASK_NAME}.rb in ${TAP_REPO}…"
 CASK_PATH="Casks/$CASK_NAME.rb"
 EXISTING_SHA=$(gh api "repos/$TAP_REPO/contents/$CASK_PATH" --jq .sha 2>/dev/null || true)
 ARGS=(-X PUT "repos/$TAP_REPO/contents/$CASK_PATH"
