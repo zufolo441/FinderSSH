@@ -93,7 +93,7 @@ cask "$CASK_NAME" do
   desc "Browse remote file systems over SSH/SFTP like in the Finder"
   homepage "https://github.com/$APP_REPO"
 
-  depends_on macos: ">= $MACOS_SYM"
+  depends_on macos: $MACOS_SYM
 
   app "FinderSSH.app"
 
