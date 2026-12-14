@@ -46,15 +46,15 @@ final class Transfer: ObservableObject, Identifiable {
         case .running:
             if let totalBytes {
                 let total = ByteCountFormatter.string(fromByteCount: Int64(clamping: totalBytes), countStyle: .file)
-                return "\(done) di \(total)"
+                return String(localized: "\(done) di \(total)")
             }
-            return direction == .download ? "\(done) scaricati" : "\(done) caricati"
+            return direction == .download ? String(localized: "\(done) scaricati") : String(localized: "\(done) caricati")
         case .completed:
-            return direction == .download ? "Scaricato – \(done)" : "Caricato – \(done)"
+            return direction == .download ? String(localized: "Scaricato – \(done)") : String(localized: "Caricato – \(done)")
         case .failed(let message):
-            return "Errore: \(message)"
+            return String(localized: "Errore: \(message)")
         case .cancelled:
-            return "Annullato"
+            return String(localized: "Annullato")
         }
     }
 

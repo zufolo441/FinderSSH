@@ -2,15 +2,15 @@ import SwiftUI
 
 /// Foglio generico con un campo di testo (nuova cartella, rinomina, vai alla cartella).
 struct TextPromptView: View {
-    let title: String
-    let message: String?
-    let confirmTitle: String
+    let title: LocalizedStringKey
+    let message: LocalizedStringKey?
+    let confirmTitle: LocalizedStringKey
     let onConfirm: (String) -> Void
 
     @State private var text: String
     @Environment(\.dismiss) private var dismiss
 
-    init(title: String, message: String?, initialText: String, confirmTitle: String,
+    init(title: LocalizedStringKey, message: LocalizedStringKey?, initialText: String, confirmTitle: LocalizedStringKey,
          onConfirm: @escaping (String) -> Void) {
         self.title = title
         self.message = message
@@ -66,10 +66,14 @@ struct PasswordPromptView: View {
                     .font(.system(size: 34))
                     .foregroundStyle(Color.accentColor)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(prompt.kind == .password
-                         ? "Inserisci la password per “\(prompt.profile.endpointDescription)”"
-                         : "Inserisci la passphrase della chiave")
-                        .font(.headline)
+                    Group {
+                        if prompt.kind == .password {
+                            Text("Inserisci la password per “\(prompt.profile.endpointDescription)”")
+                        } else {
+                            Text("Inserisci la passphrase della chiave")
+                        }
+                    }
+                    .font(.headline)
                     if prompt.kind == .passphrase {
                         Text(prompt.profile.privateKeyPath)
                             .font(.caption.monospaced())
@@ -82,7 +86,8 @@ struct PasswordPromptView: View {
                     }
                 }
             }
-            SecureField(prompt.kind == .password ? "Password" : "Passphrase", text: $secret)
+            SecureField(prompt.kind == .password ? LocalizedStringKey("Password") : LocalizedStringKey("Passphrase"),
+                        text: $secret)
                 .textFieldStyle(.roundedBorder)
                 .onSubmit(submit)
             Toggle("Ricorda nel Portachiavi", isOn: $remember)

@@ -109,8 +109,8 @@ struct ConnectionsManagerView: View {
             Button("Importa da ~/.ssh/config") {
                 let added = store.importSSHConfig()
                 importMessage = added == 0
-                    ? "Nessun nuovo host trovato in ~/.ssh/config."
-                    : "Aggiunte \(added) connessioni."
+                    ? String(localized: "Nessun nuovo host trovato in ~/.ssh/config.")
+                    : String(localized: "Aggiunte \(added) connessioni.")
                 if selectedID == nil { selectedID = store.profiles.first?.id }
             }
             Spacer()
@@ -139,7 +139,7 @@ private struct ConnectionEditor: View {
     var body: some View {
         Form {
             Section {
-                TextField("Nome", text: $profile.name, prompt: Text(profile.trimmedHost.isEmpty ? "Il mio server" : profile.trimmedHost))
+                TextField("Nome", text: $profile.name, prompt: Text(profile.trimmedHost.isEmpty ? String(localized: "Il mio server") : profile.trimmedHost))
             }
 
             Section("Server") {
@@ -168,7 +168,7 @@ private struct ConnectionEditor: View {
                         }
                     }
                     SecureField("Passphrase", text: $passphrase, prompt: Text("Nessuna"))
-                    Text("Supportate chiavi Ed25519 e RSA in formato OpenSSH. La passphrase viene salvata nel Portachiavi.")
+                    Text("Supportate chiavi Ed25519, ECDSA e RSA in formato OpenSSH. La passphrase viene salvata nel Portachiavi.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -224,8 +224,8 @@ private struct ConnectionEditor: View {
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
         panel.showsHiddenFiles = true
-        panel.prompt = "Scegli"
-        panel.message = "Scegli il file della chiave privata (es. ~/.ssh/id_ed25519)"
+        panel.prompt = String(localized: "Scegli")
+        panel.message = String(localized: "Scegli il file della chiave privata (es. ~/.ssh/id_ed25519)")
         panel.directoryURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".ssh")
         if panel.runModal() == .OK, let url = panel.url {
             profile.privateKeyPath = (url.path as NSString).abbreviatingWithTildeInPath

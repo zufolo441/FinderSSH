@@ -23,7 +23,7 @@ struct InspectorView: View {
         }
     }
 
-    private func placeholder(_ text: String) -> some View {
+    private func placeholder(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity)
@@ -46,19 +46,19 @@ struct InspectorView: View {
         }
         Divider()
         InfoSection(title: "Generali") {
-            InfoRow(label: "Tipo", value: item.kindDescription)
+            InfoRow(label: "Tipo:", value: item.kindDescription)
             if !item.isDirectory, let size = item.size {
-                InfoRow(label: "Dimensione",
-                        value: "\(item.sizeDescription) (\(size.formatted()) byte)")
+                InfoRow(label: "Dimensione:",
+                        value: String(localized: "\(item.sizeDescription) (\(size.formatted()) byte)"))
             }
-            InfoRow(label: "Posizione", value: RemoteItem.parent(of: item.path))
-            InfoRow(label: "Modificato", value: Formatters.fullDate(item.modified))
-            InfoRow(label: "Ultimo accesso", value: Formatters.fullDate(item.accessed))
+            InfoRow(label: "Posizione:", value: RemoteItem.parent(of: item.path))
+            InfoRow(label: "Modificato:", value: Formatters.fullDate(item.modified))
+            InfoRow(label: "Ultimo accesso:", value: Formatters.fullDate(item.accessed))
         }
         InfoSection(title: "Condivisione e permessi") {
-            InfoRow(label: "Proprietario", value: item.owner)
-            InfoRow(label: "Gruppo", value: item.group)
-            InfoRow(label: "Permessi", value: "\(item.permissionsString)  (\(item.octalPermissions))", monospaced: true)
+            InfoRow(label: "Proprietario:", value: item.owner)
+            InfoRow(label: "Gruppo:", value: item.group)
+            InfoRow(label: "Permessi:", value: "\(item.permissionsString)  (\(item.octalPermissions))", monospaced: true)
             PermissionGrid(mode: item.permissions)
         }
         InfoSection(title: "Percorso completo") {
@@ -85,9 +85,9 @@ struct InspectorView: View {
             .font(.headline)
         Divider()
         InfoSection(title: "Generali") {
-            InfoRow(label: "Cartelle", value: "\(items.count - files.count)")
-            InfoRow(label: "File", value: "\(files.count)")
-            InfoRow(label: "Dimensione file",
+            InfoRow(label: "Cartelle:", value: "\(items.count - files.count)")
+            InfoRow(label: "File:", value: "\(files.count)")
+            InfoRow(label: "Dimensione file:",
                     value: ByteCountFormatter.string(fromByteCount: Int64(clamping: total), countStyle: .file))
         }
     }
@@ -107,10 +107,10 @@ struct InspectorView: View {
         }
         Divider()
         InfoSection(title: "Cartella corrente") {
-            InfoRow(label: "Percorso", value: model.currentPath, monospaced: true)
-            InfoRow(label: "Elementi", value: "\(model.items.count)")
+            InfoRow(label: "Percorso:", value: model.currentPath, monospaced: true)
+            InfoRow(label: "Elementi:", value: "\(model.items.count)")
             let size = model.items.filter { !$0.isDirectory }.compactMap(\.size).reduce(0, +)
-            InfoRow(label: "File (totale)",
+            InfoRow(label: "File (totale):",
                     value: ByteCountFormatter.string(fromByteCount: Int64(clamping: size), countStyle: .file))
         }
         Text("Seleziona un elemento per vederne le informazioni.")
@@ -120,7 +120,7 @@ struct InspectorView: View {
 }
 
 private struct InfoSection<Content: View>: View {
-    let title: String
+    let title: LocalizedStringKey
     @ViewBuilder let content: Content
 
     var body: some View {
@@ -134,13 +134,13 @@ private struct InfoSection<Content: View>: View {
 }
 
 private struct InfoRow: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: String
     var monospaced = false
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            Text(label + ":")
+            Text(label)
                 .foregroundStyle(.secondary)
                 .frame(width: 96, alignment: .trailing)
             Text(value)
@@ -174,7 +174,7 @@ private struct PermissionGrid: View {
         }
     }
 
-    private func row(_ title: String, shift: UInt32) -> some View {
+    private func row(_ title: LocalizedStringKey, shift: UInt32) -> some View {
         GridRow {
             Text(title).foregroundStyle(.secondary)
             check(mode! & (0o4 << shift) != 0)

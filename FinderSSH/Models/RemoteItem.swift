@@ -85,15 +85,15 @@ struct RemoteItem: Identifiable, Hashable, Sendable {
     static func describeKind(name: String, kind: Kind, isDirectory: Bool) -> String {
         switch kind {
         case .directory:
-            return "Cartella"
+            return String(localized: "Cartella")
         case .symlink:
-            return isDirectory ? "Alias di cartella" : "Alias"
+            return isDirectory ? String(localized: "Alias di cartella") : String(localized: "Alias")
         case .other:
-            return "Elemento speciale"
+            return String(localized: "Elemento speciale")
         case .file:
             let ext = (name as NSString).pathExtension
-            if ext.isEmpty { return "Documento" }
-            return UTType(filenameExtension: ext)?.localizedDescription?.capitalizedFirst ?? "Documento"
+            if ext.isEmpty { return String(localized: "Documento") }
+            return UTType(filenameExtension: ext)?.localizedDescription?.capitalizedFirst ?? String(localized: "Documento")
         }
     }
 

@@ -65,7 +65,7 @@ private struct SheetContent: View {
             TextPromptView(
                 title: "Nuova cartella",
                 message: "Crea una cartella in \(model.currentPath)",
-                initialText: "cartella senza titolo",
+                initialText: String(localized: "cartella senza titolo"),
                 confirmTitle: "Crea"
             ) { model.createFolder(named: $0) }
         case .rename(let item):
@@ -149,42 +149,42 @@ private struct BrowserAlerts: ViewModifier {
 
     private var hostKeyTitle: String {
         guard let prompt = model.hostKeyPrompt else { return "" }
-        if case .changed = prompt.check { return "ATTENZIONE: la chiave del server è cambiata!" }
-        return "Server sconosciuto"
+        if case .changed = prompt.check { return String(localized: "ATTENZIONE: la chiave del server è cambiata!") }
+        return String(localized: "Server sconosciuto")
     }
 
     private func hostKeyMessage(_ prompt: BrowserModel.HostKeyPrompt) -> String {
         let info = prompt.info
         switch prompt.check {
         case .unknown:
-            return """
+            return String(localized: """
             Non è possibile verificare l'autenticità di \(info.endpoint).
 
             Impronta della chiave \(info.keyType):
             \(info.fingerprint)
 
             Vuoi considerarlo affidabile e connetterti?
-            """
+            """)
         case .changed(let previous):
-            return """
+            return String(localized: """
             La chiave presentata da \(info.endpoint) è diversa da quella memorizzata. \
             Potrebbe trattarsi di un attacco (man-in-the-middle) oppure il server è stato reinstallato.
 
             Chiave memorizzata: \(previous)
             Nuova chiave \(info.keyType): \(info.fingerprint)
-            """
+            """)
         }
     }
 
     private var deleteTitle: String {
         let c = model.deleteCandidates
-        if c.count == 1 { return "Vuoi eliminare “\(c[0].name)”?" }
-        return "Vuoi eliminare \(c.count) elementi?"
+        if c.count == 1 { return String(localized: "Vuoi eliminare “\(c[0].name)”?") }
+        return String(localized: "Vuoi eliminare \(c.count) elementi?")
     }
 
     private var conflictTitle: String {
         guard let c = model.uploadConflict else { return "" }
-        if c.conflicting.count == 1 { return "Esiste già un elemento chiamato “\(c.conflicting[0])”." }
-        return "\(c.conflicting.count) elementi esistono già in questa cartella."
+        if c.conflicting.count == 1 { return String(localized: "Esiste già un elemento chiamato “\(c.conflicting[0])”.") }
+        return String(localized: "\(c.conflicting.count) elementi esistono già in questa cartella.")
     }
 }

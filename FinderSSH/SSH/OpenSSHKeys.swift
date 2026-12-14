@@ -27,20 +27,20 @@ enum OpenSSHKeyParser {
         guard key.hasPrefix("-----BEGIN OPENSSH PRIVATE KEY-----") else {
             if key.hasPrefix("-----BEGIN") {
                 throw SessionError.unsupportedKey(
-                    "La chiave è in un formato vecchio (PEM). Convertila nel formato OpenSSH con:\nssh-keygen -p -f \(path)")
+                    String(localized: "La chiave è in un formato vecchio (PEM). Convertila nel formato OpenSSH con:\nssh-keygen -p -f \(path)"))
             }
-            throw SessionError.unsupportedKey("Il file \(path) non sembra una chiave privata OpenSSH.")
+            throw SessionError.unsupportedKey(String(localized: "Il file \(path) non sembra una chiave privata OpenSSH."))
         }
         do {
             return try parse(key, passphrase: passphrase)
         } catch let error as SessionError {
             throw error
         } catch ParseError.unsupportedCipher(let cipher) {
-            throw SessionError.unsupportedKey("Cifratura della chiave non supportata (\(cipher)).")
+            throw SessionError.unsupportedKey(String(localized: "Cifratura della chiave non supportata (\(cipher))."))
         } catch ParseError.unsupportedKeyType(let type) {
-            throw SessionError.unsupportedKey("Tipo di chiave non supportato (\(type)). Usa Ed25519, ECDSA o RSA.")
+            throw SessionError.unsupportedKey(String(localized: "Tipo di chiave non supportato (\(type)). Usa Ed25519, ECDSA o RSA."))
         } catch {
-            throw SessionError.unsupportedKey("Chiave privata non valida o danneggiata.")
+            throw SessionError.unsupportedKey(String(localized: "Chiave privata non valida o danneggiata."))
         }
     }
 

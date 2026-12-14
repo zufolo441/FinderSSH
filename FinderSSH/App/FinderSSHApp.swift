@@ -68,7 +68,8 @@ struct BrowserCommands: Commands {
             Button("Come elenco") { model?.viewMode = .list }
                 .keyboardShortcut("2", modifiers: .command)
             Divider()
-            Button(model?.showHidden == true ? "Nascondi file nascosti" : "Mostra file nascosti") {
+            Button(model?.showHidden == true ? LocalizedStringKey("Nascondi file nascosti")
+                                              : LocalizedStringKey("Mostra file nascosti")) {
                 model?.showHidden.toggle()
             }
             .keyboardShortcut(".", modifiers: [.command, .shift])

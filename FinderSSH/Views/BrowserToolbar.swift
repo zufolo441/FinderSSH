@@ -166,7 +166,8 @@ struct ActionMenuItems: View {
             Button("Ottieni informazioni") { model.showInspector = true }
             Button("Copia percorso") { model.copyPathOfSelection() }
                 .disabled(!model.isConnected)
-            Button(model.isBookmarked(model.currentPath) ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti") {
+            Button(model.isBookmarked(model.currentPath) ? LocalizedStringKey("Rimuovi dai preferiti")
+                                                         : LocalizedStringKey("Aggiungi ai preferiti")) {
                 model.toggleBookmarkForCurrentFolder()
             }
             .disabled(!model.isConnected)

@@ -12,15 +12,15 @@ enum SessionError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .keyFileUnreadable(let path):
-            return "Impossibile leggere la chiave privata in \(path)."
+            return String(localized: "Impossibile leggere la chiave privata in \(path).")
         case .passphraseRequired:
-            return "La chiave privata è protetta da una passphrase."
+            return String(localized: "La chiave privata è protetta da una passphrase.")
         case .wrongPassphrase:
-            return "La passphrase della chiave non è corretta."
+            return String(localized: "La passphrase della chiave non è corretta.")
         case .unsupportedKey(let reason):
             return reason
         case .sftpUnavailable:
-            return "Il server non offre il sottosistema SFTP (necessario per sfogliare i file)."
+            return String(localized: "Il server non offre il sottosistema SFTP (necessario per sfogliare i file).")
         }
     }
 }
@@ -339,10 +339,10 @@ enum ErrorText {
             return e.localizedDescription
         }
         if error is HostKeyRejected {
-            return "Connessione annullata: la chiave del server non è stata accettata."
+            return String(localized: "Connessione annullata: la chiave del server non è stata accettata.")
         }
         if isAuthenticationFailure(error) {
-            return "Autenticazione non riuscita: controlla nome utente, password o chiave."
+            return String(localized: "Autenticazione non riuscita: controlla nome utente, password o chiave.")
         }
         if let status = error as? SFTPMessage.Status {
             return describe(status)
@@ -352,13 +352,13 @@ enum ErrorText {
             case .errorStatus(let status):
                 return describe(status)
             case .connectionClosed:
-                return "Connessione al server chiusa."
+                return String(localized: "Connessione al server chiusa.")
             default:
-                return "Errore SFTP (\(e))."
+                return String(localized: "Errore SFTP (\(String(describing: e))).")
             }
         }
         if error is CancellationError {
-            return "Operazione annullata."
+            return String(localized: "Operazione annullata.")
         }
         if let e = error as? LocalizedError, let d = e.errorDescription {
             return d
@@ -372,13 +372,13 @@ enum ErrorText {
 
     private static func describe(_ status: SFTPMessage.Status) -> String {
         switch status.errorCode {
-        case .noSuchFile: return "Il file o la cartella non esiste."
-        case .permissionDenied: return "Non hai i permessi necessari."
-        case .eof: return "Fine del file inattesa."
-        case .unsupportedOperation: return "Operazione non supportata dal server."
-        case .noConnection, .connectionLost: return "Connessione al server persa."
+        case .noSuchFile: return String(localized: "Il file o la cartella non esiste.")
+        case .permissionDenied: return String(localized: "Non hai i permessi necessari.")
+        case .eof: return String(localized: "Fine del file inattesa.")
+        case .unsupportedOperation: return String(localized: "Operazione non supportata dal server.")
+        case .noConnection, .connectionLost: return String(localized: "Connessione al server persa.")
         default:
-            return status.message.isEmpty ? "Operazione non riuscita sul server." : status.message
+            return status.message.isEmpty ? String(localized: "Operazione non riuscita sul server.") : status.message
         }
     }
 

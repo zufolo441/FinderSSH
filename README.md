@@ -1,5 +1,7 @@
 # Finder SSH
 
+🇮🇹 Italiano · [🇬🇧 English](README.en.md)
+
 App macOS nativa (SwiftUI) per sfogliare file system remoti via SSH/SFTP con l'aspetto del Finder.
 
 ## Avvio
@@ -23,6 +25,7 @@ App macOS nativa (SwiftUI) per sfogliare file system remoti via SSH/SFTP con l'a
   (archivio in `~/Library/Application Support/FinderSSH/known_hosts.json`).
 - Importazione degli host da `~/.ssh/config`.
 - "Apri shell SSH nel Terminale" (menu Server).
+- Interfaccia in italiano e inglese: la lingua segue le impostazioni di sistema.
 
 ## Scorciatoie
 
@@ -38,6 +41,21 @@ App macOS nativa (SwiftUI) per sfogliare file system remoti via SSH/SFTP con l'a
 | File nascosti | ⇧⌘. |
 | Aggiorna | ⌘R |
 
+## Distribuzione
+
+```
+./scripts/crea-distribuzione.sh
+```
+
+Crea `dist/FinderSSH-<versione>.dmg` e `dist/FinderSSH-<versione>.pkg` (app Universal, Apple Silicon e Intel).
+Per la firma Developer ID e la notarizzazione vedi le istruzioni in cima allo script.
+
+## Traduzioni
+
+I testi sono nel String Catalog `FinderSSH/Localizable.xcstrings` (lingua di partenza: italiano).
+Le nuove stringhe compaiono nel catalogo dopo una compilazione in Xcode, dove si possono tradurre.
+Per aggiungere una lingua: in Xcode, progetto › Info › Localizations › **+**.
+
 ## Struttura
 
 - `FinderSSH/App` – avvio dell'app, menu, `BrowserModel` (stato della finestra).
@@ -51,3 +69,7 @@ App macOS nativa (SwiftUI) per sfogliare file system remoti via SSH/SFTP con l'a
 - Non legge `~/.ssh/known_hosts` né usa `ssh-agent`: le chiavi vanno indicate come file.
 - L'autenticazione "keyboard-interactive" (es. OTP/2FA) non è supportata, solo password e chiavi.
 - I file aperti con doppio clic sono copie temporanee: le modifiche non vengono ricaricate sul server.
+
+## Licenza
+
+MIT – vedi [LICENSE](LICENSE).

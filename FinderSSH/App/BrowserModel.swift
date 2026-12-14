@@ -158,8 +158,8 @@ final class BrowserModel: ObservableObject {
             return
         }
         guard profile.isValid else {
-            errorAlert = ErrorAlert(title: "Connessione incompleta",
-                                    message: "Indica almeno server, porta e nome utente.")
+            errorAlert = ErrorAlert(title: String(localized: "Connessione incompleta"),
+                                    message: String(localized: "Indica almeno server, porta e nome utente."))
             return
         }
         disconnect()
@@ -241,7 +241,7 @@ final class BrowserModel: ObservableObject {
             case .wrongPassphrase:
                 Keychain.delete(profile.passphraseAccount)
                 activeSheet = .password(PasswordPrompt(profile: profile, kind: .passphrase,
-                                                       errorMessage: "Passphrase errata, riprova."))
+                                                       errorMessage: String(localized: "Passphrase errata, riprova.")))
                 return
             default:
                 break
@@ -249,24 +249,24 @@ final class BrowserModel: ObservableObject {
         }
         if ErrorText.isAuthenticationFailure(error), profile.auth == .password {
             activeSheet = .password(PasswordPrompt(profile: profile, kind: .password,
-                                                   errorMessage: "Password errata o accesso negato, riprova."))
+                                                   errorMessage: String(localized: "Password errata o accesso negato, riprova.")))
             return
         }
         if error is HostKeyRejected { return }
 
         var message = ErrorText.describe(error)
         if !(error is SessionError) && !ErrorText.isAuthenticationFailure(error) {
-            message = "Impossibile connettersi a \(profile.trimmedHost):\(profile.port).\n\n\(message)"
+            message = String(localized: "Impossibile connettersi a \(profile.trimmedHost):\(profile.port).\n\n\(message)")
         }
-        errorAlert = ErrorAlert(title: "Connessione non riuscita", message: message)
+        errorAlert = ErrorAlert(title: String(localized: "Connessione non riuscita"), message: message)
     }
 
     private func handleRemoteDisconnect(_ closed: SFTPSession) {
         guard session === closed, connectionState == .connected else { return }
         let name = profile?.displayName ?? "server"
         disconnect()
-        errorAlert = ErrorAlert(title: "Connessione interrotta",
-                                message: "La connessione con \(name) è stata chiusa.")
+        errorAlert = ErrorAlert(title: String(localized: "Connessione interrotta"),
+                                message: String(localized: "La connessione con \(name) è stata chiusa."))
     }
 
     func disconnect() {
@@ -381,7 +381,7 @@ final class BrowserModel: ObservableObject {
             return true
         } catch {
             guard token == loadToken else { return false }
-            errorAlert = ErrorAlert(title: "Impossibile aprire “\((path as NSString).lastPathComponent)”",
+            errorAlert = ErrorAlert(title: String(localized: "Impossibile aprire “\((path as NSString).lastPathComponent)”"),
                                     message: ErrorText.describe(error))
             return false
         }
@@ -482,8 +482,8 @@ final class BrowserModel: ObservableObject {
         panel.canChooseDirectories = true
         panel.canChooseFiles = false
         panel.canCreateDirectories = true
-        panel.prompt = "Scarica qui"
-        panel.message = "Scegli dove salvare gli elementi selezionati"
+        panel.prompt = String(localized: "Scarica qui")
+        panel.message = String(localized: "Scegli dove salvare gli elementi selezionati")
         panel.directoryURL = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
         if panel.runModal() == .OK, let url = panel.url {
             downloadSelection(to: url)
@@ -545,8 +545,8 @@ final class BrowserModel: ObservableObject {
         panel.canChooseFiles = true
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = true
-        panel.prompt = "Carica"
-        panel.message = "Scegli i file o le cartelle da caricare in \(currentPath)"
+        panel.prompt = String(localized: "Carica")
+        panel.message = String(localized: "Scegli i file o le cartelle da caricare in \(currentPath)")
         if panel.runModal() == .OK {
             upload(panel.urls)
         }
@@ -609,7 +609,7 @@ final class BrowserModel: ObservableObject {
             }
         }
         guard let session else {
-            transfer.status = .failed("Non connesso")
+            transfer.status = .failed(String(localized: "Non connesso"))
             return transfer
         }
         transfer.task = Task {
@@ -624,7 +624,7 @@ final class BrowserModel: ObservableObject {
                 } else {
                     transfer.status = .failed(ErrorText.describe(error))
                     if !transfer.isVisible {
-                        errorAlert = ErrorAlert(title: "Impossibile aprire “\(name)”",
+                        errorAlert = ErrorAlert(title: String(localized: "Impossibile aprire “\(name)”"),
                                                 message: ErrorText.describe(error))
                     }
                 }
@@ -651,7 +651,7 @@ final class BrowserModel: ObservableObject {
         let name = rawName.trimmingCharacters(in: .whitespaces)
         guard let session, !name.isEmpty else { return }
         guard !name.contains("/") else {
-            errorAlert = ErrorAlert(title: "Nome non valido", message: "Il nome non può contenere “/”.")
+            errorAlert = ErrorAlert(title: String(localized: "Nome non valido"), message: String(localized: "Il nome non può contenere “/”."))
             return
         }
         let path = RemoteItem.join(currentPath, name)
@@ -662,7 +662,7 @@ final class BrowserModel: ObservableObject {
                     selection = [path]
                 }
             } catch {
-                errorAlert = ErrorAlert(title: "Impossibile creare la cartella “\(name)”",
+                errorAlert = ErrorAlert(title: String(localized: "Impossibile creare la cartella “\(name)”"),
                                         message: ErrorText.describe(error))
             }
         }
@@ -677,12 +677,12 @@ final class BrowserModel: ObservableObject {
         let name = rawName.trimmingCharacters(in: .whitespaces)
         guard let session, !name.isEmpty, name != item.name else { return }
         guard !name.contains("/") else {
-            errorAlert = ErrorAlert(title: "Nome non valido", message: "Il nome non può contenere “/”.")
+            errorAlert = ErrorAlert(title: String(localized: "Nome non valido"), message: String(localized: "Il nome non può contenere “/”."))
             return
         }
         if items.contains(where: { $0.name == name }) {
-            errorAlert = ErrorAlert(title: "Il nome “\(name)” è già in uso",
-                                    message: "Scegli un nome diverso.")
+            errorAlert = ErrorAlert(title: String(localized: "Il nome “\(name)” è già in uso"),
+                                    message: String(localized: "Scegli un nome diverso."))
             return
         }
         let newPath = RemoteItem.join(RemoteItem.parent(of: item.path), name)
@@ -693,7 +693,7 @@ final class BrowserModel: ObservableObject {
                     selection = [newPath]
                 }
             } catch {
-                errorAlert = ErrorAlert(title: "Impossibile rinominare “\(item.name)”",
+                errorAlert = ErrorAlert(title: String(localized: "Impossibile rinominare “\(item.name)”"),
                                         message: ErrorText.describe(error))
             }
         }
@@ -721,7 +721,7 @@ final class BrowserModel: ObservableObject {
             }
             await load(currentPath, history: .none)
             if !failures.isEmpty {
-                errorAlert = ErrorAlert(title: "Alcuni elementi non sono stati eliminati",
+                errorAlert = ErrorAlert(title: String(localized: "Alcuni elementi non sono stati eliminati"),
                                         message: failures.joined(separator: "\n"))
             }
         }

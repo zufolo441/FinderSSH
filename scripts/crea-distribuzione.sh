@@ -9,6 +9,17 @@
 #   NOTARY_PROFILE="profilo-creato-con-notarytool"   (xcrun notarytool store-credentials)
 set -euo pipefail
 
+# Se xcode-select punta ai soli Command Line Tools, usa l'Xcode installato in /Applications.
+if [ -z "${DEVELOPER_DIR:-}" ] && ! xcodebuild -version >/dev/null 2>&1; then
+    XCODE_APP=$(ls -d /Applications/Xcode*.app 2>/dev/null | sort -V | tail -1)
+    if [ -z "$XCODE_APP" ]; then
+        echo "Xcode non trovato in /Applications." >&2
+        exit 1
+    fi
+    export DEVELOPER_DIR="$XCODE_APP/Contents/Developer"
+    echo "▸ Uso $XCODE_APP"
+fi
+
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
 BUILD="$ROOT/build"
@@ -49,7 +60,7 @@ pkgbuild --analyze --root "$PKGROOT" "$COMPONENTS" >/dev/null
 # Evita che l'installer "sposti" l'aggiornamento su altre copie dell'app (es. quella di Xcode).
 /usr/libexec/PlistBuddy -c "Add :0:BundleIsRelocatable bool false" "$COMPONENTS"
 pkgbuild --root "$PKGROOT" --component-plist "$COMPONENTS" \
-    --identifier "local.FinderSSH.pkg" --version "$VERSION" --install-location / \
+    --identifier "eu.zacware.FinderSSH.pkg" --version "$VERSION" --install-location / \
     ${DEVELOPER_ID_INSTALLER:+--sign "$DEVELOPER_ID_INSTALLER" --timestamp} \
     "$PKG" >/dev/null
 

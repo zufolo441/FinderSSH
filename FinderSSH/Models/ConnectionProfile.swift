@@ -9,8 +9,8 @@ enum AuthMethod: String, Codable, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .password: return "Password"
-        case .privateKey: return "Chiave SSH"
+        case .password: return String(localized: "Password")
+        case .privateKey: return String(localized: "Chiave SSH")
         }
     }
 }
@@ -49,7 +49,7 @@ struct ConnectionProfile: Codable, Identifiable, Hashable {
     var displayName: String {
         let n = name.trimmingCharacters(in: .whitespacesAndNewlines)
         if !n.isEmpty { return n }
-        if trimmedHost.isEmpty { return "Nuova connessione" }
+        if trimmedHost.isEmpty { return String(localized: "Nuova connessione") }
         return trimmedHost
     }
 

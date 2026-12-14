@@ -35,7 +35,7 @@ struct BrowserDetailView: View {
             folderContent
                 .overlay {
                     if model.displayedItems.isEmpty && !model.isLoading {
-                        Text(model.searchText.isEmpty ? "Cartella vuota" : "Nessun risultato")
+                        Text(model.searchText.isEmpty ? LocalizedStringKey("Cartella vuota") : LocalizedStringKey("Nessun risultato"))
                             .font(.title3)
                             .foregroundStyle(.tertiary)
                             .allowsHitTesting(false)
@@ -295,7 +295,8 @@ struct ItemContextMenu: View {
                 model.copyPathOfSelection()
             }
             if let single, single.isDirectory {
-                Button(model.isBookmarked(single.path) ? "Rimuovi dai preferiti" : "Aggiungi ai preferiti") {
+                Button(model.isBookmarked(single.path) ? LocalizedStringKey("Rimuovi dai preferiti")
+                                                       : LocalizedStringKey("Aggiungi ai preferiti")) {
                     model.selection = ids
                     model.toggleBookmarkForCurrentFolder()
                 }
@@ -366,9 +367,13 @@ struct StatusBarView: View {
         let selected = model.selection.count
         HStack {
             Spacer()
-            Text(selected > 0
-                 ? "\(selected) di \(total) selezionati"
-                 : (total == 1 ? "1 elemento" : "\(total) elementi"))
+            if selected > 0 {
+                Text("\(selected) di \(total) selezionati")
+            } else if total == 1 {
+                Text("1 elemento")
+            } else {
+                Text("\(total) elementi")
+            }
             Spacer()
         }
         .font(.system(size: 11))
@@ -480,8 +485,8 @@ enum Formatters {
         guard let date else { return "--" }
         let calendar = Calendar.current
         let time = date.formatted(date: .omitted, time: .shortened)
-        if calendar.isDateInToday(date) { return "Oggi, \(time)" }
-        if calendar.isDateInYesterday(date) { return "Ieri, \(time)" }
+        if calendar.isDateInToday(date) { return String(localized: "Oggi, \(time)") }
+        if calendar.isDateInYesterday(date) { return String(localized: "Ieri, \(time)") }
         return date.formatted(date: .abbreviated, time: .shortened)
     }
 

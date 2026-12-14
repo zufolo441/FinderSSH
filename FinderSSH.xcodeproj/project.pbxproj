@@ -105,6 +105,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				it,
+				en,
 				Base,
 			);
 			mainGroup = AA0000000000000000000001;
@@ -214,7 +215,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.10.1;
-				PRODUCT_BUNDLE_IDENTIFIER = local.FinderSSH;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.zacware.FinderSSH;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "FinderSSH/CBcrypt/FinderSSH-Bridging-Header.h";
@@ -244,7 +245,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.10.1;
-				PRODUCT_BUNDLE_IDENTIFIER = local.FinderSSH;
+				PRODUCT_BUNDLE_IDENTIFIER = eu.zacware.FinderSSH;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OBJC_BRIDGING_HEADER = "FinderSSH/CBcrypt/FinderSSH-Bridging-Header.h";
