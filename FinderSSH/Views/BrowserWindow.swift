@@ -82,6 +82,8 @@ private struct SheetContent: View {
                 initialText: model.currentPath,
                 confirmTitle: "Vai"
             ) { model.navigate(to: $0) }
+        case .about:
+            AboutView()
         }
     }
 }

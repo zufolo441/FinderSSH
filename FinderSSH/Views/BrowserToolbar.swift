@@ -93,6 +93,15 @@ struct BrowserToolbar: ToolbarContent {
             }
             .help("Mostra o nascondi il pannello informazioni")
         }
+
+        ToolbarItem(placement: .primaryAction) {
+            Button {
+                model.activeSheet = .about
+            } label: {
+                Label("Informazioni su Finder SSH", systemImage: "info.bubble")
+            }
+            .help("Informazioni su Finder SSH: versione, autore, licenza")
+        }
     }
 }
 

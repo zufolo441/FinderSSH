@@ -19,6 +19,7 @@ final class BrowserModel: ObservableObject {
         case newFolder
         case rename(RemoteItem)
         case goToFolder
+        case about
 
         var id: String {
             switch self {
@@ -27,6 +28,7 @@ final class BrowserModel: ObservableObject {
             case .newFolder: return "newFolder"
             case .rename(let item): return "rename-\(item.id)"
             case .goToFolder: return "goToFolder"
+            case .about: return "about"
             }
         }
     }

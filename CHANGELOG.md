@@ -1,4 +1,6 @@
 # ChangeLog
+### 0.10.3 (14/12/2026)
+- Finestra informazioni
 
 ### 0.10.2 (14/12/2026)
 - Nuova icona dell'app (stile Finder con prompt SSH)

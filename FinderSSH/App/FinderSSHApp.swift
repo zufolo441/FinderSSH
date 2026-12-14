@@ -25,6 +25,11 @@ struct BrowserCommands: Commands {
     private var hasSelection: Bool { !(model?.selection.isEmpty ?? true) }
 
     var body: some Commands {
+        CommandGroup(replacing: .appInfo) {
+            Button("Informazioni su Finder SSH") { model?.activeSheet = .about }
+                .disabled(model == nil)
+        }
+
         CommandGroup(after: .newItem) {
             Button("Nuova cartella") { model?.beginNewFolder() }
                 .keyboardShortcut("n", modifiers: [.command, .shift])
