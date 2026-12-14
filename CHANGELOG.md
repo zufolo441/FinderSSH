@@ -1,5 +1,9 @@
 # ChangeLog
 
+### 0.10.2 (14/12/2026)
+- Nuova icona dell'app (stile Finder con prompt SSH)
+- Cask Homebrew: sintassi aggiornata di depends_on
+
 ### 0.10.1 (14/12/2026)
 - Interfaccia in inglese oltre che in italiano (String Catalog), README in inglese
 - Identificativo dell'app: eu.zacware.FinderSSH
