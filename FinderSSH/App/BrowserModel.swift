@@ -1,0 +1,770 @@
+import AppKit
+import SwiftUI
+import UniformTypeIdentifiers
+
+/// Stato di una finestra del browser: connessione, cartella corrente, selezione, trasferimenti.
+@MainActor
+final class BrowserModel: ObservableObject {
+    enum ViewMode: String {
+        case icons, list
+    }
+
+    enum ConnectionState: Equatable {
+        case disconnected, connecting, connected
+    }
+
+    enum ActiveSheet: Identifiable {
+        case connections(createNew: Bool)
+        case password(PasswordPrompt)
+        case newFolder
+        case rename(RemoteItem)
+        case goToFolder
+
+        var id: String {
+            switch self {
+            case .connections: return "connections"
+            case .password(let p): return "password-\(p.id)"
+            case .newFolder: return "newFolder"
+            case .rename(let item): return "rename-\(item.id)"
+            case .goToFolder: return "goToFolder"
+            }
+        }
+    }
+
+    struct PasswordPrompt: Identifiable {
+        enum Kind { case password, passphrase }
+        let id = UUID()
+        let profile: ConnectionProfile
+        let kind: Kind
+        var errorMessage: String?
+    }
+
+    struct HostKeyPrompt: Identifiable {
+        let id = UUID()
+        let info: HostKeyInfo
+        let check: HostKeyCheck
+        let continuation: CheckedContinuation<Bool, Never>
+    }
+
+    struct ErrorAlert: Identifiable {
+        let id = UUID()
+        let title: String
+        let message: String
+    }
+
+    struct UploadConflict: Identifiable {
+        let id = UUID()
+        let urls: [URL]
+        let conflicting: [String]
+        let directory: String
+    }
+
+    // MARK: - Stato pubblicato
+
+    @Published private(set) var connectionState: ConnectionState = .disconnected
+    @Published private(set) var profile: ConnectionProfile?
+    @Published private(set) var currentPath = "/"
+    @Published private(set) var homePath = "/"
+    @Published private(set) var items: [RemoteItem] = []
+    @Published private(set) var isLoading = false
+    @Published private(set) var canGoBack = false
+    @Published private(set) var canGoForward = false
+
+    @Published var selection = Set<RemoteItem.ID>()
+    @Published var sortOrder: [KeyPathComparator<RemoteItem>] = [
+        KeyPathComparator(\RemoteItem.name, comparator: .localizedStandard),
+    ]
+    @Published var searchText = ""
+    @Published var viewMode: ViewMode {
+        didSet { UserDefaults.standard.set(viewMode.rawValue, forKey: "viewMode") }
+    }
+    @Published var showHidden: Bool {
+        didSet { UserDefaults.standard.set(showHidden, forKey: "showHidden") }
+    }
+    @Published var showInspector = false
+    @Published var showTransfers = false
+
+    @Published var activeSheet: ActiveSheet?
+    @Published var hostKeyPrompt: HostKeyPrompt?
+    @Published var errorAlert: ErrorAlert?
+    @Published var deleteCandidates: [RemoteItem] = []
+    @Published var uploadConflict: UploadConflict?
+    @Published var quickLookURL: URL?
+    @Published private(set) var transfers: [Transfer] = []
+
+    // MARK: - Stato interno
+
+    private var session: SFTPSession?
+    private var connectTask: Task<Void, Never>?
+    private var backStack: [String] = []
+    private var forwardStack: [String] = []
+    private var loadToken = 0
+    private var previewCache: [String: (modified: Date?, url: URL)] = [:]
+    private let store = ConnectionStore.shared
+
+    init() {
+        viewMode = ViewMode(rawValue: UserDefaults.standard.string(forKey: "viewMode") ?? "") ?? .list
+        showHidden = UserDefaults.standard.bool(forKey: "showHidden")
+    }
+
+    // MARK: - Proprietà derivate
+
+    var isConnected: Bool { connectionState == .connected }
+
+    var displayedItems: [RemoteItem] {
+        var list = items
+        if !showHidden { list.removeAll { $0.isHidden } }
+        let query = searchText.trimmingCharacters(in: .whitespaces)
+        if !query.isEmpty {
+            list = list.filter { $0.name.localizedCaseInsensitiveContains(query) }
+        }
+        return list.sorted(using: sortOrder)
+    }
+
+    var selectedItems: [RemoteItem] {
+        items.filter { selection.contains($0.id) }
+    }
+
+    var visibleTransfers: [Transfer] { transfers.filter(\.isVisible) }
+    var hasRunningTransfers: Bool { visibleTransfers.contains { $0.isRunning } }
+
+    var windowTitle: String {
+        guard profile != nil, connectionState != .disconnected else { return "Finder SSH" }
+        if connectionState == .connecting { return profile?.displayName ?? "Finder SSH" }
+        return currentPath == "/" ? "/" : (currentPath as NSString).lastPathComponent
+    }
+
+    var windowSubtitle: String {
+        guard let profile, connectionState != .disconnected else { return "" }
+        return profile.endpointDescription
+    }
+
+    var pathComponents: [(name: String, path: String)] {
+        var result: [(String, String)] = [("/", "/")]
+        var acc = ""
+        for part in currentPath.split(separator: "/") {
+            acc += "/" + part
+            result.append((String(part), acc))
+        }
+        return result
+    }
+
+    // MARK: - Connessione
+
+    func connect(_ profile: ConnectionProfile, password: String? = nil, passphrase: String? = nil) {
+        if let current = self.profile, current.id == profile.id, connectionState != .disconnected,
+           password == nil, passphrase == nil {
+            navigate(to: homePath)
+            return
+        }
+        guard profile.isValid else {
+            errorAlert = ErrorAlert(title: "Connessione incompleta",
+                                    message: "Indica almeno server, porta e nome utente.")
+            return
+        }
+        disconnect()
+
+        switch profile.auth {
+        case .password:
+            guard let pwd = password ?? Keychain.get(profile.passwordAccount) else {
+                activeSheet = .password(PasswordPrompt(profile: profile, kind: .password))
+                return
+            }
+            startConnection(profile, password: pwd, passphrase: nil)
+        case .privateKey:
+            startConnection(profile, password: nil, passphrase: passphrase ?? Keychain.get(profile.passphraseAccount))
+        }
+    }
+
+    /// Chiamato dal foglio della password.
+    func submitSecret(_ secret: String, remember: Bool, for prompt: PasswordPrompt) {
+        let account = prompt.kind == .password ? prompt.profile.passwordAccount : prompt.profile.passphraseAccount
+        if remember {
+            Keychain.set(secret, for: account)
+        }
+        switch prompt.kind {
+        case .password: connect(prompt.profile, password: secret)
+        case .passphrase: connect(prompt.profile, passphrase: secret)
+        }
+    }
+
+    private func startConnection(_ profile: ConnectionProfile, password: String?, passphrase: String?) {
+        self.profile = profile
+        connectionState = .connecting
+        items = []
+        selection = []
+
+        connectTask = Task { [weak self] in
+            let validator = TOFUHostKeyValidator(host: profile.trimmedHost, port: profile.port) { [weak self] info, check in
+                guard let self else { return false }
+                return await self.askHostKey(info, check)
+            }
+            do {
+                let session = try await SFTPSession.connect(
+                    profile: profile, password: password, passphrase: passphrase, validator: validator)
+                guard let self, !Task.isCancelled else {
+                    await session.close()
+                    return
+                }
+                self.session = session
+                session.onDisconnect { [weak self] in
+                    Task { @MainActor in self?.handleRemoteDisconnect(session) }
+                }
+                self.homePath = (try? await session.realPath(".")) ?? "/"
+                self.connectionState = .connected
+                self.backStack = []
+                self.forwardStack = []
+                self.updateHistoryFlags()
+
+                let initial = profile.initialPath.trimmingCharacters(in: .whitespaces)
+                let start = initial.isEmpty ? self.homePath : self.expandTilde(initial)
+                if !(await self.load(start, history: .none)) && start != self.homePath {
+                    await self.load(self.homePath, history: .none)
+                }
+            } catch {
+                guard let self, !Task.isCancelled else { return }
+                self.connectionFailed(profile, error: error, usedPassword: password)
+            }
+        }
+    }
+
+    private func connectionFailed(_ profile: ConnectionProfile, error: Error, usedPassword: String?) {
+        session = nil
+        self.profile = nil
+        connectionState = .disconnected
+
+        if let e = error as? SessionError {
+            switch e {
+            case .passphraseRequired:
+                activeSheet = .password(PasswordPrompt(profile: profile, kind: .passphrase))
+                return
+            case .wrongPassphrase:
+                Keychain.delete(profile.passphraseAccount)
+                activeSheet = .password(PasswordPrompt(profile: profile, kind: .passphrase,
+                                                       errorMessage: "Passphrase errata, riprova."))
+                return
+            default:
+                break
+            }
+        }
+        if ErrorText.isAuthenticationFailure(error), profile.auth == .password {
+            activeSheet = .password(PasswordPrompt(profile: profile, kind: .password,
+                                                   errorMessage: "Password errata o accesso negato, riprova."))
+            return
+        }
+        if error is HostKeyRejected { return }
+
+        var message = ErrorText.describe(error)
+        if !(error is SessionError) && !ErrorText.isAuthenticationFailure(error) {
+            message = "Impossibile connettersi a \(profile.trimmedHost):\(profile.port).\n\n\(message)"
+        }
+        errorAlert = ErrorAlert(title: "Connessione non riuscita", message: message)
+    }
+
+    private func handleRemoteDisconnect(_ closed: SFTPSession) {
+        guard session === closed, connectionState == .connected else { return }
+        let name = profile?.displayName ?? "server"
+        disconnect()
+        errorAlert = ErrorAlert(title: "Connessione interrotta",
+                                message: "La connessione con \(name) è stata chiusa.")
+    }
+
+    func disconnect() {
+        connectTask?.cancel()
+        connectTask = nil
+        if let p = hostKeyPrompt {
+            hostKeyPrompt = nil
+            p.continuation.resume(returning: false)
+        }
+        for t in transfers where t.isRunning { t.cancel() }
+        if let session {
+            Task { await session.close() }
+        }
+        session = nil
+        profile = nil
+        connectionState = .disconnected
+        items = []
+        selection = []
+        currentPath = "/"
+        backStack = []
+        forwardStack = []
+        updateHistoryFlags()
+    }
+
+    // MARK: - Chiave host
+
+    private func askHostKey(_ info: HostKeyInfo, _ check: HostKeyCheck) async -> Bool {
+        await withCheckedContinuation { continuation in
+            hostKeyPrompt = HostKeyPrompt(info: info, check: check, continuation: continuation)
+        }
+    }
+
+    func resolveHostKey(_ accept: Bool) {
+        guard let prompt = hostKeyPrompt else { return }
+        hostKeyPrompt = nil
+        prompt.continuation.resume(returning: accept)
+    }
+
+    // MARK: - Navigazione
+
+    private enum HistoryMode { case push, back, forward, none }
+
+    func navigate(to path: String) {
+        Task { await load(expandTilde(path), history: .push) }
+    }
+
+    func goBack() {
+        guard let target = backStack.last else { return }
+        Task { await load(target, history: .back) }
+    }
+
+    func goForward() {
+        guard let target = forwardStack.last else { return }
+        Task { await load(target, history: .forward) }
+    }
+
+    func goUp() {
+        guard isConnected, currentPath != "/" else { return }
+        let previous = currentPath
+        Task {
+            if await load(RemoteItem.parent(of: previous), history: .push) {
+                selection = [previous]
+            }
+        }
+    }
+
+    func goHome() { navigate(to: homePath) }
+
+    func refresh() {
+        guard isConnected else { return }
+        let keep = selection
+        Task {
+            if await load(currentPath, history: .none) {
+                selection = keep.filter { id in items.contains { $0.id == id } }
+            }
+        }
+    }
+
+    @discardableResult
+    private func load(_ path: String, history: HistoryMode) async -> Bool {
+        guard let session else { return false }
+        loadToken += 1
+        let token = loadToken
+        isLoading = true
+        defer { if token == loadToken { isLoading = false } }
+
+        do {
+            let canonical = (try? await session.realPath(path)) ?? path
+            let list = try await session.list(canonical)
+            guard token == loadToken else { return false }
+
+            switch history {
+            case .push:
+                if canonical != currentPath {
+                    backStack.append(currentPath)
+                    forwardStack.removeAll()
+                }
+            case .back:
+                forwardStack.append(currentPath)
+                backStack.removeLast()
+            case .forward:
+                backStack.append(currentPath)
+                forwardStack.removeLast()
+            case .none:
+                break
+            }
+            currentPath = canonical
+            items = list
+            selection = []
+            searchText = ""
+            updateHistoryFlags()
+            return true
+        } catch {
+            guard token == loadToken else { return false }
+            errorAlert = ErrorAlert(title: "Impossibile aprire “\((path as NSString).lastPathComponent)”",
+                                    message: ErrorText.describe(error))
+            return false
+        }
+    }
+
+    private func updateHistoryFlags() {
+        canGoBack = !backStack.isEmpty
+        canGoForward = !forwardStack.isEmpty
+    }
+
+    private func expandTilde(_ path: String) -> String {
+        if path == "~" { return homePath }
+        if path.hasPrefix("~/") { return RemoteItem.join(homePath, String(path.dropFirst(2))) }
+        if !path.hasPrefix("/") { return RemoteItem.join(currentPath, path) }
+        return path
+    }
+
+    // MARK: - Apertura
+
+    func open(ids: Set<RemoteItem.ID>) {
+        let targets = items.filter { ids.contains($0.id) }
+        if targets.count == 1, let item = targets.first, item.isDirectory {
+            navigate(to: item.path)
+            return
+        }
+        for item in targets where !item.isDirectory {
+            openFile(item)
+        }
+    }
+
+    func open(_ item: RemoteItem) {
+        open(ids: [item.id])
+    }
+
+    func openSelection() {
+        open(ids: selection)
+    }
+
+    /// Scarica il file in una cartella temporanea e lo apre con l'app predefinita.
+    func openFile(_ item: RemoteItem) {
+        withLocalCopy(of: item) { url in
+            NSWorkspace.shared.open(url)
+        }
+    }
+
+    func quickLookSelection() {
+        if quickLookURL != nil {
+            quickLookURL = nil
+            return
+        }
+        guard let item = selectedItems.first else { return }
+        if item.isDirectory {
+            // Per le cartelle mostriamo il pannello informazioni.
+            showInspector = true
+            return
+        }
+        withLocalCopy(of: item) { [weak self] url in
+            self?.quickLookURL = url
+        }
+    }
+
+    private func withLocalCopy(of item: RemoteItem, then action: @escaping @MainActor (URL) -> Void) {
+        let cacheKey = "\(profile?.id.uuidString ?? ""):\(item.path)"
+        if let cached = previewCache[cacheKey], cached.modified == item.modified,
+           FileManager.default.fileExists(atPath: cached.url.path) {
+            action(cached.url)
+            return
+        }
+        let dir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("FinderSSH", isDirectory: true)
+            .appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let local = dir.appendingPathComponent(item.name)
+        let large = (item.size ?? 0) > 5_000_000
+        runTransfer(name: item.name, direction: .download, total: item.size, localURL: local, visible: large) { session, counter in
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try await session.downloadFile(item.path, to: local, progress: counter)
+        } onSuccess: { [weak self] in
+            self?.previewCache[cacheKey] = (item.modified, local)
+            action(local)
+        }
+    }
+
+    // MARK: - Download
+
+    func downloadSelection(to directory: URL? = nil) {
+        let targets = selectedItems
+        guard !targets.isEmpty else { return }
+        let dest = directory ?? FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
+        for item in targets {
+            download(item, into: dest)
+        }
+        showTransfers = true
+    }
+
+    func downloadSelectionChoosingFolder() {
+        guard !selection.isEmpty else { return }
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.canCreateDirectories = true
+        panel.prompt = "Scarica qui"
+        panel.message = "Scegli dove salvare gli elementi selezionati"
+        panel.directoryURL = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask).first
+        if panel.runModal() == .OK, let url = panel.url {
+            downloadSelection(to: url)
+        }
+    }
+
+    private func download(_ item: RemoteItem, into directory: URL) {
+        let local = Self.uniqueURL(in: directory, name: item.name)
+        runTransfer(name: item.name, direction: .download, total: item.isDirectory ? nil : item.size, localURL: local) { session, counter in
+            try await session.download(item, to: local, progress: counter)
+        }
+    }
+
+    static func uniqueURL(in directory: URL, name: String) -> URL {
+        var url = directory.appendingPathComponent(name)
+        let base = (name as NSString).deletingPathExtension
+        let ext = (name as NSString).pathExtension
+        var n = 2
+        while FileManager.default.fileExists(atPath: url.path) {
+            let candidate = ext.isEmpty ? "\(base) \(n)" : "\(base) \(n).\(ext)"
+            url = directory.appendingPathComponent(candidate)
+            n += 1
+        }
+        return url
+    }
+
+    /// Fornitore per il trascinamento verso il Finder: scarica il file al momento del rilascio.
+    func dragProvider(for item: RemoteItem) -> NSItemProvider? {
+        guard !item.isDirectory, let session else { return nil }
+        let provider = NSItemProvider()
+        provider.suggestedName = item.name
+        provider.registerFileRepresentation(forTypeIdentifier: item.contentType.identifier,
+                                            fileOptions: [], visibility: .all) { completion in
+            let progress = Progress(totalUnitCount: 1)
+            Task.detached {
+                do {
+                    let dir = FileManager.default.temporaryDirectory
+                        .appendingPathComponent("FinderSSH-drag", isDirectory: true)
+                        .appendingPathComponent(UUID().uuidString, isDirectory: true)
+                    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+                    let local = dir.appendingPathComponent(item.name)
+                    try await session.downloadFile(item.path, to: local, progress: nil)
+                    progress.completedUnitCount = 1
+                    completion(local, false, nil)
+                } catch {
+                    completion(nil, false, error)
+                }
+            }
+            return progress
+        }
+        return provider
+    }
+
+    // MARK: - Upload
+
+    func chooseFilesToUpload() {
+        guard isConnected else { return }
+        let panel = NSOpenPanel()
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = true
+        panel.allowsMultipleSelection = true
+        panel.prompt = "Carica"
+        panel.message = "Scegli i file o le cartelle da caricare in \(currentPath)"
+        if panel.runModal() == .OK {
+            upload(panel.urls)
+        }
+    }
+
+    func upload(_ urls: [URL], to directory: String? = nil) {
+        guard isConnected, !urls.isEmpty else { return }
+        let dir = directory ?? currentPath
+        if dir == currentPath {
+            let existing = Set(items.map(\.name))
+            let conflicting = urls.map(\.lastPathComponent).filter { existing.contains($0) }
+            if !conflicting.isEmpty {
+                uploadConflict = UploadConflict(urls: urls, conflicting: conflicting, directory: dir)
+                return
+            }
+        }
+        performUpload(urls, to: dir)
+    }
+
+    func resolveUploadConflict(replace: Bool) {
+        guard let conflict = uploadConflict else { return }
+        uploadConflict = nil
+        let urls = replace ? conflict.urls : conflict.urls.filter { !conflict.conflicting.contains($0.lastPathComponent) }
+        performUpload(urls, to: conflict.directory)
+    }
+
+    private func performUpload(_ urls: [URL], to dir: String) {
+        guard !urls.isEmpty else { return }
+        for url in urls {
+            var isDir: ObjCBool = false
+            FileManager.default.fileExists(atPath: url.path, isDirectory: &isDir)
+            let size = isDir.boolValue ? nil :
+                (try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize).map { UInt64($0) }
+            runTransfer(name: url.lastPathComponent, direction: .upload, total: size, localURL: url) { session, counter in
+                try await session.upload(url, toDirectory: dir, progress: counter)
+            } onSuccess: { [weak self] in
+                if self?.currentPath == dir { self?.refresh() }
+            }
+        }
+        showTransfers = true
+    }
+
+    // MARK: - Trasferimenti
+
+    @discardableResult
+    private func runTransfer(
+        name: String,
+        direction: Transfer.Direction,
+        total: UInt64?,
+        localURL: URL?,
+        visible: Bool = true,
+        operation: @escaping @Sendable (SFTPSession, ProgressCounter) async throws -> Void,
+        onSuccess: (@MainActor () -> Void)? = nil
+    ) -> Transfer {
+        let transfer = Transfer(name: name, direction: direction, totalBytes: total, localURL: localURL, isVisible: visible)
+        transfers.insert(transfer, at: 0)
+        let counter = ProgressCounter { [weak transfer] value in
+            Task { @MainActor in
+                if transfer?.isRunning == true { transfer?.transferred = value }
+            }
+        }
+        guard let session else {
+            transfer.status = .failed("Non connesso")
+            return transfer
+        }
+        transfer.task = Task {
+            do {
+                try await operation(session, counter)
+                transfer.transferred = counter.value
+                transfer.status = .completed
+                onSuccess?()
+            } catch {
+                if Task.isCancelled || error is CancellationError {
+                    transfer.status = .cancelled
+                } else {
+                    transfer.status = .failed(ErrorText.describe(error))
+                    if !transfer.isVisible {
+                        errorAlert = ErrorAlert(title: "Impossibile aprire “\(name)”",
+                                                message: ErrorText.describe(error))
+                    }
+                }
+            }
+            if !transfer.isVisible {
+                transfers.removeAll { $0.id == transfer.id }
+            }
+        }
+        return transfer
+    }
+
+    func clearFinishedTransfers() {
+        transfers.removeAll { !$0.isRunning }
+    }
+
+    // MARK: - Gestione file
+
+    func beginNewFolder() {
+        guard isConnected else { return }
+        activeSheet = .newFolder
+    }
+
+    func createFolder(named rawName: String) {
+        let name = rawName.trimmingCharacters(in: .whitespaces)
+        guard let session, !name.isEmpty else { return }
+        guard !name.contains("/") else {
+            errorAlert = ErrorAlert(title: "Nome non valido", message: "Il nome non può contenere “/”.")
+            return
+        }
+        let path = RemoteItem.join(currentPath, name)
+        Task {
+            do {
+                try await session.createDirectory(path)
+                if await load(currentPath, history: .none) {
+                    selection = [path]
+                }
+            } catch {
+                errorAlert = ErrorAlert(title: "Impossibile creare la cartella “\(name)”",
+                                        message: ErrorText.describe(error))
+            }
+        }
+    }
+
+    func beginRename() {
+        guard selection.count == 1, let item = selectedItems.first else { return }
+        activeSheet = .rename(item)
+    }
+
+    func rename(_ item: RemoteItem, to rawName: String) {
+        let name = rawName.trimmingCharacters(in: .whitespaces)
+        guard let session, !name.isEmpty, name != item.name else { return }
+        guard !name.contains("/") else {
+            errorAlert = ErrorAlert(title: "Nome non valido", message: "Il nome non può contenere “/”.")
+            return
+        }
+        if items.contains(where: { $0.name == name }) {
+            errorAlert = ErrorAlert(title: "Il nome “\(name)” è già in uso",
+                                    message: "Scegli un nome diverso.")
+            return
+        }
+        let newPath = RemoteItem.join(RemoteItem.parent(of: item.path), name)
+        Task {
+            do {
+                try await session.rename(item.path, to: newPath)
+                if await load(currentPath, history: .none) {
+                    selection = [newPath]
+                }
+            } catch {
+                errorAlert = ErrorAlert(title: "Impossibile rinominare “\(item.name)”",
+                                        message: ErrorText.describe(error))
+            }
+        }
+    }
+
+    func beginDelete() {
+        let targets = selectedItems
+        guard !targets.isEmpty else { return }
+        deleteCandidates = targets
+    }
+
+    func confirmDelete() {
+        let targets = deleteCandidates
+        deleteCandidates = []
+        guard let session, !targets.isEmpty else { return }
+        isLoading = true
+        Task {
+            var failures: [String] = []
+            for item in targets {
+                do {
+                    try await session.remove(item)
+                } catch {
+                    failures.append("\(item.name): \(ErrorText.describe(error))")
+                }
+            }
+            await load(currentPath, history: .none)
+            if !failures.isEmpty {
+                errorAlert = ErrorAlert(title: "Alcuni elementi non sono stati eliminati",
+                                        message: failures.joined(separator: "\n"))
+            }
+        }
+    }
+
+    // MARK: - Varie
+
+    func copyPathOfSelection() {
+        let paths = selectedItems.map(\.path)
+        let text = paths.isEmpty ? currentPath : paths.joined(separator: "\n")
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+    }
+
+    func openInTerminal() {
+        guard let url = profile?.sshURL else { return }
+        NSWorkspace.shared.open(url)
+    }
+
+    func toggleBookmarkForCurrentFolder() {
+        guard let profile else { return }
+        let path = selectedItems.count == 1 && selectedItems[0].isDirectory ? selectedItems[0].path : currentPath
+        store.toggleBookmark(path, profileID: profile.id)
+        self.profile = store.profile(id: profile.id)
+    }
+
+    func isBookmarked(_ path: String) -> Bool {
+        guard let profile, let p = store.profile(id: profile.id) else { return false }
+        return p.bookmarks.contains(path)
+    }
+
+    var bookmarks: [String] {
+        guard let profile else { return [] }
+        return store.profile(id: profile.id)?.bookmarks ?? []
+    }
+
+    /// Aggiorna il profilo corrente se è stato modificato nel gestore connessioni.
+    func profileDidChange() {
+        guard let p = profile else { return }
+        if let updated = store.profile(id: p.id) {
+            profile = updated
+        } else {
+            disconnect()
+        }
+    }
+}
