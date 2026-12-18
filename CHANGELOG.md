@@ -1,4 +1,12 @@
 # ChangeLog
+### 0.30.5 (18/12/2026) - Trascinamento da e verso il Finder
+- Anche le cartelle (non solo i file) si possono trascinare sul Finder: vengono scaricate complete al rilascio,
+  con avanzamento e annullamento nei trasferimenti
+- Dal Finder si possono rilasciare file e cartelle su una cartella della finestra (anche aperta con la freccetta,
+  o su un'icona di cartella) per caricarli direttamente lì, con l'avviso se qualcosa verrebbe sostituito
+- Trascinare elementi da una cartella a un'altra nella finestra li sposta sul server, senza scaricarli
+- I file temporanei dei trascinamenti vengono eliminati dopo un giorno
+
 ### 0.20.4 (18/12/2026) - Vista ramificata
 - Nella vista a elenco le cartelle hanno la freccetta, come nel Finder: il contenuto si apre sotto la cartella
   senza entrarci, anche su più livelli; il contenuto viene letto dal server solo quando si apre la cartella

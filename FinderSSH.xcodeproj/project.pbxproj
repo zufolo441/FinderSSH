@@ -207,6 +207,7 @@
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "FinderSSH-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Finder SSH";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 zacware";
@@ -214,7 +215,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.20.4;
+				MARKETING_VERSION = 0.30.5;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.zacware.FinderSSH;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -237,6 +238,7 @@
 				ENABLE_HARDENED_RUNTIME = NO;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "FinderSSH-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Finder SSH";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 zacware";
@@ -244,7 +246,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.20.4;
+				MARKETING_VERSION = 0.30.5;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.zacware.FinderSSH;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;

@@ -57,11 +57,8 @@ struct BrowserDetailView: View {
                             .allowsHitTesting(false)
                     }
                 }
-                .dropDestination(for: URL.self) { urls, _ in
-                    let files = urls.filter(\.isFileURL)
-                    guard !files.isEmpty else { return false }
-                    model.upload(files)
-                    return true
+                .dropDestination(for: DropPayload.self) { payloads, _ in
+                    model.handleDrop(payloads, into: model.currentPath)
                 } isTargeted: { dropTargeted = $0 }
         }
     }
@@ -181,9 +178,14 @@ private struct FileRow: TableRowContent {
                 }
             }
             .itemProvider { model.dragProvider(for: item) }
+            .dropDestination(for: DropPayload.self) { model.handleDrop($0, into: item.path) }
         } else {
+            // Rilasciare su un file equivale a rilasciare nella sua cartella, come nel Finder.
             TableRow(item)
                 .itemProvider { model.dragProvider(for: item) }
+                .dropDestination(for: DropPayload.self) {
+                    model.handleDrop($0, into: item.isDirectory ? item.path : RemoteItem.parent(of: item.path))
+                }
         }
     }
 }
@@ -193,6 +195,8 @@ private struct FileRow: TableRowContent {
 struct FileIconView: View {
     @EnvironmentObject private var model: BrowserModel
     @FocusState private var focused: Bool
+    /// Cartella su cui si sta trascinando, evidenziata.
+    @State private var dropTarget: RemoteItem.ID?
 
     private let columns = [GridItem(.adaptive(minimum: 96, maximum: 112), spacing: 8, alignment: .top)]
 
@@ -200,13 +204,20 @@ struct FileIconView: View {
         ScrollView {
             LazyVGrid(columns: columns, spacing: 14) {
                 ForEach(model.displayedItems) { item in
-                    IconCell(item: item, selected: model.selection.contains(item.id))
+                    IconCell(item: item, selected: model.selection.contains(item.id),
+                             dropTarget: dropTarget == item.id)
                         .onTapGesture(count: 2) { model.open(item) }
                         .simultaneousGesture(TapGesture().onEnded { select(item) })
                         .contextMenu {
                             ItemContextMenu(ids: model.selection.contains(item.id) ? model.selection : [item.id])
                         }
                         .onDrag { model.dragProvider(for: item) ?? NSItemProvider() }
+                        .dropDestination(for: DropPayload.self) { payloads, _ in
+                            model.handleDrop(payloads, into: item.isDirectory ? item.path : model.currentPath)
+                        } isTargeted: { targeted in
+                            if targeted { dropTarget = item.isDirectory ? item.id : nil }
+                            else if dropTarget == item.id { dropTarget = nil }
+                        }
                 }
             }
             .padding(16)
@@ -258,6 +269,7 @@ struct FileIconView: View {
 private struct IconCell: View {
     let item: RemoteItem
     let selected: Bool
+    var dropTarget = false
 
     var body: some View {
         VStack(spacing: 4) {
@@ -265,7 +277,8 @@ private struct IconCell: View {
                 .padding(4)
                 .background(
                     RoundedRectangle(cornerRadius: 6)
-                        .fill(selected ? Color.secondary.opacity(0.22) : .clear)
+                        .fill(dropTarget ? Color.accentColor.opacity(0.3)
+                                         : (selected ? Color.secondary.opacity(0.22) : .clear))
                 )
             Text(item.name)
                 .font(.system(size: 12))

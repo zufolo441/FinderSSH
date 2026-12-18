@@ -112,6 +112,7 @@ final class BrowserModel: ObservableObject {
     private let store = ConnectionStore.shared
 
     init() {
+        Self.cleanUpDragDirectory()
         viewMode = ViewMode(rawValue: UserDefaults.standard.string(forKey: "viewMode") ?? "") ?? .list
         showHidden = UserDefaults.standard.bool(forKey: "showHidden")
     }
@@ -666,31 +667,131 @@ final class BrowserModel: ObservableObject {
         return url
     }
 
-    /// Fornitore per il trascinamento verso il Finder: scarica il file al momento del rilascio.
+    /// Cartella temporanea per i file trascinati verso il Finder.
+    static let dragDirectory = FileManager.default.temporaryDirectory
+        .appendingPathComponent("FinderSSH-drag", isDirectory: true)
+
+    /// Fornitore per il trascinamento: verso il Finder scarica file o cartella al momento del rilascio;
+    /// dentro Finder SSH porta solo il percorso, così l'elemento si sposta sul server senza scaricarlo.
     func dragProvider(for item: RemoteItem) -> NSItemProvider? {
-        guard !item.isDirectory, let session else { return nil }
+        guard session != nil, let profile else { return nil }
         let provider = NSItemProvider()
         provider.suggestedName = item.name
-        provider.registerFileRepresentation(forTypeIdentifier: item.contentType.identifier,
-                                            fileOptions: [], visibility: .all) { completion in
+        if let data = try? JSONEncoder().encode(InternalDrag(profileID: profile.id, paths: [item.path])) {
+            provider.registerDataRepresentation(forTypeIdentifier: UTType.finderSSHItems.identifier,
+                                                visibility: .ownProcess) { completion in
+                completion(data, nil)
+                return nil
+            }
+        }
+        let type = item.isDirectory ? UTType.folder : item.contentType
+        provider.registerFileRepresentation(forTypeIdentifier: type.identifier,
+                                            fileOptions: [], visibility: .all) { [weak self] completion in
             let progress = Progress(totalUnitCount: 1)
-            Task.detached {
-                do {
-                    let dir = FileManager.default.temporaryDirectory
-                        .appendingPathComponent("FinderSSH-drag", isDirectory: true)
-                        .appendingPathComponent(UUID().uuidString, isDirectory: true)
-                    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-                    let local = dir.appendingPathComponent(item.name)
-                    try await session.downloadFile(item.path, to: local, progress: nil)
-                    progress.completedUnitCount = 1
-                    completion(local, false, nil)
-                } catch {
-                    completion(nil, false, error)
+            Task { @MainActor in
+                guard let self else {
+                    completion(nil, false, CancellationError())
+                    return
                 }
+                self.exportForDrag(item, progress: progress, completion: completion)
             }
             return progress
         }
         return provider
+    }
+
+    private func exportForDrag(_ item: RemoteItem, progress: Progress,
+                               completion: @escaping (URL?, Bool, Error?) -> Void) {
+        let dir = Self.dragDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let local = dir.appendingPathComponent(item.name)
+        // Cartelle e file grandi compaiono nei trasferimenti, con avanzamento e annullamento.
+        let visible = item.isDirectory || (item.size ?? 0) > 5_000_000
+        runTransfer(name: item.name, direction: .download, total: item.isDirectory ? nil : item.size,
+                    localURL: nil, visible: visible) { session, counter in
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try await session.download(item, to: local, progress: counter)
+        } onSuccess: {
+            progress.completedUnitCount = 1
+            completion(local, false, nil)
+        } onFailure: { error in
+            try? FileManager.default.removeItem(at: dir)
+            completion(nil, false, error)
+        }
+        if visible { showTransfers = true }
+    }
+
+    /// Elimina i file temporanei dei trascinamenti più vecchi di un giorno.
+    static func cleanUpDragDirectory() {
+        let fm = FileManager.default
+        guard let entries = try? fm.contentsOfDirectory(at: dragDirectory, includingPropertiesForKeys: [.contentModificationDateKey])
+        else { return }
+        let limit = Date().addingTimeInterval(-86_400)
+        for url in entries {
+            let date = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate
+            if let date, date < limit { try? fm.removeItem(at: url) }
+        }
+    }
+
+    // MARK: - Rilascio
+
+    /// Gestisce un rilascio su `directory`: i file del Mac vengono caricati,
+    /// gli elementi trascinati da Finder SSH (stesso server) vengono spostati.
+    @discardableResult
+    func handleDrop(_ payloads: [DropPayload], into directory: String) -> Bool {
+        guard isConnected else { return false }
+        var urls: [URL] = []
+        var remote: [String] = []
+        var foreign = false
+        for payload in payloads {
+            switch payload {
+            case .local(let url):
+                if url.isFileURL { urls.append(url) }
+            case .remote(let drag):
+                if drag.profileID == profile?.id { remote += drag.paths } else { foreign = true }
+            }
+        }
+        if !remote.isEmpty { move(remote, to: directory) }
+        if !urls.isEmpty { upload(urls, to: directory) }
+        if foreign && remote.isEmpty && urls.isEmpty {
+            errorAlert = ErrorAlert(title: String(localized: "Impossibile copiare tra server diversi"),
+                                    message: String(localized: "Trascina prima gli elementi sul Mac, poi da lì su questo server."))
+        }
+        return !remote.isEmpty || !urls.isEmpty
+    }
+
+    /// Sposta elementi sul server dentro `directory` (trascinamento all'interno dell'app).
+    func move(_ paths: [String], to directory: String) {
+        guard let session else { return }
+        let sources = paths.filter { path in
+            path != directory && RemoteItem.parent(of: path) != directory && !directory.hasPrefix(path + "/")
+        }
+        guard !sources.isEmpty else { return }
+        Task {
+            var failures: [String] = []
+            var moved = Set<String>()
+            for source in sources {
+                let name = (source as NSString).lastPathComponent
+                let destination = RemoteItem.join(directory, name)
+                if await session.exists(destination) {
+                    failures.append(String(localized: "\(name): esiste già un elemento con questo nome in “\((directory as NSString).lastPathComponent)”"))
+                    continue
+                }
+                do {
+                    try await session.rename(source, to: destination)
+                    renameExpanded(from: source, to: destination)
+                    moved.insert(destination)
+                } catch {
+                    failures.append("\(name): \(ErrorText.describe(error))")
+                }
+            }
+            await load(currentPath, history: .none)
+            let loaded = Set(allLoadedItems.map(\.id))
+            selection = moved.filter { loaded.contains($0) }
+            if !failures.isEmpty {
+                errorAlert = ErrorAlert(title: String(localized: "Alcuni elementi non sono stati spostati"),
+                                        message: failures.joined(separator: "\n"))
+            }
+        }
     }
 
     // MARK: - Upload
@@ -709,17 +810,26 @@ final class BrowserModel: ObservableObject {
     }
 
     func upload(_ urls: [URL], to directory: String? = nil) {
-        guard isConnected, !urls.isEmpty else { return }
+        guard let session, isConnected, !urls.isEmpty else { return }
         let dir = directory ?? currentPath
-        if dir == currentPath {
-            let existing = Set(items.map(\.name))
+        Task {
+            // Contenuto della cartella di destinazione, per avvisare se qualcosa verrebbe sostituito.
+            let existingItems: [RemoteItem]
+            if dir == currentPath {
+                existingItems = items
+            } else if let known = children[dir] {
+                existingItems = known
+            } else {
+                existingItems = (try? await session.list(dir)) ?? []
+            }
+            let existing = Set(existingItems.map(\.name))
             let conflicting = urls.map(\.lastPathComponent).filter { existing.contains($0) }
             if !conflicting.isEmpty {
                 uploadConflict = UploadConflict(urls: urls, conflicting: conflicting, directory: dir)
                 return
             }
+            performUpload(urls, to: dir)
         }
-        performUpload(urls, to: dir)
     }
 
     func resolveUploadConflict(replace: Bool) {
@@ -760,7 +870,8 @@ final class BrowserModel: ObservableObject {
         localURL: URL?,
         visible: Bool = true,
         operation: @escaping @Sendable (SFTPSession, ProgressCounter) async throws -> Void,
-        onSuccess: (@MainActor () -> Void)? = nil
+        onSuccess: (@MainActor () -> Void)? = nil,
+        onFailure: (@MainActor (Error) -> Void)? = nil
     ) -> Transfer {
         let transfer = Transfer(name: name, direction: direction, totalBytes: total, localURL: localURL, isVisible: visible)
         transfers.insert(transfer, at: 0)
@@ -771,6 +882,7 @@ final class BrowserModel: ObservableObject {
         }
         guard let session else {
             transfer.status = .failed(String(localized: "Non connesso"))
+            onFailure?(CancellationError())
             return transfer
         }
         transfer.task = Task {
@@ -780,6 +892,7 @@ final class BrowserModel: ObservableObject {
                 transfer.status = .completed
                 onSuccess?()
             } catch {
+                onFailure?(error)
                 if Task.isCancelled || error is CancellationError {
                     transfer.status = .cancelled
                 } else {

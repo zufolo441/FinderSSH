@@ -1,3497 +1,3559 @@
 {
-  "sourceLanguage" : "it",
-  "strings" : {
-    "" : {
-
+  "sourceLanguage": "it",
+  "strings": {
+    "": {},
+    "%@ (%@ byte)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@ bytes)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@ byte)"
+          }
+        }
+      }
+    },
+    "%@ caricati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ uploaded"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ caricati"
+          }
+        }
+      }
+    },
+    "%@ di %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ of %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ di %@"
+          }
+        }
+      }
+    },
+    "%@ scaricati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ downloaded"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ scaricati"
+          }
+        }
+      }
     },
-    "%@ (%@ byte)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ (%@ bytes)"
+    "%@: esiste già un elemento con questo nome in “%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: an item with this name already exists in “%2$@”"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ (%@ byte)"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: esiste già un elemento con questo nome in “%@”"
           }
         }
       }
     },
-    "%@ caricati" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ uploaded"
+    "%lld di %lld selezionati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld selected"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ caricati"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld di %lld selezionati"
           }
         }
       }
     },
-    "%@ di %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ of %@"
+    "%lld elementi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ di %@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld elementi"
           }
         }
       }
     },
-    "%@ scaricati" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ downloaded"
+    "%lld elementi esistono già in questa cartella.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items already exist in this folder."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ scaricati"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld elementi esistono già in questa cartella."
           }
         }
       }
     },
-    "%lld di %lld selezionati" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld of %lld selected"
+    "1 elemento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 item"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld di %lld selezionati"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 elemento"
           }
         }
       }
     },
-    "%lld elementi" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld items"
+    "ATTENZIONE: la chiave del server è cambiata!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WARNING: the server key has changed!"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld elementi"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ATTENZIONE: la chiave del server è cambiata!"
           }
         }
       }
     },
-    "%lld elementi esistono già in questa cartella." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld items already exist in this folder."
+    "Accetta la nuova chiave": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accept New Key"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld elementi esistono già in questa cartella."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accetta la nuova chiave"
           }
         }
       }
     },
-    "1 elemento" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 item"
+    "Aggiorna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 elemento"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiorna"
           }
         }
       }
     },
-    "Accetta la nuova chiave" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Accept New Key"
+    "Aggiungi ai preferiti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to Favorites"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Accetta la nuova chiave"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi ai preferiti"
           }
         }
       }
     },
-    "Aggiorna" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Refresh"
+    "Aggiungi server…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Server…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aggiorna"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi server…"
           }
         }
       }
     },
-    "Aggiungi ai preferiti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add to Favorites"
+    "Aggiunte %lld connessioni.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added %lld connections."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aggiungi ai preferiti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiunte %lld connessioni."
           }
         }
       }
     },
-    "Aggiungi server…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add Server…"
+    "Alcuni elementi non sono stati eliminati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some items were not deleted"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aggiungi server…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcuni elementi non sono stati eliminati"
           }
         }
       }
     },
-    "Aggiunte %lld connessioni." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Added %lld connections."
+    "Alcuni elementi non sono stati spostati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some items were not moved"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aggiunte %lld connessioni."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcuni elementi non sono stati spostati"
           }
         }
       }
     },
-    "Alcuni elementi non sono stati eliminati" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Some items were not deleted"
+    "Alias": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alias"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alcuni elementi non sono stati eliminati"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alias"
           }
         }
       }
     },
-    "Alias" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alias"
+    "Alias di cartella": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder Alias"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alias"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alias di cartella"
           }
         }
       }
     },
-    "Alias di cartella" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folder Alias"
+    "Altri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Others"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alias di cartella"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altri"
           }
         }
       }
     },
-    "Altri" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Others"
+    "Annulla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Altri"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annulla"
           }
         }
       }
     },
-    "Annulla" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
+    "Annullato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annulla"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annullato"
           }
         }
       }
     },
-    "Annullato" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancelled"
+    "Anteprima rapida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quick Look"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Annullato"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteprima rapida"
           }
         }
       }
     },
-    "Anteprima rapida" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quick Look"
+    "Apri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anteprima rapida"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri"
           }
         }
       }
     },
-    "Apri" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open"
+    "Apri shell SSH nel Terminale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open SSH Shell in Terminal"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri shell SSH nel Terminale"
           }
         }
       }
     },
-    "Apri shell SSH nel Terminale" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open SSH Shell in Terminal"
+    "Autenticazione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authentication"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri shell SSH nel Terminale"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autenticazione"
           }
         }
       }
     },
-    "ATTENZIONE: la chiave del server è cambiata!" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WARNING: the server key has changed!"
+    "Autenticazione non riuscita: controlla nome utente, password o chiave.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authentication failed: check the user name, password or key."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ATTENZIONE: la chiave del server è cambiata!"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autenticazione non riuscita: controlla nome utente, password o chiave."
           }
         }
       }
     },
-    "Autenticazione" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Authentication"
+    "Autore:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Author:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autenticazione"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autore:"
           }
         }
       }
     },
-    "Autenticazione non riuscita: controlla nome utente, password o chiave." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Authentication failed: check the user name, password or key."
+    "Avanti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forward"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autenticazione non riuscita: controlla nome utente, password o chiave."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanti"
           }
         }
       }
     },
-    "Autore:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Author:"
+    "Azioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autore:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azioni"
           }
         }
       }
     },
-    "Avanti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forward"
+    "Azioni sugli elementi selezionati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions on the selected items"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avanti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azioni sugli elementi selezionati"
           }
         }
       }
     },
-    "Azioni" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Actions"
+    "Cambia la modalità di visualizzazione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the view mode"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Azioni"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia la modalità di visualizzazione"
           }
         }
       }
     },
-    "Azioni sugli elementi selezionati" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Actions on the selected items"
+    "Carica": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Azioni sugli elementi selezionati"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica"
           }
         }
       }
     },
-    "Cambia la modalità di visualizzazione" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Change the view mode"
+    "Carica file o cartelle dal Mac": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload files or folders from your Mac"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cambia la modalità di visualizzazione"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica file o cartelle dal Mac"
           }
         }
       }
     },
-    "Carica" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upload"
+    "Carica file…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload Files…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carica"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carica file…"
           }
         }
       }
     },
-    "Carica file o cartelle dal Mac" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upload files or folders from your Mac"
+    "Caricato – %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uploaded – %@"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carica file o cartelle dal Mac"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caricato – %@"
           }
         }
       }
     },
-    "Carica file…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Upload Files…"
+    "Cartella": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Carica file…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartella"
           }
         }
       }
     },
-    "Caricato – %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uploaded – %@"
+    "Cartella Inizio dell'utente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User's home folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Caricato – %@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartella Inizio dell'utente"
           }
         }
       }
     },
-    "Cartella" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folder"
+    "Cartella corrente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current Folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartella"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartella corrente"
           }
         }
       }
     },
-    "Cartella corrente" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Current Folder"
+    "Cartella iniziale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Initial folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartella corrente"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartella iniziale"
           }
         }
       }
     },
-    "Cartella iniziale" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Initial folder"
+    "Cartella superiore": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enclosing Folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartella iniziale"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartella superiore"
           }
         }
       }
     },
-    "Cartella Inizio dell'utente" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "User's home folder"
+    "Cartella vuota": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartella Inizio dell'utente"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartella vuota"
           }
         }
       }
     },
-    "cartella senza titolo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "untitled folder"
+    "Cartelle:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "cartella senza titolo"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartelle:"
           }
         }
       }
     },
-    "Cartella superiore" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enclosing Folder"
+    "Cerca in questa cartella": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search this folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartella superiore"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca in questa cartella"
           }
         }
       }
     },
-    "Cartella vuota" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empty folder"
+    "Chiave SSH": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SSH Key"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartella vuota"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave SSH"
           }
         }
       }
     },
-    "Cartelle:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Folders:"
+    "Chiave del server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server key"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cartelle:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave del server"
           }
         }
       }
     },
-    "Cerca in questa cartella" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search this folder"
+    "Chiave privata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private key"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerca in questa cartella"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave privata"
           }
         }
       }
     },
-    "Chiave del server" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Server key"
+    "Chiave privata non valida o danneggiata.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid or damaged private key."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiave del server"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave privata non valida o danneggiata."
           }
         }
       }
     },
-    "Chiave privata" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private key"
+    "Chiesta alla connessione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asked when connecting"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiave privata"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiesta alla connessione"
           }
         }
       }
     },
-    "Chiave privata non valida o danneggiata." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invalid or damaged private key."
+    "Chiudi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiave privata non valida o danneggiata."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiudi"
           }
         }
       }
     },
-    "Chiave SSH" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SSH Key"
+    "Cifratura della chiave non supportata (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported key encryption (%@)."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiave SSH"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cifratura della chiave non supportata (%@)."
           }
         }
       }
     },
-    "Chiesta alla connessione" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Asked when connecting"
+    "Come elenco": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "as List"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiesta alla connessione"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come elenco"
           }
         }
       }
     },
-    "Chiudi" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close"
+    "Come icone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "as Icons"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chiudi"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come icone"
           }
         }
       }
     },
-    "Cifratura della chiave non supportata (%@)." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unsupported key encryption (%@)."
+    "Condivisione e permessi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing & Permissions"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cifratura della chiave non supportata (%@)."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Condivisione e permessi"
           }
         }
       }
     },
-    "Come elenco" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "as List"
+    "Connessione a %@…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to %@…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Come elenco"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione a %@…"
           }
         }
       }
     },
-    "Come icone" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "as Icons"
+    "Connessione al server chiusa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection to the server closed."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Come icone"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione al server chiusa."
           }
         }
       }
     },
-    "Condivisione e permessi" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sharing & Permissions"
+    "Connessione al server persa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection to the server lost."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Condivisione e permessi"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione al server persa."
           }
         }
       }
     },
-    "Connessione a %@…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connecting to %@…"
+    "Connessione annullata: la chiave del server non è stata accettata.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection cancelled: the server key was not accepted."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connessione a %@…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione annullata: la chiave del server non è stata accettata."
           }
         }
       }
     },
-    "Connessione al server chiusa." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connection to the server closed."
+    "Connessione incompleta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incomplete connection"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connessione al server chiusa."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione incompleta"
           }
         }
       }
     },
-    "Connessione al server persa." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connection to the server lost."
+    "Connessione interrotta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection interrupted"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connessione al server persa."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione interrotta"
           }
         }
       }
     },
-    "Connessione annullata: la chiave del server non è stata accettata." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connection cancelled: the server key was not accepted."
+    "Connessione non riuscita": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection failed"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connessione annullata: la chiave del server non è stata accettata."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione non riuscita"
           }
         }
       }
     },
-    "Connessione incompleta" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Incomplete connection"
+    "Connessioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connections"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connessione incompleta"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessioni"
           }
         }
       }
     },
-    "Connessione interrotta" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connection interrupted"
+    "Connessioni…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connections…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connessione interrotta"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessioni…"
           }
         }
       }
     },
-    "Connessione non riuscita" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connection failed"
+    "Connetti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connessione non riuscita"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connetti"
           }
         }
       }
     },
-    "Connessioni" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connections"
+    "Connetti a": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connessioni"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connetti a"
           }
         }
       }
     },
-    "Connessioni…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connections…"
+    "Connettiti a un server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to a server"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connessioni…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connettiti a un server"
           }
         }
       }
     },
-    "Connetti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connect"
+    "Copia percorso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Path"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connetti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia percorso"
           }
         }
       }
     },
-    "Connetti a" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connect to"
+    "Crea": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connetti a"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea"
           }
         }
       }
     },
-    "Connettiti a un server" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connect to a server"
+    "Crea una cartella in %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a folder in %@"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connettiti a un server"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea una cartella in %@"
           }
         }
       }
     },
-    "Copia percorso" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copy Path"
+    "Data di modifica": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date Modified"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Copia percorso"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data di modifica"
           }
         }
       }
     },
-    "Crea" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create"
+    "Dimensione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crea"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensione"
           }
         }
       }
     },
-    "Crea una cartella in %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create a folder in %@"
+    "Dimensione file:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File size:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crea una cartella in %@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensione file:"
           }
         }
       }
     },
-    "Data di modifica" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Date Modified"
+    "Dimensione:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Data di modifica"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimensione:"
           }
         }
       }
     },
-    "Dimensione" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Size"
+    "Dimentica la chiave del server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget Server Key"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dimensione"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimentica la chiave del server"
           }
         }
       }
     },
-    "Dimensione file:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File size:"
+    "Disconnetti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dimensione file:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnetti"
           }
         }
       }
     },
-    "Dimensione:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Size:"
+    "Documento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dimensione:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documento"
           }
         }
       }
     },
-    "Dimentica la chiave del server" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forget Server Key"
+    "Elementi:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dimentica la chiave del server"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elementi:"
           }
         }
       }
     },
-    "Disconnetti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disconnect"
+    "Elemento speciale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Special item"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Disconnetti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elemento speciale"
           }
         }
       }
     },
-    "Documento" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Document"
+    "Elenco": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Documento"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elenco"
           }
         }
       }
     },
-    "Elementi:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Items:"
+    "Elimina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elementi:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina"
           }
         }
       }
     },
-    "Elemento speciale" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Special item"
+    "Elimina la connessione selezionata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the selected connection"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elemento speciale"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina la connessione selezionata"
           }
         }
       }
     },
-    "Elenco" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "List"
+    "Elimina…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elenco"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina…"
           }
         }
       }
     },
-    "Elimina" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete"
+    "Errore SFTP (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SFTP error (%@)."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elimina"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errore SFTP (%@)."
           }
         }
       }
     },
-    "Elimina la connessione selezionata" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete the selected connection"
+    "Errore: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error: %@"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elimina la connessione selezionata"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errore: %@"
           }
         }
       }
     },
-    "Elimina…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Delete…"
+    "Esecuzione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Execute"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elimina…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esecuzione"
           }
         }
       }
     },
-    "Errore SFTP (%@)." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "SFTP error (%@)."
+    "Esiste già un elemento chiamato “%@”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An item named “%@” already exists."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Errore SFTP (%@)."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esiste già un elemento chiamato “%@”."
           }
         }
       }
     },
-    "Errore: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Error: %@"
+    "File (totale):": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files (total):"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Errore: %@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File (totale):"
           }
         }
       }
     },
-    "Esecuzione" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Execute"
+    "File:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esecuzione"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File:"
           }
         }
       }
     },
-    "esempio.it oppure 192.168.1.10" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "example.com or 192.168.1.10"
+    "Finder SSH": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder SSH"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "esempio.it oppure 192.168.1.10"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder SSH"
           }
         }
       }
     },
-    "Esiste già un elemento chiamato “%@”." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "An item named “%@” already exists."
+    "Fine del file inattesa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unexpected end of file."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esiste già un elemento chiamato “%@”."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine del file inattesa."
           }
         }
       }
     },
-    "File (totale):" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Files (total):"
+    "Generali": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "General"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File (totale):"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generali"
           }
         }
       }
     },
-    "File:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Files:"
+    "Gestisci connessioni…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage Connections…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "File:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestisci connessioni…"
           }
         }
       }
     },
-    "Finder SSH" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Finder SSH"
+    "Gestisci le connessioni SSH / SFTP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage SSH / SFTP connections"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Finder SSH"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gestisci le connessioni SSH / SFTP"
           }
         }
       }
     },
-    "Fine del file inattesa." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unexpected end of file."
+    "Gli elementi esistenti verranno sovrascritti se scegli “Sostituisci”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Existing items will be overwritten if you choose “Replace”."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fine del file inattesa."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gli elementi esistenti verranno sovrascritti se scegli “Sostituisci”."
           }
         }
       }
     },
-    "Generali" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "General"
+    "Gli elementi verranno eliminati definitivamente dal server. Questa azione non può essere annullata.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The items will be permanently deleted from the server. This action can’t be undone."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Generali"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gli elementi verranno eliminati definitivamente dal server. Questa azione non può essere annullata."
           }
         }
       }
     },
-    "Gestisci connessioni…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Manage Connections…"
+    "Gruppo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gestisci connessioni…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppo"
           }
         }
       }
     },
-    "Gestisci le connessioni SSH / SFTP" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Manage SSH / SFTP connections"
+    "Gruppo:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gestisci le connessioni SSH / SFTP"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppo:"
           }
         }
       }
     },
-    "Gli elementi esistenti verranno sovrascritti se scegli “Sostituisci”." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Existing items will be overwritten if you choose “Replace”."
+    "Icone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icons"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gli elementi esistenti verranno sovrascritti se scegli “Sostituisci”."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Icone"
           }
         }
       }
     },
-    "Gli elementi verranno eliminati definitivamente dal server. Questa azione non può essere annullata." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The items will be permanently deleted from the server. This action can’t be undone."
+    "Ieri, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday, %@"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gli elementi verranno eliminati definitivamente dal server. Questa azione non può essere annullata."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ieri, %@"
           }
         }
       }
     },
-    "Gruppo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Group"
+    "Il file %@ non sembra una chiave privata OpenSSH.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file %@ doesn’t look like an OpenSSH private key."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gruppo"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file %@ non sembra una chiave privata OpenSSH."
           }
         }
       }
     },
-    "Gruppo:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Group:"
+    "Il file o la cartella non esiste.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file or folder doesn’t exist."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gruppo:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il file o la cartella non esiste."
           }
         }
       }
     },
-    "Icone" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Icons"
+    "Il mio server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My server"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Icone"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il mio server"
           }
         }
       }
     },
-    "Ieri, %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yesterday, %@"
+    "Il nome non può contenere “/”.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name can’t contain “/”."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ieri, %@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il nome non può contenere “/”."
           }
         }
       }
     },
-    "Il file %@ non sembra una chiave privata OpenSSH." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The file %@ doesn’t look like an OpenSSH private key."
+    "Il nome “%@” è già in uso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name “%@” is already taken"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il file %@ non sembra una chiave privata OpenSSH."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il nome “%@” è già in uso"
           }
         }
       }
     },
-    "Il file o la cartella non esiste." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The file or folder doesn’t exist."
+    "Il server non offre il sottosistema SFTP (necessario per sfogliare i file).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server doesn’t offer the SFTP subsystem (required to browse files)."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il file o la cartella non esiste."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server non offre il sottosistema SFTP (necessario per sfogliare i file)."
           }
         }
       }
     },
-    "Il mio server" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My server"
+    "Importa da ~/.ssh/config": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from ~/.ssh/config"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il mio server"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importa da ~/.ssh/config"
           }
         }
       }
     },
-    "Il nome “%@” è già in uso" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The name “%@” is already taken"
+    "Importazione da ~/.ssh/config": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from ~/.ssh/config"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il nome “%@” è già in uso"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importazione da ~/.ssh/config"
           }
         }
       }
     },
-    "Il nome non può contenere “/”." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The name can’t contain “/”."
+    "Impossibile aprire “%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t open “%@”"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il nome non può contenere “/”."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile aprire “%@”"
           }
         }
       }
     },
-    "Il server non offre il sottosistema SFTP (necessario per sfogliare i file)." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The server doesn’t offer the SFTP subsystem (required to browse files)."
+    "Impossibile connettersi a %@:%lld.\n\n%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t connect to %@:%lld.\n\n%@"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Il server non offre il sottosistema SFTP (necessario per sfogliare i file)."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile connettersi a %@:%lld.\n\n%@"
           }
         }
       }
     },
-    "Importa da ~/.ssh/config" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import from ~/.ssh/config"
+    "Impossibile copiare tra server diversi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can’t copy between different servers"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importa da ~/.ssh/config"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile copiare tra server diversi"
           }
         }
       }
     },
-    "Importazione da ~/.ssh/config" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import from ~/.ssh/config"
+    "Impossibile creare la cartella “%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t create the folder “%@”"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importazione da ~/.ssh/config"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile creare la cartella “%@”"
           }
         }
       }
     },
-    "Impossibile aprire “%@”" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn’t open “%@”"
+    "Impossibile leggere la chiave privata in %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t read the private key at %@."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossibile aprire “%@”"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere la chiave privata in %@."
           }
         }
       }
     },
-    "Impossibile connettersi a %@:%lld.\n\n%@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn’t connect to %@:%lld.\n\n%@"
+    "Impossibile rinominare “%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t rename “%@”"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossibile connettersi a %@:%lld.\n\n%@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile rinominare “%@”"
           }
         }
       }
     },
-    "Impossibile creare la cartella “%@”" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn’t create the folder “%@”"
+    "Indica almeno server, porta e nome utente.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter at least the server, port and user name."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossibile creare la cartella “%@”"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indica almeno server, porta e nome utente."
           }
         }
       }
     },
-    "Impossibile leggere la chiave privata in %@." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn’t read the private key at %@."
+    "Indietro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossibile leggere la chiave privata in %@."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indietro"
           }
         }
       }
     },
-    "Impossibile rinominare “%@”" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Couldn’t rename “%@”"
+    "Indirizzo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impossibile rinominare “%@”"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirizzo"
           }
         }
       }
     },
-    "Indica almeno server, porta e nome utente." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter at least the server, port and user name."
+    "Informazioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Info"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Indica almeno server, porta e nome utente."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informazioni"
           }
         }
       }
     },
-    "Indietro" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Back"
+    "Informazioni su Finder SSH": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Finder SSH"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Indietro"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informazioni su Finder SSH"
           }
         }
       }
     },
-    "Indirizzo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Address"
+    "Informazioni su Finder SSH: versione, autore, licenza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Finder SSH: version, author, license"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Indirizzo"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informazioni su Finder SSH: versione, autore, licenza"
           }
         }
       }
     },
-    "Informazioni" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Info"
+    "Inizio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Informazioni"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inizio"
           }
         }
       }
     },
-    "Informazioni su Finder SSH" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About Finder SSH"
+    "Inserisci la passphrase della chiave": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the key passphrase"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Informazioni su Finder SSH"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci la passphrase della chiave"
           }
         }
       }
     },
-    "Informazioni su Finder SSH: versione, autore, licenza" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About Finder SSH: version, author, license"
+    "Inserisci la password per “%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the password for “%@”"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Informazioni su Finder SSH: versione, autore, licenza"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci la password per “%@”"
           }
         }
       }
     },
-    "Inizio" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Home"
+    "Inserisci un percorso (es. /var/log oppure ~/progetti)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a path (e.g. /var/log or ~/projects)"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inizio"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci un percorso (es. /var/log oppure ~/progetti)"
           }
         }
       }
     },
-    "Inserisci la passphrase della chiave" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter the key passphrase"
+    "La chiave del server verrà mostrata alla prima connessione per conferma.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server key will be shown for confirmation on the first connection."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inserisci la passphrase della chiave"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chiave del server verrà mostrata alla prima connessione per conferma."
           }
         }
       }
     },
-    "Inserisci la password per “%@”" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter the password for “%@”"
+    "La chiave presentata da %@ è diversa da quella memorizzata. Potrebbe trattarsi di un attacco (man-in-the-middle) oppure il server è stato reinstallato.\n\nChiave memorizzata: %@\nNuova chiave %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key presented by %@ is different from the stored one. This could be an attack (man-in-the-middle), or the server may have been reinstalled.\n\nStored key: %@\nNew %@ key: %@"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inserisci la password per “%@”"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chiave presentata da %@ è diversa da quella memorizzata. Potrebbe trattarsi di un attacco (man-in-the-middle) oppure il server è stato reinstallato.\n\nChiave memorizzata: %@\nNuova chiave %@: %@"
           }
         }
       }
     },
-    "Inserisci un percorso (es. /var/log oppure ~/progetti)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enter a path (e.g. /var/log or ~/projects)"
+    "La chiave privata è protetta da una passphrase.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The private key is protected by a passphrase."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inserisci un percorso (es. /var/log oppure ~/progetti)"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chiave privata è protetta da una passphrase."
           }
         }
       }
     },
-    "La chiave del server verrà mostrata alla prima connessione per conferma." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The server key will be shown for confirmation on the first connection."
+    "La chiave è in un formato vecchio (PEM). Convertila nel formato OpenSSH con:\nssh-keygen -p -f %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key is in an old format (PEM). Convert it to the OpenSSH format with:\nssh-keygen -p -f %@"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La chiave del server verrà mostrata alla prima connessione per conferma."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chiave è in un formato vecchio (PEM). Convertila nel formato OpenSSH con:\nssh-keygen -p -f %@"
           }
         }
       }
     },
-    "La chiave è in un formato vecchio (PEM). Convertila nel formato OpenSSH con:\nssh-keygen -p -f %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The key is in an old format (PEM). Convert it to the OpenSSH format with:\nssh-keygen -p -f %@"
+    "La connessione con %@ è stata chiusa.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection to %@ was closed."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La chiave è in un formato vecchio (PEM). Convertila nel formato OpenSSH con:\nssh-keygen -p -f %@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connessione con %@ è stata chiusa."
           }
         }
       }
     },
-    "La chiave presentata da %@ è diversa da quella memorizzata. Potrebbe trattarsi di un attacco (man-in-the-middle) oppure il server è stato reinstallato.\n\nChiave memorizzata: %@\nNuova chiave %@: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The key presented by %@ is different from the stored one. This could be an attack (man-in-the-middle), or the server may have been reinstalled.\n\nStored key: %@\nNew %@ key: %@"
+    "La passphrase della chiave non è corretta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The key passphrase is incorrect."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La chiave presentata da %@ è diversa da quella memorizzata. Potrebbe trattarsi di un attacco (man-in-the-middle) oppure il server è stato reinstallato.\n\nChiave memorizzata: %@\nNuova chiave %@: %@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La passphrase della chiave non è corretta."
           }
         }
       }
     },
-    "La chiave privata è protetta da una passphrase." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The private key is protected by a passphrase."
+    "La password viene salvata nel Portachiavi di macOS. Lasciala vuota per inserirla a ogni connessione.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The password is saved in the macOS Keychain. Leave it empty to enter it on every connection."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La chiave privata è protetta da una passphrase."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La password viene salvata nel Portachiavi di macOS. Lasciala vuota per inserirla a ogni connessione."
           }
         }
       }
     },
-    "La connessione con %@ è stata chiusa." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The connection to %@ was closed."
+    "Lettura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La connessione con %@ è stata chiusa."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettura"
           }
         }
       }
     },
-    "La passphrase della chiave non è corretta." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The key passphrase is incorrect."
+    "Licenza:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "License:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La passphrase della chiave non è corretta."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenza:"
           }
         }
       }
     },
-    "La password viene salvata nel Portachiavi di macOS. Lasciala vuota per inserirla a ogni connessione." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The password is saved in the macOS Keychain. Leave it empty to enter it on every connection."
+    "Metodo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Method"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La password viene salvata nel Portachiavi di macOS. Lasciala vuota per inserirla a ogni connessione."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metodo"
           }
         }
       }
     },
-    "Lettura" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Read"
+    "Modificato:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modified:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lettura"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modificato:"
           }
         }
       }
     },
-    "Licenza:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "License:"
+    "Modifica…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licenza:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifica…"
           }
         }
       }
     },
-    "Metodo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Method"
+    "Mostra file nascosti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Hidden Files"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Metodo"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra file nascosti"
           }
         }
       }
     },
-    "Modifica…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Edit…"
+    "Mostra i trasferimenti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show transfers"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modifica…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra i trasferimenti"
           }
         }
       }
     },
-    "Modificato:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modified:"
+    "Mostra la posizione precedente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the previous location"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Modificato:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra la posizione precedente"
           }
         }
       }
     },
-    "Mostra file nascosti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show Hidden Files"
+    "Mostra la posizione successiva": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See the next location"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra file nascosti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra la posizione successiva"
           }
         }
       }
     },
-    "Mostra i trasferimenti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show transfers"
+    "Mostra nel Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in Finder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra i trasferimenti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra nel Finder"
           }
         }
       }
     },
-    "Mostra la posizione precedente" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See the previous location"
+    "Mostra o nascondi il pannello informazioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show or hide the info panel"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra la posizione precedente"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra o nascondi il pannello informazioni"
           }
         }
       }
     },
-    "Mostra la posizione successiva" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See the next location"
+    "Nascondi file nascosti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Hidden Files"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra la posizione successiva"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi file nascosti"
           }
         }
       }
     },
-    "Mostra nel Finder" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show in Finder"
+    "Nessun nuovo host trovato in ~/.ssh/config.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No new hosts found in ~/.ssh/config."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra nel Finder"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun nuovo host trovato in ~/.ssh/config."
           }
         }
       }
     },
-    "Mostra o nascondi il pannello informazioni" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show or hide the info panel"
+    "Nessun risultato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No results"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra o nascondi il pannello informazioni"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun risultato"
           }
         }
       }
     },
-    "Nascondi file nascosti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hide Hidden Files"
+    "Nessun trasferimento": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No transfers"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nascondi file nascosti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun trasferimento"
           }
         }
       }
     },
-    "Nessun nuovo host trovato in ~/.ssh/config." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No new hosts found in ~/.ssh/config."
+    "Nessuna": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessun nuovo host trovato in ~/.ssh/config."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna"
           }
         }
       }
     },
-    "Nessun risultato" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No results"
+    "Nessuna connessione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessun risultato"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna connessione"
           }
         }
       }
     },
-    "Nessun trasferimento" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No transfers"
+    "Nessuna connessione salvata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No saved connections"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessun trasferimento"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna connessione salvata"
           }
         }
       }
     },
-    "Nessuna" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "None"
+    "Nessuna connessione selezionata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection selected"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessuna"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessuna connessione selezionata"
           }
         }
       }
     },
-    "Nessuna connessione" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No connection"
+    "Nome": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessuna connessione"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome"
           }
         }
       }
     },
-    "Nessuna connessione salvata" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No saved connections"
+    "Nome non valido": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid name"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessuna connessione salvata"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome non valido"
           }
         }
       }
     },
-    "Nessuna connessione selezionata" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No connection selected"
+    "Non connesso": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not connected"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nessuna connessione selezionata"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non connesso"
           }
         }
       }
     },
-    "Nome" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Name"
+    "Non hai i permessi necessari.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don’t have the required permissions."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nome"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non hai i permessi necessari."
           }
         }
       }
     },
-    "Nome non valido" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Invalid name"
+    "Non è possibile verificare l'autenticità di %@.\n\nImpronta della chiave %@:\n%@\n\nVuoi considerarlo affidabile e connetterti?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The authenticity of %@ can’t be verified.\n\n%@ key fingerprint:\n%@\n\nDo you want to trust it and connect?"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nome non valido"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non è possibile verificare l'autenticità di %@.\n\nImpronta della chiave %@:\n%@\n\nVuoi considerarlo affidabile e connetterti?"
           }
         }
       }
     },
-    "Non connesso" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not connected"
+    "Nuova cartella": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non connesso"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova cartella"
           }
         }
       }
     },
-    "Non è possibile verificare l'autenticità di %@.\n\nImpronta della chiave %@:\n%@\n\nVuoi considerarlo affidabile e connetterti?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The authenticity of %@ can’t be verified.\n\n%@ key fingerprint:\n%@\n\nDo you want to trust it and connect?"
+    "Nuova connessione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Connection"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non è possibile verificare l'autenticità di %@.\n\nImpronta della chiave %@:\n%@\n\nVuoi considerarlo affidabile e connetterti?"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova connessione"
           }
         }
       }
     },
-    "Non hai i permessi necessari." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You don’t have the required permissions."
+    "Nuova connessione…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Connection…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non hai i permessi necessari."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuova connessione…"
           }
         }
       }
     },
-    "Nuova cartella" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New Folder"
+    "Nuovo nome per “%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New name for “%@”"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuova cartella"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuovo nome per “%@”"
           }
         }
       }
     },
-    "Nuova connessione" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New Connection"
+    "OK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuova connessione"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         }
       }
     },
-    "Nuova connessione…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New Connection…"
+    "Oggi, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today, %@"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuova connessione…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oggi, %@"
           }
         }
       }
     },
-    "Nuovo nome per “%@”" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "New name for “%@”"
+    "Operazione annullata.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operation cancelled."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nuovo nome per “%@”"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operazione annullata."
           }
         }
       }
     },
-    "Oggi, %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Today, %@"
+    "Operazione non riuscita sul server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The operation failed on the server."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oggi, %@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operazione non riuscita sul server."
           }
         }
       }
     },
-    "OK" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
+    "Operazione non supportata dal server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operation not supported by the server."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "OK"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Operazione non supportata dal server."
           }
         }
       }
     },
-    "Operazione annullata." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Operation cancelled."
+    "Opzioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Options"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Operazione annullata."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opzioni"
           }
         }
       }
     },
-    "Operazione non riuscita sul server." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The operation failed on the server."
+    "Ottieni informazioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get Info"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Operazione non riuscita sul server."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ottieni informazioni"
           }
         }
       }
     },
-    "Operazione non supportata dal server." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Operation not supported by the server."
+    "Passphrase": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passphrase"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Operazione non supportata dal server."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passphrase"
           }
         }
       }
     },
-    "Opzioni" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Options"
+    "Passphrase errata, riprova.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong passphrase, try again."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opzioni"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passphrase errata, riprova."
           }
         }
       }
     },
-    "Ottieni informazioni" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get Info"
+    "Password": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ottieni informazioni"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password"
           }
         }
       }
     },
-    "Passphrase" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passphrase"
+    "Password errata o accesso negato, riprova.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wrong password or access denied, try again."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passphrase"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password errata o accesso negato, riprova."
           }
         }
       }
     },
-    "Passphrase errata, riprova." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wrong passphrase, try again."
+    "Percorso completo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full Path"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passphrase errata, riprova."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percorso completo"
           }
         }
       }
     },
-    "Password" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Password"
+    "Percorso:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Path:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Password"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percorso:"
           }
         }
       }
     },
-    "Password errata o accesso negato, riprova." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wrong password or access denied, try again."
+    "Permessi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissions"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Password errata o accesso negato, riprova."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permessi"
           }
         }
       }
     },
-    "Percorso completo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Full Path"
+    "Permessi:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissions:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Percorso completo"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permessi:"
           }
         }
       }
     },
-    "Percorso:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Path:"
+    "Porta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Port"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Percorso:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porta"
           }
         }
       }
     },
-    "Permessi" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permissions"
+    "Posizione:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permessi"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posizione:"
           }
         }
       }
     },
-    "Permessi:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permissions:"
+    "Posizioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locations"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Permessi:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posizioni"
           }
         }
       }
     },
-    "Porta" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Port"
+    "Preferiti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorites"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Porta"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferiti"
           }
         }
       }
     },
-    "Posizione:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Where:"
+    "Proprietario": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owner"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Posizione:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proprietario"
           }
         }
       }
     },
-    "Posizioni" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Locations"
+    "Proprietario:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Owner:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Posizioni"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proprietario:"
           }
         }
       }
     },
-    "Preferiti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Favorites"
+    "Radice": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Root"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preferiti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Radice"
           }
         }
       }
     },
-    "Proprietario" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Owner"
+    "Ricorda nel Portachiavi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remember in Keychain"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Proprietario"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricorda nel Portachiavi"
           }
         }
       }
     },
-    "Proprietario:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Owner:"
+    "Rimuovi completati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Completed"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Proprietario:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi completati"
           }
         }
       }
     },
-    "Radice" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Root"
+    "Rimuovi dai preferiti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from Favorites"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Radice"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rimuovi dai preferiti"
           }
         }
       }
     },
-    "Ricorda nel Portachiavi" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remember in Keychain"
+    "Rinomina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ricorda nel Portachiavi"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rinomina"
           }
         }
       }
     },
-    "Rimuovi completati" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear Completed"
+    "Rinomina…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rimuovi completati"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rinomina…"
           }
         }
       }
     },
-    "Rimuovi dai preferiti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove from Favorites"
+    "Salta esistenti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip Existing"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rimuovi dai preferiti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salta esistenti"
           }
         }
       }
     },
-    "Rinomina" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rename"
+    "Scarica": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rinomina"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica"
           }
         }
       }
     },
-    "Rinomina…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rename…"
+    "Scarica in…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download To…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rinomina…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica in…"
           }
         }
       }
     },
-    "Salta esistenti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip Existing"
+    "Scarica la selezione nella cartella Download": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download the selection to the Downloads folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salta esistenti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica la selezione nella cartella Download"
           }
         }
       }
     },
-    "Scarica" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download"
+    "Scarica qui": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download Here"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scarica"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scarica qui"
           }
         }
       }
     },
-    "Scarica in…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download To…"
+    "Scaricato – %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded – %@"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scarica in…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scaricato – %@"
           }
         }
       }
     },
-    "Scarica la selezione nella cartella Download" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download the selection to the Downloads folder"
+    "Scegli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scarica la selezione nella cartella Download"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli"
           }
         }
       }
     },
-    "Scarica qui" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Download Here"
+    "Scegli dove salvare gli elementi selezionati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose where to save the selected items"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scarica qui"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli dove salvare gli elementi selezionati"
           }
         }
       }
     },
-    "Scaricato – %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Downloaded – %@"
+    "Scegli i file o le cartelle da caricare in %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the files or folders to upload to %@"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scaricato – %@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli i file o le cartelle da caricare in %@"
           }
         }
       }
     },
-    "Scegli" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose"
+    "Scegli il file della chiave privata (es. ~/.ssh/id_ed25519)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the private key file (e.g. ~/.ssh/id_ed25519)"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli il file della chiave privata (es. ~/.ssh/id_ed25519)"
           }
         }
       }
     },
-    "Scegli dove salvare gli elementi selezionati" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose where to save the selected items"
+    "Scegli un nome diverso.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a different name."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli dove salvare gli elementi selezionati"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli un nome diverso."
           }
         }
       }
     },
-    "Scegli i file o le cartelle da caricare in %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose the files or folders to upload to %@"
+    "Scegli…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli i file o le cartelle da caricare in %@"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli…"
           }
         }
       }
     },
-    "Scegli il file della chiave privata (es. ~/.ssh/id_ed25519)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose the private key file (e.g. ~/.ssh/id_ed25519)"
+    "Scrittura": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli il file della chiave privata (es. ~/.ssh/id_ed25519)"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrittura"
           }
         }
       }
     },
-    "Scegli un nome diverso." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose a different name."
+    "Seleziona un elemento per vederne le informazioni.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select an item to see its info."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli un nome diverso."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seleziona un elemento per vederne le informazioni."
           }
         }
       }
     },
-    "Scegli…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose…"
+    "Server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scegli…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
           }
         }
       }
     },
-    "Scrittura" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Write"
+    "Server sconosciuto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown server"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Scrittura"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server sconosciuto"
           }
         }
       }
     },
-    "Seleziona un elemento per vederne le informazioni." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Select an item to see its info."
+    "Sfoglia i file di un computer remoto tramite SSH / SFTP,\ncome faresti con il Finder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse the files of a remote computer over SSH / SFTP,\njust like you would in the Finder."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seleziona un elemento per vederne le informazioni."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfoglia i file di un computer remoto tramite SSH / SFTP,\ncome faresti con il Finder."
           }
         }
       }
     },
-    "Server" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Server"
+    "Sicurezza": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Security"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Server"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sicurezza"
           }
         }
       }
     },
-    "Server sconosciuto" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unknown server"
+    "Sorgenti:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source code:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Server sconosciuto"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorgenti:"
           }
         }
       }
     },
-    "Sfoglia i file di un computer remoto tramite SSH / SFTP,\ncome faresti con il Finder." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Browse the files of a remote computer over SSH / SFTP,\njust like you would in the Finder."
+    "Sostituisci": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sfoglia i file di un computer remoto tramite SSH / SFTP,\ncome faresti con il Finder."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sostituisci"
           }
         }
       }
     },
-    "Sicurezza" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Security"
+    "Supportate chiavi Ed25519, ECDSA e RSA in formato OpenSSH. La passphrase viene salvata nel Portachiavi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ed25519, ECDSA and RSA keys in OpenSSH format are supported. The passphrase is saved in the Keychain."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sicurezza"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supportate chiavi Ed25519, ECDSA e RSA in formato OpenSSH. La passphrase viene salvata nel Portachiavi."
           }
         }
       }
     },
-    "Sorgenti:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source code:"
+    "Tipo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sorgenti:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo"
           }
         }
       }
     },
-    "Sostituisci" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Replace"
+    "Tipo di chiave non supportato (%@). Usa Ed25519, ECDSA o RSA.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsupported key type (%@). Use Ed25519, ECDSA or RSA."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sostituisci"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo di chiave non supportato (%@). Usa Ed25519, ECDSA o RSA."
           }
         }
       }
     },
-    "Supportate chiavi Ed25519, ECDSA e RSA in formato OpenSSH. La passphrase viene salvata nel Portachiavi." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ed25519, ECDSA and RSA keys in OpenSSH format are supported. The passphrase is saved in the Keychain."
+    "Tipo:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Supportate chiavi Ed25519, ECDSA e RSA in formato OpenSSH. La passphrase viene salvata nel Portachiavi."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo:"
           }
         }
       }
     },
-    "Tipo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kind"
+    "Trascina prima gli elementi sul Mac, poi da lì su questo server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag the items to your Mac first, then from there to this server."
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tipo"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trascina prima gli elementi sul Mac, poi da lì su questo server."
           }
         }
       }
     },
-    "Tipo di chiave non supportato (%@). Usa Ed25519, ECDSA o RSA." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unsupported key type (%@). Use Ed25519, ECDSA or RSA."
+    "Trasferimenti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfers"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tipo di chiave non supportato (%@). Usa Ed25519, ECDSA o RSA."
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trasferimenti"
           }
         }
       }
     },
-    "Tipo:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kind:"
+    "Ultimo accesso:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last opened:"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tipo:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo accesso:"
           }
         }
       }
     },
-    "Trasferimenti" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transfers"
+    "Utente": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trasferimenti"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utente"
           }
         }
       }
     },
-    "Ultimo accesso:" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Last opened:"
+    "Vai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ultimo accesso:"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai"
           }
         }
       }
     },
-    "Utente" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "User"
+    "Vai alla cartella": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to Folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Utente"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai alla cartella"
           }
         }
       }
     },
-    "Vai" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go"
+    "Vai alla cartella…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to Folder…"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vai"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vai alla cartella…"
           }
         }
       }
     },
-    "Vai alla cartella" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go to Folder"
+    "Versione %@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ (%@)"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vai alla cartella"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versione %@ (%@)"
           }
         }
       }
     },
-    "Vai alla cartella…" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Go to Folder…"
+    "Vista": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vai alla cartella…"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista"
           }
         }
       }
     },
-    "Versione %@ (%@)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Version %@ (%@)"
+    "Vuoi eliminare %lld elementi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do you want to delete %lld items?"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versione %@ (%@)"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuoi eliminare %lld elementi?"
           }
         }
       }
     },
-    "Vista" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "View"
+    "Vuoi eliminare “%@”?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do you want to delete “%@”?"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vista"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuoi eliminare “%@”?"
           }
         }
       }
     },
-    "Vuoi eliminare “%@”?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Do you want to delete “%@”?"
+    "cartella senza titolo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "untitled folder"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vuoi eliminare “%@”?"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cartella senza titolo"
           }
         }
       }
     },
-    "Vuoi eliminare %lld elementi?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Do you want to delete %lld items?"
+    "esempio.it oppure 192.168.1.10": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "example.com or 192.168.1.10"
           }
         },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vuoi eliminare %lld elementi?"
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "esempio.it oppure 192.168.1.10"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }
