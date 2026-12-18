@@ -13,6 +13,8 @@ A native macOS app (SwiftUI) for browsing remote file systems over SSH/SFTP, wit
 
 - Sidebar with saved servers, Home, Root and per-server Favorites.
 - List view (sortable columns: name, date, size, kind, permissions, owner) and icon view.
+- Finder-style outline: the disclosure triangle next to a folder shows its contents without entering it
+  (→ / ← on the keyboard, ⌥-click also expands subfolders, up to three levels).
 - Toolbar: Back/Forward, view mode, Actions, Upload, Download, Transfers, **Connections**, Info, search.
   - Click **Connections** to open the connection manager. The arrow menu lists your servers for a quick connect.
 - Downloads (folders included) to ~/Downloads or a folder of your choice; uploads by dragging from the Finder.

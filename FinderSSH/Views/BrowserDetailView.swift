@@ -89,6 +89,10 @@ struct FileListView: View {
                         .lineLimit(1)
                         .truncationMode(.middle)
                         .foregroundStyle(item.isHidden ? .secondary : .primary)
+                    if model.loadingChildren.contains(item.path) {
+                        ProgressView()
+                            .controlSize(.mini)
+                    }
                 }
             }
             .width(min: 160, ideal: 300)
@@ -128,8 +132,7 @@ struct FileListView: View {
             .width(min: 60, ideal: 90)
         } rows: {
             ForEach(model.displayedItems) { item in
-                TableRow(item)
-                    .itemProvider { model.dragProvider(for: item) }
+                FileRow(item: item, model: model, tree: model.showsTree)
             }
         }
         .tableStyle(.inset(alternatesRowBackgrounds: true))
@@ -141,6 +144,46 @@ struct FileListView: View {
         .onKeyPress(.space) {
             model.quickLookSelection()
             return .handled
+        }
+    }
+}
+
+/// Riga della vista a elenco: le cartelle hanno la freccetta per vederne il contenuto
+/// senza entrarci (vista ramificata come nel Finder); il contenuto si legge solo all'apertura.
+private struct FileRow: TableRowContent {
+    typealias TableRowValue = RemoteItem
+    let item: RemoteItem
+    let model: BrowserModel
+    let tree: Bool
+    /// Contenuto già letto della cartella.
+    let children: [RemoteItem]
+    /// Tutto il ramo visibile sotto la cartella: tenerlo qui fa sì che la tabella ridisegni
+    /// la riga anche quando cambia il contenuto di una sottocartella aperta.
+    let branch: [RemoteItem]
+
+    init(item: RemoteItem, model: BrowserModel, tree: Bool) {
+        self.item = item
+        self.model = model
+        self.tree = tree
+        self.children = tree && item.isDirectory ? model.displayedChildren(of: item.path) : []
+        self.branch = tree && item.isDirectory && model.isExpanded(item) ? model.visibleBranch(under: item.path) : []
+    }
+
+    @TableRowBuilder<RemoteItem>
+    var tableRowBody: some TableRowContent<RemoteItem> {
+        if tree && item.isDirectory {
+            DisclosureTableRow(item, isExpanded: Binding(
+                get: { model.isExpanded(item) },
+                set: { model.setExpanded(item, $0) }
+            )) {
+                ForEach(children) { child in
+                    FileRow(item: child, model: model, tree: tree)
+                }
+            }
+            .itemProvider { model.dragProvider(for: item) }
+        } else {
+            TableRow(item)
+                .itemProvider { model.dragProvider(for: item) }
         }
     }
 }
@@ -260,7 +303,7 @@ struct ItemContextMenu: View {
             Toggle("Mostra file nascosti", isOn: $model.showHidden)
             Button("Aggiorna") { model.refresh() }
         } else {
-            let single = ids.count == 1 ? model.items.first { ids.contains($0.id) } : nil
+            let single = ids.count == 1 ? ids.first.flatMap(model.item(withID:)) : nil
             Button("Apri") { model.open(ids: ids) }
             if single?.isDirectory == false {
                 Button("Anteprima rapida") {
@@ -363,7 +406,7 @@ struct StatusBarView: View {
     @EnvironmentObject private var model: BrowserModel
 
     var body: some View {
-        let total = model.displayedItems.count
+        let total = model.viewMode == .list ? model.visibleRows.count : model.displayedItems.count
         let selected = model.selection.count
         HStack {
             Spacer()

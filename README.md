@@ -13,6 +13,8 @@ App macOS nativa (SwiftUI) per sfogliare file system remoti via SSH/SFTP con l'a
 
 - Barra laterale con server salvati, Inizio, Radice e Preferiti per ogni server.
 - Vista a elenco (colonne ordinabili: nome, data, dimensione, tipo, permessi, proprietario) e a icone.
+- Vista ramificata come nel Finder: la freccetta accanto a una cartella ne mostra il contenuto senza entrarci
+  (→ / ← da tastiera, ⌥-clic apre anche le sottocartelle, fino a tre livelli).
 - Barra strumenti: Indietro/Avanti, vista, Azioni, Carica, Scarica, Trasferimenti, **Connessioni**, Informazioni, ricerca.
   - Clic su **Connessioni**: apre il gestore delle connessioni. Il menu a freccia elenca i server per connettersi al volo.
 - Download (anche di cartelle) in ~/Download o in una cartella a scelta, upload con il trascinamento dal Finder.

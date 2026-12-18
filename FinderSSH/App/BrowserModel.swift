@@ -94,6 +94,13 @@ final class BrowserModel: ObservableObject {
     @Published var quickLookURL: URL?
     @Published private(set) var transfers: [Transfer] = []
 
+    /// Cartelle aperte con la freccetta nella vista a elenco (percorsi).
+    @Published private(set) var expanded = Set<String>()
+    /// Contenuto già letto delle cartelle aperte con la freccetta.
+    @Published private(set) var children: [String: [RemoteItem]] = [:]
+    /// Cartelle di cui si sta leggendo il contenuto.
+    @Published private(set) var loadingChildren = Set<String>()
+
     // MARK: - Stato interno
 
     private var session: SFTPSession?
@@ -124,7 +131,60 @@ final class BrowserModel: ObservableObject {
     }
 
     var selectedItems: [RemoteItem] {
-        items.filter { selection.contains($0.id) }
+        allLoadedItems.filter { selection.contains($0.id) }
+    }
+
+    /// Elementi della cartella corrente più quelli delle cartelle aperte con la freccetta.
+    var allLoadedItems: [RemoteItem] {
+        var result = items
+        var seen = Set(items.map(\.id))
+        for path in expanded {
+            for child in children[path] ?? [] where seen.insert(child.id).inserted {
+                result.append(child)
+            }
+        }
+        return result
+    }
+
+    func item(withID id: RemoteItem.ID) -> RemoteItem? {
+        items.first { $0.id == id } ?? allLoadedItems.first { $0.id == id }
+    }
+
+    /// Vista ramificata attiva: solo nella vista a elenco e senza ricerca, come nel Finder.
+    var showsTree: Bool {
+        viewMode == .list && searchText.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
+    /// Contenuto di una cartella aperta con la freccetta, filtrato e ordinato come la cartella corrente.
+    func displayedChildren(of path: String) -> [RemoteItem] {
+        var list = children[path] ?? []
+        if !showHidden { list.removeAll { $0.isHidden } }
+        return list.sorted(using: sortOrder)
+    }
+
+    /// Righe visibili nella vista a elenco, comprese quelle delle cartelle aperte.
+    var visibleRows: [RemoteItem] {
+        guard showsTree else { return displayedItems }
+        return flatten(displayedItems)
+    }
+
+    /// Righe visibili sotto una cartella aperta con la freccetta.
+    func visibleBranch(under path: String) -> [RemoteItem] {
+        flatten(displayedChildren(of: path))
+    }
+
+    private func flatten(_ list: [RemoteItem]) -> [RemoteItem] {
+        var result: [RemoteItem] = []
+        func add(_ list: [RemoteItem]) {
+            for item in list {
+                result.append(item)
+                if item.isDirectory, expanded.contains(item.path) {
+                    add(displayedChildren(of: item.path))
+                }
+            }
+        }
+        add(list)
+        return result
     }
 
     var visibleTransfers: [Transfer] { transfers.filter(\.isVisible) }
@@ -287,6 +347,7 @@ final class BrowserModel: ObservableObject {
         connectionState = .disconnected
         items = []
         selection = []
+        resetTree()
         currentPath = "/"
         backStack = []
         forwardStack = []
@@ -342,7 +403,8 @@ final class BrowserModel: ObservableObject {
         let keep = selection
         Task {
             if await load(currentPath, history: .none) {
-                selection = keep.filter { id in items.contains { $0.id == id } }
+                let loaded = Set(allLoadedItems.map(\.id))
+                selection = keep.filter { loaded.contains($0) }
             }
         }
     }
@@ -375,11 +437,13 @@ final class BrowserModel: ObservableObject {
             case .none:
                 break
             }
+            if canonical != currentPath { resetTree() }
             currentPath = canonical
             items = list
             selection = []
             searchText = ""
             updateHistoryFlags()
+            if history == .none { await reloadExpanded() }
             return true
         } catch {
             guard token == loadToken else { return false }
@@ -387,6 +451,96 @@ final class BrowserModel: ObservableObject {
                                     message: ErrorText.describe(error))
             return false
         }
+    }
+
+    // MARK: - Vista ramificata
+
+    /// Apre o chiude una cartella con la freccetta. Con ⌥ apre anche le sottocartelle.
+    func setExpanded(_ item: RemoteItem, _ open: Bool) {
+        guard item.isDirectory else { return }
+        let recursive = NSEvent.modifierFlags.contains(.option)
+        if open {
+            Task { await expand(item.path, depth: recursive ? Self.maxRecursiveDepth : 0) }
+        } else {
+            collapse(item.path, recursive: recursive)
+        }
+    }
+
+    func isExpanded(_ item: RemoteItem) -> Bool { expanded.contains(item.path) }
+
+    /// Quanti livelli apre ⌥-clic sulla freccetta: ogni cartella costa una lettura sul server.
+    private static let maxRecursiveDepth = 3
+
+    private func expand(_ path: String, depth: Int) async {
+        expanded.insert(path)
+        if children[path] == nil || depth > 0 {
+            guard await loadChildren(of: path) else { return }
+        } else {
+            Task { await loadChildren(of: path) }
+        }
+        guard depth > 0 else { return }
+        for child in displayedChildren(of: path) where child.isDirectory && !child.isSymlink {
+            await expand(child.path, depth: depth - 1)
+        }
+    }
+
+    private func collapse(_ path: String, recursive: Bool) {
+        expanded.remove(path)
+        if recursive {
+            let prefix = path.hasSuffix("/") ? path : path + "/"
+            expanded = expanded.filter { !$0.hasPrefix(prefix) }
+        }
+        // Gli elementi selezionati dentro la cartella chiusa non sono più visibili.
+        let prefix = path.hasSuffix("/") ? path : path + "/"
+        selection = selection.filter { !$0.hasPrefix(prefix) }
+    }
+
+    @discardableResult
+    private func loadChildren(of path: String, silent: Bool = false) async -> Bool {
+        guard let session else { return false }
+        loadingChildren.insert(path)
+        defer { loadingChildren.remove(path) }
+        do {
+            let list = try await session.list(path)
+            guard self.session === session else { return false }
+            children[path] = list
+            return true
+        } catch {
+            guard self.session === session, expanded.contains(path) else { return false }
+            expanded.remove(path)
+            children[path] = nil
+            if silent { return false }
+            errorAlert = ErrorAlert(title: String(localized: "Impossibile aprire “\((path as NSString).lastPathComponent)”"),
+                                    message: ErrorText.describe(error))
+            return false
+        }
+    }
+
+    /// Rilegge le cartelle aperte con la freccetta (dopo un aggiornamento o una modifica).
+    private func reloadExpanded() async {
+        let visible = expanded.filter(isVisible)
+        children = children.filter { visible.contains($0.key) }
+        for path in visible.sorted() {
+            guard expanded.contains(path), isVisible(path) else { continue }
+            await loadChildren(of: path, silent: true)
+        }
+    }
+
+    /// Vero se la cartella aperta è davvero mostrata: tutte le cartelle sopra di lei,
+    /// fino a quella corrente, sono aperte anch'esse.
+    private func isVisible(_ path: String) -> Bool {
+        var p = RemoteItem.parent(of: path)
+        while p != currentPath {
+            guard expanded.contains(p), p != "/" else { return false }
+            p = RemoteItem.parent(of: p)
+        }
+        return true
+    }
+
+    private func resetTree() {
+        expanded = []
+        children = [:]
+        loadingChildren = []
     }
 
     private func updateHistoryFlags() {
@@ -404,7 +558,7 @@ final class BrowserModel: ObservableObject {
     // MARK: - Apertura
 
     func open(ids: Set<RemoteItem.ID>) {
-        let targets = items.filter { ids.contains($0.id) }
+        let targets = allLoadedItems.filter { ids.contains($0.id) }
         if targets.count == 1, let item = targets.first, item.isDirectory {
             navigate(to: item.path)
             return
@@ -585,7 +739,12 @@ final class BrowserModel: ObservableObject {
             runTransfer(name: url.lastPathComponent, direction: .upload, total: size, localURL: url) { session, counter in
                 try await session.upload(url, toDirectory: dir, progress: counter)
             } onSuccess: { [weak self] in
-                if self?.currentPath == dir { self?.refresh() }
+                guard let self else { return }
+                if self.currentPath == dir {
+                    self.refresh()
+                } else if self.expanded.contains(dir) {
+                    Task { await self.loadChildren(of: dir) }
+                }
             }
         }
         showTransfers = true
@@ -682,23 +841,37 @@ final class BrowserModel: ObservableObject {
             errorAlert = ErrorAlert(title: String(localized: "Nome non valido"), message: String(localized: "Il nome non può contenere “/”."))
             return
         }
-        if items.contains(where: { $0.name == name }) {
+        let parent = RemoteItem.parent(of: item.path)
+        let siblings = parent == currentPath ? items : (children[parent] ?? [])
+        if siblings.contains(where: { $0.name == name }) {
             errorAlert = ErrorAlert(title: String(localized: "Il nome “\(name)” è già in uso"),
                                     message: String(localized: "Scegli un nome diverso."))
             return
         }
-        let newPath = RemoteItem.join(RemoteItem.parent(of: item.path), name)
+        let newPath = RemoteItem.join(parent, name)
         Task {
             do {
                 try await session.rename(item.path, to: newPath)
-                if await load(currentPath, history: .none) {
-                    selection = [newPath]
-                }
+                if item.isDirectory { renameExpanded(from: item.path, to: newPath) }
+                await load(currentPath, history: .none)
+                selection = [newPath]
             } catch {
                 errorAlert = ErrorAlert(title: String(localized: "Impossibile rinominare “\(item.name)”"),
                                         message: ErrorText.describe(error))
             }
         }
+    }
+
+    /// Una cartella aperta con la freccetta e rinominata resta aperta col nuovo nome.
+    private func renameExpanded(from old: String, to new: String) {
+        let prefix = old + "/"
+        func map(_ p: String) -> String {
+            if p == old { return new }
+            if p.hasPrefix(prefix) { return new + "/" + p.dropFirst(prefix.count) }
+            return p
+        }
+        expanded = Set(expanded.map(map))
+        children = Dictionary(children.map { (map($0.key), $0.value) }, uniquingKeysWith: { a, _ in a })
     }
 
     func beginDelete() {
@@ -720,6 +893,10 @@ final class BrowserModel: ObservableObject {
                 } catch {
                     failures.append("\(item.name): \(ErrorText.describe(error))")
                 }
+            }
+            for item in targets where item.isDirectory {
+                collapse(item.path, recursive: true)
+                children[item.path] = nil
             }
             await load(currentPath, history: .none)
             if !failures.isEmpty {
