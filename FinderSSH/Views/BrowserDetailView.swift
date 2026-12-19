@@ -312,6 +312,7 @@ struct ItemContextMenu: View {
             Divider()
             Button("Ottieni informazioni") { model.showInspector = true }
             Button("Copia percorso") { model.copyPathOfSelection() }
+            Button("Apri nel Terminale") { model.openTerminal() }
             Divider()
             Toggle("Mostra file nascosti", isOn: $model.showHidden)
             Button("Aggiorna") { model.refresh() }
@@ -351,6 +352,7 @@ struct ItemContextMenu: View {
                 model.copyPathOfSelection()
             }
             if let single, single.isDirectory {
+                Button("Apri nel Terminale") { model.openTerminal(at: single.path) }
                 Button(model.isBookmarked(single.path) ? LocalizedStringKey("Rimuovi dai preferiti")
                                                        : LocalizedStringKey("Aggiungi ai preferiti")) {
                     model.selection = ids

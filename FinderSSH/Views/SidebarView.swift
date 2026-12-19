@@ -4,10 +4,12 @@ import SwiftUI
 struct SidebarView: View {
     @EnvironmentObject private var model: BrowserModel
     @EnvironmentObject private var store: ConnectionStore
+    @ObservedObject private var scanner = NetworkScanner.shared
 
     enum Item: Hashable {
         case server(UUID)
         case place(String)
+        case network(String)
     }
 
     private var selection: Binding<Item?> {
@@ -25,6 +27,13 @@ struct SidebarView: View {
                 if let profile = store.profile(id: id) { model.connect(profile) }
             case .place(let path):
                 model.navigate(to: path)
+            case .network(let id):
+                guard let server = scanner.servers.first(where: { $0.id == id }) else { return }
+                if let saved = savedProfile(for: server) {
+                    model.connect(saved)
+                } else {
+                    model.activeSheet = .quickConnect(server)
+                }
             case nil:
                 break
             }
@@ -71,6 +80,14 @@ struct SidebarView: View {
                     .buttonStyle(.plain)
                     .foregroundStyle(.secondary)
                 }
+                if model.isTemporaryConnection, let profile = model.profile {
+                    ServerRow(profile: profile, temporary: true)
+                        .tag(Item.server(profile.id))
+                        .contextMenu {
+                            Button("Salva come connessione…") { model.saveTemporaryConnection() }
+                            Button("Disconnetti") { model.disconnect() }
+                        }
+                }
                 ForEach(store.profiles) { profile in
                     ServerRow(profile: profile)
                         .tag(Item.server(profile.id))
@@ -83,13 +100,120 @@ struct SidebarView: View {
                         }
                 }
             }
+
+            Section {
+                ForEach(scanner.servers) { server in
+                    NetworkServerRow(server: server, saved: savedProfile(for: server) != nil)
+                        .tag(Item.network(server.id))
+                        .contextMenu {
+                            if let saved = savedProfile(for: server) {
+                                Button("Connetti") { model.connect(saved) }
+                            } else {
+                                Button("Connetti…") { model.activeSheet = .quickConnect(server) }
+                            }
+                            Button("Copia indirizzo") {
+                                NSPasteboard.general.clearContents()
+                                NSPasteboard.general.setString(server.address, forType: .string)
+                            }
+                        }
+                }
+                if scanner.servers.isEmpty {
+                    Text(scanner.isScanning ? LocalizedStringKey("Ricerca in corso…") : LocalizedStringKey("Nessun server trovato"))
+                        .font(.callout)
+                        .foregroundStyle(.tertiary)
+                }
+            } header: {
+                NetworkSectionHeader()
+            }
         }
         .listStyle(.sidebar)
+        .onAppear { scanner.startIfNeeded() }
+    }
+
+    /// Connessione salvata che punta allo stesso server (per nome o indirizzo e porta).
+    private func savedProfile(for server: DiscoveredServer) -> ConnectionProfile? {
+        let names = Set([server.address, server.connectHost, server.displayName].map { $0.lowercased() })
+        return store.profiles.first { names.contains($0.trimmedHost.lowercased()) && $0.port == server.port }
+    }
+}
+
+/// Intestazione della sezione "Rete": avanzamento della ricerca e menu delle subnet.
+private struct NetworkSectionHeader: View {
+    @EnvironmentObject private var model: BrowserModel
+    @ObservedObject private var scanner = NetworkScanner.shared
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Text("Rete")
+            Spacer()
+            if scanner.isScanning {
+                ProgressView().controlSize(.mini)
+            }
+            Menu {
+                Button("Cerca di nuovo") { scanner.rescan() }
+                Button("Cerca in un'altra subnet…") { model.activeSheet = .addSubnet }
+                let locals = scanner.localSubnetDescriptions
+                if !locals.isEmpty {
+                    Section("Reti di questo Mac") {
+                        ForEach(locals, id: \.self) { Text($0) }
+                    }
+                }
+                if !scanner.extraSubnets.isEmpty {
+                    Section("Altre subnet (clic per rimuovere)") {
+                        ForEach(scanner.extraSubnets, id: \.self) { subnet in
+                            Button(subnet) { scanner.removeSubnet(subnet) }
+                        }
+                    }
+                }
+            } label: {
+                Image(systemName: "ellipsis.circle")
+            }
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            .fixedSize()
+            .help("Cerca server SSH nella rete")
+        }
+    }
+}
+
+/// Server SSH trovato in rete.
+private struct NetworkServerRow: View {
+    let server: DiscoveredServer
+    let saved: Bool
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(server.displayName).lineLimit(1)
+                Text(subtitle)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+        } icon: {
+            Image(systemName: server.isThisMac ? "desktopcomputer" : (saved ? "server.rack" : "network"))
+        }
+        .help(help)
+    }
+
+    private var subtitle: String {
+        var s = server.displayName == server.address ? (server.softwareDescription ?? server.address) : server.address
+        if server.isThisMac { s += " · " + String(localized: "questo Mac") }
+        return s
+    }
+
+    private var help: String {
+        var lines = [server.connectHost == server.address ? server.address : "\(server.connectHost) – \(server.address)"]
+        if let banner = server.banner { lines.append(banner) }
+        lines.append(saved ? String(localized: "Connessione salvata: clic per connetterti")
+                           : String(localized: "Clic per connetterti o creare una connessione"))
+        return lines.joined(separator: "\n")
     }
 }
 
 private struct ServerRow: View {
     let profile: ConnectionProfile
+    var temporary = false
     @EnvironmentObject private var model: BrowserModel
 
     private var isActive: Bool { model.profile?.id == profile.id }
@@ -99,7 +223,7 @@ private struct ServerRow: View {
             Label {
                 Text(profile.displayName).lineLimit(1)
             } icon: {
-                Image(systemName: "server.rack")
+                Image(systemName: temporary ? "bolt.horizontal" : "server.rack")
             }
             Spacer(minLength: 4)
             if isActive && model.connectionState == .connecting {
@@ -116,6 +240,7 @@ private struct ServerRow: View {
                 .help("Disconnetti")
             }
         }
-        .help(profile.endpointDescription)
+        .help(temporary ? String(localized: "\(profile.endpointDescription) – connessione estemporanea, non salvata")
+                        : profile.endpointDescription)
     }
 }

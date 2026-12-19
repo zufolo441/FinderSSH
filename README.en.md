@@ -13,6 +13,13 @@ A native macOS app (SwiftUI) for browsing remote file systems over SSH/SFTP, wit
 
 - Sidebar with saved servers, Home, Root and per-server Favorites.
 - List view (sortable columns: name, date, size, kind, permissions, owner) and icon view.
+- **Network** section in the sidebar: lists the SSH servers on the local network (those announcing themselves
+  via Bonjour and those answering on port 22 in the Mac's subnets), so you don't have to remember addresses.
+  From the ⋯ menu you can also search other subnets (e.g. `10.0.5.0/24` or `10.0.5.10-50`, up to 4096 addresses),
+  which are remembered. Clicking a server asks for credentials for a one-off connection, or creates a saved
+  connection; a one-off connection can be saved later.
+- **Terminal** toolbar button: opens an SSH shell on the server, already in the current folder
+  (from the context menu also in a selected folder).
 - Finder-style outline: the disclosure triangle next to a folder shows its contents without entering it
   (→ / ← on the keyboard, ⌥-click also expands subfolders, up to three levels).
 - Toolbar: Back/Forward, view mode, Actions, Upload, Download, Transfers, **Connections**, Info, search.

@@ -66,6 +66,22 @@
         }
       }
     },
+    "%@ – connessione estemporanea, non salvata": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – one-off connection, not saved"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – connessione estemporanea, non salvata"
+          }
+        }
+      }
+    },
     "%@: esiste già un elemento con questo nome in “%@”": {
       "localizations": {
         "en": {
@@ -306,6 +322,22 @@
         }
       }
     },
+    "Altre subnet (clic per rimuovere)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other subnets (click to remove)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Altre subnet (clic per rimuovere)"
+          }
+        }
+      }
+    },
     "Altri": {
       "localizations": {
         "en": {
@@ -386,6 +418,22 @@
         }
       }
     },
+    "Apri nel Terminale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Terminal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri nel Terminale"
+          }
+        }
+      }
+    },
     "Apri shell SSH nel Terminale": {
       "localizations": {
         "en": {
@@ -398,6 +446,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apri shell SSH nel Terminale"
+          }
+        }
+      }
+    },
+    "Apri un terminale SSH su %@ in %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open an SSH terminal on %1$@ in %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri un terminale SSH su %@ in %@"
+          }
+        }
+      }
+    },
+    "Apri un terminale SSH sul server nella cartella aperta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open an SSH terminal on the server in the current folder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri un terminale SSH sul server nella cartella aperta"
           }
         }
       }
@@ -642,6 +722,22 @@
         }
       }
     },
+    "Cartella non trovata: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder not found: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cartella non trovata: %@"
+          }
+        }
+      }
+    },
     "Cartella superiore": {
       "localizations": {
         "en": {
@@ -690,6 +786,38 @@
         }
       }
     },
+    "Cerca": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca"
+          }
+        }
+      }
+    },
+    "Cerca di nuovo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Again"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca di nuovo"
+          }
+        }
+      }
+    },
     "Cerca in questa cartella": {
       "localizations": {
         "en": {
@@ -702,6 +830,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cerca in questa cartella"
+          }
+        }
+      }
+    },
+    "Cerca in un'altra subnet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Another Subnet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca in un'altra subnet"
+          }
+        }
+      }
+    },
+    "Cerca in un'altra subnet…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Another Subnet…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca in un'altra subnet…"
+          }
+        }
+      }
+    },
+    "Cerca server SSH nella rete": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find SSH servers on the network"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca server SSH nella rete"
           }
         }
       }
@@ -814,6 +990,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cifratura della chiave non supportata (%@)."
+          }
+        }
+      }
+    },
+    "Clic per connetterti o creare una connessione": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click to connect or create a connection"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clic per connetterti o creare una connessione"
           }
         }
       }
@@ -978,6 +1170,22 @@
         }
       }
     },
+    "Connessione salvata: clic per connetterti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved connection: click to connect"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione salvata: clic per connetterti"
+          }
+        }
+      }
+    },
     "Connessioni": {
       "localizations": {
         "en": {
@@ -1042,6 +1250,22 @@
         }
       }
     },
+    "Connetti a “%@”": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to “%@”"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connetti a “%@”"
+          }
+        }
+      }
+    },
     "Connettiti a un server": {
       "localizations": {
         "en": {
@@ -1054,6 +1278,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connettiti a un server"
+          }
+        }
+      }
+    },
+    "Connetti…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connetti…"
+          }
+        }
+      }
+    },
+    "Copia indirizzo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Address"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia indirizzo"
           }
         }
       }
@@ -1086,6 +1342,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crea"
+          }
+        }
+      }
+    },
+    "Crea connessione…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create Connection…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crea connessione…"
           }
         }
       }
@@ -1714,6 +1986,22 @@
         }
       }
     },
+    "Impossibile aprire il Terminale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can’t open Terminal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile aprire il Terminale"
+          }
+        }
+      }
+    },
     "Impossibile aprire “%@”": {
       "localizations": {
         "en": {
@@ -1854,6 +2142,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Indirizzo"
+          }
+        }
+      }
+    },
+    "Indirizzo e maschera (es. 10.0.5.0/24) oppure un intervallo (es. 10.0.5.10-50). Al massimo 4096 indirizzi; la subnet viene ricordata.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Address and mask (e.g. 10.0.5.0/24) or a range (e.g. 10.0.5.10-50). Up to 4096 addresses; the subnet is remembered."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indirizzo e maschera (es. 10.0.5.0/24) oppure un intervallo (es. 10.0.5.10-50). Al massimo 4096 indirizzi; la subnet viene ricordata."
           }
         }
       }
@@ -2302,6 +2606,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nessun risultato"
+          }
+        }
+      }
+    },
+    "Nessun server trovato": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No servers found"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun server trovato"
           }
         }
       }
@@ -2882,6 +3202,54 @@
         }
       }
     },
+    "Rete": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Network"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rete"
+          }
+        }
+      }
+    },
+    "Reti di questo Mac": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Mac’s networks"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reti di questo Mac"
+          }
+        }
+      }
+    },
+    "Ricerca in corso…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ricerca in corso…"
+          }
+        }
+      }
+    },
     "Ricorda nel Portachiavi": {
       "localizations": {
         "en": {
@@ -2974,6 +3342,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salta esistenti"
+          }
+        }
+      }
+    },
+    "Salva come connessione…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save as Connection…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva come connessione…"
           }
         }
       }
@@ -3170,6 +3554,22 @@
         }
       }
     },
+    "Scrivi ad esempio 10.0.5.0/24 o 10.0.5.10-50 (al massimo 4096 indirizzi).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter for example 10.0.5.0/24 or 10.0.5.10-50 (up to 4096 addresses)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrivi ad esempio 10.0.5.0/24 o 10.0.5.10-50 (al massimo 4096 indirizzi)."
+          }
+        }
+      }
+    },
     "Seleziona un elemento per vederne le informazioni.": {
       "localizations": {
         "en": {
@@ -3282,6 +3682,22 @@
         }
       }
     },
+    "Subnet non valida": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid subnet"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subnet non valida"
+          }
+        }
+      }
+    },
     "Supportate chiavi Ed25519, ECDSA e RSA in formato OpenSSH. La passphrase viene salvata nel Portachiavi.": {
       "localizations": {
         "en": {
@@ -3294,6 +3710,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supportate chiavi Ed25519, ECDSA e RSA in formato OpenSSH. La passphrase viene salvata nel Portachiavi."
+          }
+        }
+      }
+    },
+    "Terminale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminale"
           }
         }
       }
@@ -3550,6 +3982,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "esempio.it oppure 192.168.1.10"
+          }
+        }
+      }
+    },
+    "questo Mac": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "this Mac"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "questo Mac"
+          }
+        }
+      }
+    },
+    "“Connetti” apre una connessione estemporanea, che non viene salvata. “Crea connessione…” la aggiunge alle connessioni salvate, con nome e opzioni.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Connect” opens a one-off connection that isn’t saved. “Create Connection…” adds it to your saved connections, with a name and options."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Connetti” apre una connessione estemporanea, che non viene salvata. “Crea connessione…” la aggiunge alle connessioni salvate, con nome e opzioni."
           }
         }
       }

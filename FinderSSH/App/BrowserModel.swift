@@ -15,6 +15,9 @@ final class BrowserModel: ObservableObject {
 
     enum ActiveSheet: Identifiable {
         case connections(createNew: Bool)
+        case editConnection(UUID)
+        case quickConnect(DiscoveredServer)
+        case addSubnet
         case password(PasswordPrompt)
         case newFolder
         case rename(RemoteItem)
@@ -24,6 +27,9 @@ final class BrowserModel: ObservableObject {
         var id: String {
             switch self {
             case .connections: return "connections"
+            case .editConnection(let id): return "edit-\(id)"
+            case .quickConnect(let server): return "quick-\(server.id)"
+            case .addSubnet: return "addSubnet"
             case .password(let p): return "password-\(p.id)"
             case .newFolder: return "newFolder"
             case .rename(let item): return "rename-\(item.id)"
@@ -104,6 +110,10 @@ final class BrowserModel: ObservableObject {
     // MARK: - Stato interno
 
     private var session: SFTPSession?
+    /// Connessione estemporanea (avviata da un server trovato in rete, non salvata).
+    private var temporaryProfileID: UUID?
+    /// Password o passphrase della connessione estemporanea, salvate solo se la si rende stabile.
+    private var temporarySecret: (password: String?, passphrase: String?)
     private var connectTask: Task<Void, Never>?
     private var backStack: [String] = []
     private var forwardStack: [String] = []
@@ -215,6 +225,10 @@ final class BrowserModel: ObservableObject {
     // MARK: - Connessione
 
     func connect(_ profile: ConnectionProfile, password: String? = nil, passphrase: String? = nil) {
+        if profile.id != temporaryProfileID {
+            temporaryProfileID = nil
+            temporarySecret = (nil, nil)
+        }
         if let current = self.profile, current.id == profile.id, connectionState != .disconnected,
            password == nil, passphrase == nil {
             navigate(to: homePath)
@@ -239,10 +253,40 @@ final class BrowserModel: ObservableObject {
         }
     }
 
+    /// Connessione estemporanea a un server trovato in rete: non viene salvata
+    /// (si può rendere stabile in seguito con "Salva come connessione").
+    func connectTemporary(_ profile: ConnectionProfile, password: String?, passphrase: String?) {
+        temporaryProfileID = profile.id
+        temporarySecret = (password, passphrase)
+        connect(profile, password: password, passphrase: passphrase)
+    }
+
+    var isTemporaryConnection: Bool {
+        profile != nil && profile?.id == temporaryProfileID
+    }
+
+    /// Rende stabile la connessione estemporanea in corso: la aggiunge alle connessioni salvate.
+    func saveTemporaryConnection() {
+        guard isTemporaryConnection, let profile else { return }
+        if let password = temporarySecret.password, !password.isEmpty {
+            Keychain.set(password, for: profile.passwordAccount)
+        }
+        if let passphrase = temporarySecret.passphrase, !passphrase.isEmpty {
+            Keychain.set(passphrase, for: profile.passphraseAccount)
+        }
+        temporaryProfileID = nil
+        temporarySecret = (nil, nil)
+        store.profiles.append(profile)
+        activeSheet = .editConnection(profile.id)
+    }
+
     /// Chiamato dal foglio della password.
     func submitSecret(_ secret: String, remember: Bool, for prompt: PasswordPrompt) {
         let account = prompt.kind == .password ? prompt.profile.passwordAccount : prompt.profile.passphraseAccount
-        if remember {
+        if prompt.profile.id == temporaryProfileID {
+            // Connessione estemporanea: niente Portachiavi finché non viene salvata.
+            if prompt.kind == .password { temporarySecret.password = secret } else { temporarySecret.passphrase = secret }
+        } else if remember {
             Keychain.set(secret, for: account)
         }
         switch prompt.kind {
@@ -1029,12 +1073,50 @@ final class BrowserModel: ObservableObject {
     }
 
     func openInTerminal() {
-        guard let url = profile?.sshURL else { return }
-        NSWorkspace.shared.open(url)
+        openTerminal()
+    }
+
+    /// Apre un terminale SSH sul server, già nella cartella indicata (di solito quella aperta).
+    /// Usa un file .command, che si apre con il Terminale (o con l'app scelta per questi file).
+    func openTerminal(at path: String? = nil) {
+        guard let profile, isConnected, let script = terminalScript(at: path) else { return }
+        let directory = path ?? currentPath
+
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FinderSSH-terminal", isDirectory: true)
+        let safeName = profile.displayName.replacingOccurrences(of: "/", with: "-")
+        let url = dir.appendingPathComponent("\(safeName) – \((directory as NSString).lastPathComponent).command")
+        do {
+            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+            try script.write(to: url, atomically: true, encoding: .utf8)
+            try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: url.path)
+            NSWorkspace.shared.open(url)
+        } catch {
+            errorAlert = ErrorAlert(title: String(localized: "Impossibile aprire il Terminale"),
+                                    message: error.localizedDescription)
+        }
+    }
+
+    /// Script che apre la shell SSH nella cartella indicata.
+    func terminalScript(at path: String? = nil) -> String? {
+        guard let profile else { return nil }
+        let directory = path ?? currentPath
+        var args = ["/usr/bin/ssh", "-t"]
+        if profile.port != 22 { args += ["-p", String(profile.port)] }
+        if profile.auth == .privateKey { args += ["-i", profile.expandedKeyPath] }
+        args.append("\(profile.trimmedUser)@\(profile.trimmedHost)")
+        let missing = String(localized: "Cartella non trovata: \(directory)")
+        args.append("cd \(Self.shellQuote(directory)) 2>/dev/null || echo \(Self.shellQuote(missing)); exec \"${SHELL:-/bin/sh}\" -l")
+        let script = "#!/bin/sh\nrm -f \"$0\"\nexec " + args.map(Self.shellQuote).joined(separator: " ") + "\n"
+        return script
+    }
+
+    static func shellQuote(_ s: String) -> String {
+        if !s.isEmpty, s.allSatisfy({ $0.isLetter || $0.isNumber || "@%+=:,./-_".contains($0) }) { return s }
+        return "'" + s.replacingOccurrences(of: "'", with: "'\\''") + "'"
     }
 
     func toggleBookmarkForCurrentFolder() {
-        guard let profile else { return }
+        guard let profile, store.profile(id: profile.id) != nil else { return }
         let path = selectedItems.count == 1 && selectedItems[0].isDirectory ? selectedItems[0].path : currentPath
         store.toggleBookmark(path, profileID: profile.id)
         self.profile = store.profile(id: profile.id)
@@ -1052,7 +1134,7 @@ final class BrowserModel: ObservableObject {
 
     /// Aggiorna il profilo corrente se è stato modificato nel gestore connessioni.
     func profileDidChange() {
-        guard let p = profile else { return }
+        guard let p = profile, p.id != temporaryProfileID else { return }
         if let updated = store.profile(id: p.id) {
             profile = updated
         } else {

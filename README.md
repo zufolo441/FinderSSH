@@ -13,6 +13,13 @@ App macOS nativa (SwiftUI) per sfogliare file system remoti via SSH/SFTP con l'a
 
 - Barra laterale con server salvati, Inizio, Radice e Preferiti per ogni server.
 - Vista a elenco (colonne ordinabili: nome, data, dimensione, tipo, permessi, proprietario) e a icone.
+- Sezione **Rete** nella barra laterale: elenca i server SSH della rete locale (quelli che si annunciano
+  con Bonjour e quelli che rispondono sulla porta 22 nelle subnet del Mac), senza doverne ricordare l'indirizzo.
+  Dal menu ⋯ si possono cercare anche altre subnet (es. `10.0.5.0/24` o `10.0.5.10-50`, al massimo 4096 indirizzi),
+  che vengono ricordate. Un clic su un server chiede le credenziali per una connessione estemporanea,
+  oppure crea una connessione salvata; una connessione estemporanea si può salvare in seguito.
+- Pulsante **Terminale** nella barra strumenti: apre una shell SSH sul server, già nella cartella aperta
+  (dal menu contestuale anche in una cartella selezionata).
 - Vista ramificata come nel Finder: la freccetta accanto a una cartella ne mostra il contenuto senza entrarci
   (→ / ← da tastiera, ⌥-clic apre anche le sottocartelle, fino a tre livelli).
 - Barra strumenti: Indietro/Avanti, vista, Azioni, Carica, Scarica, Trasferimenti, **Connessioni**, Informazioni, ricerca.

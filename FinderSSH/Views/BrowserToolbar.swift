@@ -87,6 +87,18 @@ struct BrowserToolbar: ToolbarContent {
 
         ToolbarItem(placement: .primaryAction) {
             Button {
+                model.openTerminal()
+            } label: {
+                Label("Terminale", systemImage: "apple.terminal")
+            }
+            .help(model.isConnected
+                  ? String(localized: "Apri un terminale SSH su \(model.profile?.displayName ?? "") in \(model.currentPath)")
+                  : String(localized: "Apri un terminale SSH sul server nella cartella aperta"))
+            .disabled(!model.isConnected)
+        }
+
+        ToolbarItem(placement: .primaryAction) {
+            Button {
                 model.showInspector.toggle()
             } label: {
                 Label("Informazioni", systemImage: "info.circle")
@@ -135,6 +147,9 @@ struct ConnectionsToolbarButton: View {
             if model.connectionState != .disconnected {
                 Divider()
                 Button("Apri shell SSH nel Terminale") { model.openInTerminal() }
+                if model.isTemporaryConnection {
+                    Button("Salva come connessione…") { model.saveTemporaryConnection() }
+                }
                 Button("Disconnetti") { model.disconnect() }
             }
         } label: {

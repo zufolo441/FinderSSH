@@ -59,6 +59,23 @@ private struct SheetContent: View {
         switch sheet {
         case .connections(let createNew):
             ConnectionsManagerView(createNew: createNew)
+        case .editConnection(let id):
+            ConnectionsManagerView(createNew: false, selectID: id)
+        case .quickConnect(let server):
+            QuickConnectView(server: server)
+        case .addSubnet:
+            TextPromptView(
+                title: "Cerca in un'altra subnet",
+                message: "Indirizzo e maschera (es. 10.0.5.0/24) oppure un intervallo (es. 10.0.5.10-50). Al massimo 4096 indirizzi; la subnet viene ricordata.",
+                initialText: "",
+                confirmTitle: "Cerca"
+            ) { text in
+                if !NetworkScanner.shared.addSubnet(text) {
+                    model.errorAlert = BrowserModel.ErrorAlert(
+                        title: String(localized: "Subnet non valida"),
+                        message: String(localized: "Scrivi ad esempio 10.0.5.0/24 o 10.0.5.10-50 (al massimo 4096 indirizzi)."))
+                }
+            }
         case .password(let prompt):
             PasswordPromptView(prompt: prompt)
         case .newFolder:

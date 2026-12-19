@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 /// Gestore delle connessioni SSH/SFTP: elenco a sinistra, modifica a destra.
 struct ConnectionsManagerView: View {
     let createNew: Bool
+    var selectID: UUID?
 
     @EnvironmentObject private var store: ConnectionStore
     @EnvironmentObject private var model: BrowserModel
@@ -27,6 +28,8 @@ struct ConnectionsManagerView: View {
         .onAppear {
             if createNew {
                 selectedID = store.addNew().id
+            } else if let selectID, store.profile(id: selectID) != nil {
+                selectedID = selectID
             } else {
                 selectedID = model.profile?.id ?? store.profiles.first?.id
             }
