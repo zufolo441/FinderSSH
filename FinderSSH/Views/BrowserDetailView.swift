@@ -485,6 +485,13 @@ struct WelcomeView: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .contextMenu {
+                                Button("Connetti") { model.connect(profile) }
+                                Button("Apri nel Terminale") { model.openTerminal(for: profile) }
+                                Divider()
+                                Button("Modifica…") { model.activeSheet = .editConnection(profile.id) }
+                            }
+                            .help(String(localized: "\(profile.endpointDescription) – clic per connetterti; clic destro per aprirla nel Terminale"))
                         }
                     }
                     .frame(maxWidth: 560)

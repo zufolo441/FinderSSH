@@ -1,87 +1,89 @@
 # Finder SSH
 
-🇮🇹 Italiano · [🇬🇧 English](README.en.md)
+🇬🇧 English · [🇮🇹 Italiano](README.it.md)
 
-App macOS nativa (SwiftUI) per sfogliare file system remoti via SSH/SFTP con l'aspetto del Finder.
+A native macOS app (SwiftUI) for browsing remote file systems over SSH/SFTP, with the look and feel of the Finder.
 
-## Avvio
+## Getting started
 
-1. Apri `FinderSSH.xcodeproj` con Xcode (al primo avvio scarica le dipendenze Swift Package).
-2. Premi ▶︎ (Product › Run, ⌘R).
+1. Open `FinderSSH.xcodeproj` in Xcode (the Swift Package dependencies are downloaded on first launch).
+2. Press ▶︎ (Product › Run, ⌘R).
 
-## Funzioni
+## Features
 
-- Barra laterale con server salvati, Inizio, Radice e Preferiti per ogni server.
-- Vista a elenco (colonne ordinabili: nome, data, dimensione, tipo, permessi, proprietario) e a icone.
-- Sezione **Rete** nella barra laterale: elenca i server SSH della rete locale (quelli che si annunciano
-  con Bonjour e quelli che rispondono sulla porta 22 nelle subnet del Mac), senza doverne ricordare l'indirizzo.
-  Dal menu ⋯ si possono cercare anche altre subnet (es. `10.0.5.0/24` o `10.0.5.10-50`, al massimo 4096 indirizzi),
-  che vengono ricordate. Un clic su un server chiede le credenziali per una connessione estemporanea,
-  oppure crea una connessione salvata; una connessione estemporanea si può salvare in seguito.
-- Pulsante **Terminale** nella barra strumenti: apre una shell SSH sul server, già nella cartella aperta
-  (dal menu contestuale anche in una cartella selezionata).
-- Vista ramificata come nel Finder: la freccetta accanto a una cartella ne mostra il contenuto senza entrarci
-  (→ / ← da tastiera, ⌥-clic apre anche le sottocartelle, fino a tre livelli).
-- Barra strumenti: Indietro/Avanti, vista, Azioni, Carica, Scarica, Trasferimenti, **Connessioni**, Informazioni, ricerca.
-  - Clic su **Connessioni**: apre il gestore delle connessioni. Il menu a freccia elenca i server per connettersi al volo.
-- Download (anche di cartelle) in ~/Download o in una cartella a scelta, upload con il trascinamento dal Finder.
-- Trascinamento da e verso il Finder di file e cartelle: trascinali sul Finder per scaricarli,
-  rilasciali su una cartella della finestra per caricarli lì. Dentro la finestra il trascinamento
-  sposta gli elementi sul server, come nel Finder.
-- Nuova cartella, rinomina, eliminazione (anche ricorsiva), copia percorso.
-- Doppio clic su un file: lo apre con l'app predefinita. Spazio: Anteprima rapida.
-- Pannello Informazioni (⌘I) con permessi, proprietario e date.
-- Autenticazione con password o chiave (Ed25519, ECDSA, RSA con `rsa-sha2-512`, anche protette da passphrase).
-  Password e passphrase sono salvate nel Portachiavi.
-- Verifica della chiave del server alla prima connessione e avviso se cambia
-  (archivio in `~/Library/Application Support/FinderSSH/known_hosts.json`).
-- Importazione degli host da `~/.ssh/config`.
-- "Apri shell SSH nel Terminale" (menu Server).
-- Interfaccia in italiano e inglese: la lingua segue le impostazioni di sistema.
+- Sidebar with saved servers, Home, Root and per-server Favorites.
+- List view (sortable columns: name, date, size, kind, permissions, owner) and icon view.
+- **Network** section in the sidebar: lists the SSH servers on the local network (those announcing themselves
+  via Bonjour and those answering on port 22 in the Mac's subnets), so you don't have to remember addresses.
+  From the ⋯ menu you can also search other subnets (e.g. `10.0.5.0/24` or `10.0.5.10-50`, up to 4096 addresses),
+  which are remembered. Clicking a server asks for credentials for a one-off connection, or creates a saved
+  connection; a one-off connection can be saved later.
+- **Terminal** toolbar button: opens an SSH shell on the server, already in the current folder
+  (from the context menu also in a selected folder), using the connection's saved credentials:
+  no password to type and no host key confirmation. "Open in Terminal" in the context menu of a saved
+  connection (sidebar or connection icons) opens the shell directly, without connecting the browser.
+- Finder-style outline: the disclosure triangle next to a folder shows its contents without entering it
+  (→ / ← on the keyboard, ⌥-click also expands subfolders, up to three levels).
+- Toolbar: Back/Forward, view mode, Actions, Upload, Download, Transfers, **Connections**, Info, search.
+  - Click **Connections** to open the connection manager. The arrow menu lists your servers for a quick connect.
+- Downloads (folders included) to ~/Downloads or a folder of your choice; uploads by dragging from the Finder.
+- Drag and drop files and folders to and from the Finder: drag them to the Finder to download,
+  drop them on a folder in the window to upload there. Within the window, dragging moves items
+  on the server, as in the Finder.
+- New folder, rename, delete (recursive too), copy path.
+- Double-click a file to open it with its default app. Space: Quick Look.
+- Info panel (⌘I) with permissions, owner and dates.
+- Password or key authentication (Ed25519, ECDSA, RSA with `rsa-sha2-512`, passphrase-protected keys too).
+  Passwords and passphrases are stored in the Keychain.
+- Server key verification on first connection, with a warning if it changes
+  (stored in `~/Library/Application Support/FinderSSH/known_hosts.json`).
+- Host import from `~/.ssh/config`.
+- "Open SSH Shell in Terminal" (Server menu).
+- Italian and English user interface: the language follows the system settings.
 
-## Scorciatoie
+## Keyboard shortcuts
 
-| Azione | Tasti |
+| Action | Keys |
 |---|---|
-| Connessioni | ⌘K |
-| Nuova cartella | ⇧⌘N |
-| Apri / Cartella superiore | ⌘↓ / ⌘↑ |
-| Indietro / Avanti | ⌘[ / ⌘] |
-| Vai alla cartella | ⇧⌘G |
-| Elimina | ⌘⌫ |
-| Icone / Elenco | ⌘1 / ⌘2 |
-| File nascosti | ⇧⌘. |
-| Aggiorna | ⌘R |
+| Connections | ⌘K |
+| New folder | ⇧⌘N |
+| Open / Enclosing folder | ⌘↓ / ⌘↑ |
+| Back / Forward | ⌘[ / ⌘] |
+| Go to folder | ⇧⌘G |
+| Delete | ⌘⌫ |
+| Icons / List | ⌘1 / ⌘2 |
+| Hidden files | ⇧⌘. |
+| Refresh | ⌘R |
 
-## Distribuzione
+## Distribution
 
 ```
 ./scripts/crea-distribuzione.sh
 ```
 
-Crea `dist/FinderSSH-<versione>.dmg` e `dist/FinderSSH-<versione>.pkg` (app Universal, Apple Silicon e Intel).
-Per la firma Developer ID e la notarizzazione vedi le istruzioni in cima allo script.
+Creates `dist/FinderSSH-<version>.dmg` and `dist/FinderSSH-<version>.pkg` (Universal app, Apple Silicon and Intel).
+For Developer ID signing and notarization, see the instructions at the top of the script.
 
-## Traduzioni
+## Translations
 
-I testi sono nel String Catalog `FinderSSH/Localizable.xcstrings` (lingua di partenza: italiano).
-Le nuove stringhe compaiono nel catalogo dopo una compilazione in Xcode, dove si possono tradurre.
-Per aggiungere una lingua: in Xcode, progetto › Info › Localizations › **+**.
+The strings live in the String Catalog `FinderSSH/Localizable.xcstrings` (source language: Italian).
+New strings show up in the catalog after a build in Xcode, where they can be translated.
+To add a language: in Xcode, project › Info › Localizations › **+**.
 
-## Struttura
+## Project layout
 
-- `FinderSSH/App` – avvio dell'app, menu, `BrowserModel` (stato della finestra).
-- `FinderSSH/Models` – connessioni salvate, Portachiavi, elementi remoti, trasferimenti.
-- `FinderSSH/SSH` – sessione SFTP (Citadel), lettura chiavi OpenSSH, verifica chiave host.
-- `FinderSSH/Views` – interfaccia SwiftUI.
-- `FinderSSH/CBcrypt` – bcrypt_pbkdf (OpenBSD) per decifrare le chiavi protette da passphrase.
+- `FinderSSH/App` – app entry point, menus, `BrowserModel` (window state).
+- `FinderSSH/Models` – saved connections, Keychain, remote items, transfers.
+- `FinderSSH/SSH` – SFTP session (Citadel), OpenSSH key parsing, host key verification.
+- `FinderSSH/Views` – SwiftUI interface.
+- `FinderSSH/CBcrypt` – bcrypt_pbkdf (OpenBSD) for decrypting passphrase-protected keys.
 
-## Limiti noti
+## Known limitations
 
-- Non legge `~/.ssh/known_hosts` né usa `ssh-agent`: le chiavi vanno indicate come file.
-- L'autenticazione "keyboard-interactive" (es. OTP/2FA) non è supportata, solo password e chiavi.
-- I file aperti con doppio clic sono copie temporanee: le modifiche non vengono ricaricate sul server.
+- `~/.ssh/known_hosts` and `ssh-agent` are not used: keys must be selected as files.
+- "keyboard-interactive" authentication (e.g. OTP/2FA) is not supported, only passwords and keys.
+- Files opened with a double-click are temporary copies: changes are not uploaded back to the server.
 
-## Licenza
+## License
 
-MIT – vedi [LICENSE](LICENSE).
+MIT – see [LICENSE](LICENSE).

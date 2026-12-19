@@ -85,6 +85,7 @@ struct SidebarView: View {
                         .tag(Item.server(profile.id))
                         .contextMenu {
                             Button("Salva come connessione…") { model.saveTemporaryConnection() }
+                            Button("Apri nel Terminale") { model.openTerminal() }
                             Button("Disconnetti") { model.disconnect() }
                         }
                 }
@@ -93,7 +94,8 @@ struct SidebarView: View {
                         .tag(Item.server(profile.id))
                         .contextMenu {
                             Button("Connetti") { model.connect(profile) }
-                            Button("Modifica…") { model.activeSheet = .connections(createNew: false) }
+                            Button("Apri nel Terminale") { model.openTerminal(for: profile) }
+                            Button("Modifica…") { model.activeSheet = .editConnection(profile.id) }
                             if model.profile?.id == profile.id {
                                 Button("Disconnetti") { model.disconnect() }
                             }

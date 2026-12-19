@@ -66,6 +66,22 @@
         }
       }
     },
+    "%@ – clic per connetterti; clic destro per aprirla nel Terminale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – click to connect; right-click to open it in Terminal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – clic per connetterti; clic destro per aprirla nel Terminale"
+          }
+        }
+      }
+    },
     "%@ – connessione estemporanea, non salvata": {
       "localizations": {
         "en": {

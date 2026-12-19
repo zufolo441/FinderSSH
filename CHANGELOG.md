@@ -1,42 +1,58 @@
-# ChangeLog
-### 0.40.6 (19/12/2026) - Server in rete e Terminale
-- Nuova sezione "Rete" nella barra laterale con i server SSH trovati nella rete locale: Bonjour (`_ssh._tcp`,
-  `_sftp-ssh._tcp`) e ricerca sulla porta 22 nelle subnet del Mac, con nome DNS e software del server
-- Ricerca anche in altre subnet (indirizzo/maschera o intervallo, al massimo 4096 indirizzi), ricordate tra un avvio e l'altro
-- Clic su un server trovato: connessione estemporanea (non salvata, password non memorizzata) oppure creazione
-  di una connessione stabile; "Salva come connessione…" rende stabile quella in corso
-- Pulsante "Terminale" nella barra strumenti: apre una shell SSH nel Terminale già nella cartella aperta;
-  "Apri nel Terminale" anche nei menu contestuali
-- Richiesta del permesso "Rete locale" di macOS alla prima ricerca
+# Changelog
 
-### 0.30.5 (18/12/2026) - Trascinamento da e verso il Finder
-- Anche le cartelle (non solo i file) si possono trascinare sul Finder: vengono scaricate complete al rilascio,
-  con avanzamento e annullamento nei trasferimenti
-- Dal Finder si possono rilasciare file e cartelle su una cartella della finestra (anche aperta con la freccetta,
-  o su un'icona di cartella) per caricarli direttamente lì, con l'avviso se qualcosa verrebbe sostituito
-- Trascinare elementi da una cartella a un'altra nella finestra li sposta sul server, senza scaricarli
-- I file temporanei dei trascinamenti vengono eliminati dopo un giorno
+🇬🇧 English · [🇮🇹 Italiano](CHANGELOG.it.md)
 
-### 0.20.4 (18/12/2026) - Vista ramificata
-- Nella vista a elenco le cartelle hanno la freccetta, come nel Finder: il contenuto si apre sotto la cartella
-  senza entrarci, anche su più livelli; il contenuto viene letto dal server solo quando si apre la cartella
-- ⌥-clic sulla freccetta apre anche le sottocartelle (fino a tre livelli); → e ← aprono e chiudono la cartella selezionata
-- Ordinamento, file nascosti, apertura, download, rinomina, eliminazione e Anteprima rapida funzionano anche
-  sugli elementi delle cartelle aperte; Aggiorna e le modifiche mantengono aperte le cartelle
-- Durante la ricerca e nella vista a icone l'elenco resta piatto
+### 0.42.8 (2026-12-19) - Terminal without opening the browser
+- "Open in Terminal" in the context menu of saved connections, in the sidebar and on the connection icons
+  shown when not connected: opens an SSH shell directly, with the saved credentials, without connecting the browser;
+  the shell starts in the connection's initial folder, if set, otherwise in the home folder
+- "Edit…" in those menus opens the connections manager on that connection
 
-### 0.10.3 (14/12/2026)
-- Finestra informazioni
+### 0.41.7 (2026-12-19) - Terminal with saved credentials
+- The Terminal opens without asking for the password: the password or passphrase saved in the Keychain
+  is handed to `ssh` by Finder SSH itself (SSH_ASKPASS), with a one-time code that expires after two minutes;
+  the password is never written to disk
+- The server key already verified by Finder SSH is passed to `ssh`, which no longer asks to confirm it
+- If the secret isn't saved (or the connection is a one-off), `ssh` asks its questions in the Terminal as before
 
-### 0.10.2 (14/12/2026)
-- Nuova icona dell'app (stile Finder con prompt SSH)
-- Cask Homebrew: sintassi aggiornata di depends_on
+### 0.40.6 (2026-12-19) - Network servers and Terminal
+- New "Network" section in the sidebar with the SSH servers found on the local network: Bonjour (`_ssh._tcp`,
+  `_sftp-ssh._tcp`) and a scan of port 22 in the Mac's subnets, with DNS name and server software
+- Search in other subnets too (address/mask or range, up to 4096 addresses), remembered between launches
+- Clicking a server found on the network: one-off connection (not saved, password not stored) or creation
+  of a saved connection; "Save as Connection…" saves the current one
+- "Terminal" toolbar button: opens an SSH shell in Terminal, already in the current folder;
+  "Open in Terminal" in the context menus too
+- macOS asks for the "Local Network" permission at the first search
 
-### 0.10.1 (14/12/2026)
-- Interfaccia in inglese oltre che in italiano (String Catalog), README in inglese
-- Identificativo dell'app: eu.zacware.FinderSSH
-- Script di pubblicazione su GitHub e Homebrew (scripts/pubblica.sh)
-- Lo script di distribuzione trova Xcode anche se xcode-select punta ai Command Line Tools
-- Licenza MIT
+### 0.30.5 (2026-12-18) - Drag and drop to and from the Finder
+- Folders (not only files) can be dragged to the Finder: they are downloaded in full when dropped,
+  with progress and cancellation in the transfers
+- Files and folders can be dropped from the Finder onto a folder in the window (also one expanded with the
+  disclosure triangle, or a folder icon) to upload them right there, with a warning if something would be replaced
+- Dragging items from one folder to another within the window moves them on the server, without downloading them
+- Temporary drag files are deleted after one day
 
-### 0.10.0 (14/12/2026) - Versione iniziale
+### 0.20.4 (2026-12-18) - Outline view
+- In list view folders have a disclosure triangle, as in the Finder: the contents open below the folder
+  without entering it, on several levels too; the contents are read from the server only when the folder is opened
+- ⌥-click on the triangle also expands subfolders (up to three levels); → and ← expand and collapse the selected folder
+- Sorting, hidden files, opening, download, rename, delete and Quick Look also work on items inside expanded
+  folders; Refresh and changes keep the folders expanded
+- During search and in icon view the list stays flat
+
+### 0.10.3 (2026-12-14)
+- About window
+
+### 0.10.2 (2026-12-14)
+- New app icon (Finder style with an SSH prompt)
+- Homebrew cask: updated depends_on syntax
+
+### 0.10.1 (2026-12-14)
+- English interface besides Italian (String Catalog), English README
+- App identifier: eu.zacware.FinderSSH
+- Publishing script for GitHub and Homebrew (scripts/pubblica.sh)
+- The distribution script finds Xcode even when xcode-select points to the Command Line Tools
+- MIT license
+
+### 0.10.0 (2026-12-14) - Initial release

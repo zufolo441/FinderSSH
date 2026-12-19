@@ -4,6 +4,11 @@ import SwiftUI
 struct FinderSSHApp: App {
     @StateObject private var store = ConnectionStore.shared
 
+    init() {
+        // Avviata da `ssh` nel Terminale per una password: risponde ed esce senza aprire finestre.
+        TerminalAskPass.runIfNeeded()
+    }
+
     var body: some Scene {
         WindowGroup("Finder SSH", id: "browser") {
             BrowserWindow()

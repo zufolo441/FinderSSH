@@ -1079,15 +1079,33 @@ final class BrowserModel: ObservableObject {
     /// Apre un terminale SSH sul server, già nella cartella indicata (di solito quella aperta).
     /// Usa un file .command, che si apre con il Terminale (o con l'app scelta per questi file).
     func openTerminal(at path: String? = nil) {
-        guard let profile, isConnected, let script = terminalScript(at: path) else { return }
-        let directory = path ?? currentPath
+        guard isConnected, let profile else { return }
+        openTerminal(for: profile, at: path ?? currentPath)
+    }
 
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("FinderSSH-terminal", isDirectory: true)
+    /// Apre un terminale SSH su una connessione salvata senza aprirla nel file manager:
+    /// la shell parte dalla cartella iniziale della connessione, se indicata, altrimenti da quella Inizio.
+    func openTerminal(for profile: ConnectionProfile) {
+        let initial = profile.initialPath.trimmingCharacters(in: .whitespaces)
+        openTerminal(for: profile, at: initial.isEmpty ? nil : initial)
+    }
+
+    private func openTerminal(for profile: ConnectionProfile, at directory: String?) {
+        guard profile.isValid else {
+            errorAlert = ErrorAlert(title: String(localized: "Connessione incompleta"),
+                                    message: String(localized: "Indica almeno server, porta e nome utente."))
+            return
+        }
+        let terminal = terminalScript(for: profile, at: directory)
         let safeName = profile.displayName.replacingOccurrences(of: "/", with: "-")
-        let url = dir.appendingPathComponent("\(safeName) – \((directory as NSString).lastPathComponent).command")
+        let folder = directory.map { " – " + ($0 as NSString).lastPathComponent } ?? ""
+        let url = Self.terminalDirectory.appendingPathComponent("\(safeName)\(folder).command")
         do {
-            try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-            try script.write(to: url, atomically: true, encoding: .utf8)
+            try FileManager.default.createDirectory(at: Self.terminalDirectory, withIntermediateDirectories: true)
+            if let knownHosts = terminal.knownHosts {
+                try knownHosts.content.write(to: knownHosts.url, atomically: true, encoding: .utf8)
+            }
+            try terminal.script.write(to: url, atomically: true, encoding: .utf8)
             try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: url.path)
             NSWorkspace.shared.open(url)
         } catch {
@@ -1096,18 +1114,62 @@ final class BrowserModel: ObservableObject {
         }
     }
 
-    /// Script che apre la shell SSH nella cartella indicata.
-    func terminalScript(at path: String? = nil) -> String? {
-        guard let profile else { return nil }
-        let directory = path ?? currentPath
+    static let terminalDirectory = FileManager.default.temporaryDirectory
+        .appendingPathComponent("FinderSSH-terminal", isDirectory: true)
+
+    /// Script che apre la shell SSH nella cartella indicata, con le credenziali della connessione:
+    /// - password o passphrase salvate nel Portachiavi vengono fornite a `ssh` da Finder SSH stessa
+    ///   (vedi `TerminalAskPass`), con un codice monouso;
+    /// - la chiave del server già verificata da Finder SSH viene passata a `ssh`, che quindi
+    ///   non chiede di confermarla.
+    /// `directory` nil: la shell parte dalla cartella Inizio dell'utente.
+    func terminalScript(for profile: ConnectionProfile, at directory: String?) -> (script: String, knownHosts: (url: URL, content: String)?) {
+        var lines = ["#!/bin/sh", "rm -f \"$0\""]
+
+        // Credenziali salvate.
+        let account: String?
+        switch profile.auth {
+        case .password: account = profile.passwordAccount
+        case .privateKey: account = profile.passphraseAccount
+        }
+        if store.profile(id: profile.id) != nil, let account, Keychain.get(account) != nil,
+           let executable = Bundle.main.executablePath, let token = TerminalAskPass.issueToken(for: account) {
+            lines.append("SSH_ASKPASS=\(Self.shellQuote(executable)) SSH_ASKPASS_REQUIRE=force \(TerminalAskPass.tokenVariable)=\(token)")
+            lines.append("export SSH_ASKPASS SSH_ASKPASS_REQUIRE \(TerminalAskPass.tokenVariable)")
+        }
+
         var args = ["/usr/bin/ssh", "-t"]
         if profile.port != 22 { args += ["-p", String(profile.port)] }
         if profile.auth == .privateKey { args += ["-i", profile.expandedKeyPath] }
+
+        // Chiave del server già verificata.
+        var knownHosts: (url: URL, content: String)?
+        if let key = KnownHostsStore.shared.lookup(host: profile.trimmedHost, port: profile.port) {
+            let hostField = profile.port == 22 ? profile.trimmedHost : "[\(profile.trimmedHost)]:\(profile.port)"
+            let url = Self.terminalDirectory.appendingPathComponent(UUID().uuidString + ".known_hosts")
+            knownHosts = (url, "\(hostField) \(key)\n")
+            args += ["-o", "UserKnownHostsFile=~/.ssh/known_hosts \(url.path)"]
+        }
+
         args.append("\(profile.trimmedUser)@\(profile.trimmedHost)")
-        let missing = String(localized: "Cartella non trovata: \(directory)")
-        args.append("cd \(Self.shellQuote(directory)) 2>/dev/null || echo \(Self.shellQuote(missing)); exec \"${SHELL:-/bin/sh}\" -l")
-        let script = "#!/bin/sh\nrm -f \"$0\"\nexec " + args.map(Self.shellQuote).joined(separator: " ") + "\n"
-        return script
+        var remote = "exec \"${SHELL:-/bin/sh}\" -l"
+        if let directory {
+            let missing = String(localized: "Cartella non trovata: \(directory)")
+            remote = "cd \(Self.remotePath(directory)) 2>/dev/null || echo \(Self.shellQuote(missing)); " + remote
+        }
+        args.append(remote)
+        lines.append(args.map(Self.shellQuote).joined(separator: " "))
+        lines.append("status=$?")
+        if let knownHosts { lines.append("rm -f \(Self.shellQuote(knownHosts.url.path))") }
+        lines.append("exit $status")
+        return (lines.joined(separator: "\n") + "\n", knownHosts)
+    }
+
+    /// Percorso per la shell remota: `~` e `~/…` restano espandibili, il resto è tra virgolette.
+    private static func remotePath(_ path: String) -> String {
+        if path == "~" { return "~" }
+        if path.hasPrefix("~/") { return "~/" + shellQuote(String(path.dropFirst(2))) }
+        return shellQuote(path)
     }
 
     static func shellQuote(_ s: String) -> String {
