@@ -2,6 +2,15 @@
 
 [🇬🇧 English](CHANGELOG.md) · 🇮🇹 Italiano
 
+### 0.43.9 (20/12/2026) - Registro connessioni e errori di accesso più chiari
+- Nuova finestra "Registro connessioni" (menu Server, ⌥⌘L, e pulsante "Mostra registro" negli errori di connessione):
+  fasi della connessione, chiave del server, metodo di autenticazione, errori e messaggi della libreria SSH,
+  con ricerca, copia, salvataggio e svuotamento; password e passphrase non vengono mai registrate
+- Quando l'accesso viene rifiutato, Finder SSH chiede al server (con `ssh` di sistema, senza inviare credenziali)
+  quali metodi accetta: se non accetta le password (come FreeBSD di default) il messaggio lo dice e spiega come
+  abilitarle sul server, invece di segnalare una password errata e richiederla
+- Messaggi più chiari per le chiavi SSH rifiutate o non accettate dal server
+
 ### 0.42.8 (19/12/2026) - Terminale senza aprire il file manager
 - "Apri nel Terminale" nel menu contestuale delle connessioni salvate, nella barra laterale e nelle icone delle
   connessioni mostrate quando non si è connessi: apre direttamente una shell SSH con le credenziali salvate,

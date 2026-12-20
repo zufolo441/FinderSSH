@@ -7,6 +7,7 @@ struct FinderSSHApp: App {
     init() {
         // Avviata da `ssh` nel Terminale per una password: risponde ed esce senza aprire finestre.
         TerminalAskPass.runIfNeeded()
+        ConnectionLog.bootstrapLibraryLogging()
     }
 
     var body: some Scene {
@@ -19,12 +20,22 @@ struct FinderSSHApp: App {
         .commands {
             BrowserCommands()
         }
+
+        Window("Registro connessioni", id: ConnectionLogWindow.id) {
+            ConnectionLogView()
+        }
+        .defaultSize(width: 860, height: 420)
     }
+}
+
+enum ConnectionLogWindow {
+    static let id = "connection-log"
 }
 
 /// Voci dei menu (Archivio, Vista, Vai, Server) collegate alla finestra attiva.
 struct BrowserCommands: Commands {
     @FocusedObject private var model: BrowserModel?
+    @Environment(\.openWindow) private var openWindow
 
     private var connected: Bool { model?.isConnected ?? false }
     private var hasSelection: Bool { !(model?.selection.isEmpty ?? true) }
@@ -123,6 +134,9 @@ struct BrowserCommands: Commands {
             Button("Disconnetti") { model?.disconnect() }
                 .keyboardShortcut("e", modifiers: .command)
                 .disabled(model?.connectionState == .disconnected || model == nil)
+            Divider()
+            Button("Registro connessioni") { openWindow(id: ConnectionLogWindow.id) }
+                .keyboardShortcut("l", modifiers: [.command, .option])
         }
     }
 }

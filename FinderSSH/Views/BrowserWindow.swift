@@ -108,6 +108,7 @@ private struct SheetContent: View {
 /// Avvisi: errori, chiave host, conferma eliminazione, conflitti di upload.
 private struct BrowserAlerts: ViewModifier {
     @ObservedObject var model: BrowserModel
+    @Environment(\.openWindow) private var openWindow
 
     func body(content: Content) -> some View {
         content
@@ -115,7 +116,13 @@ private struct BrowserAlerts: ViewModifier {
                 model.errorAlert?.title ?? "",
                 isPresented: Binding(get: { model.errorAlert != nil }, set: { if !$0 { model.errorAlert = nil } }),
                 presenting: model.errorAlert
-            ) { _ in
+            ) { alert in
+                if alert.showsLog {
+                    Button("Mostra registro") {
+                        model.errorAlert = nil
+                        openWindow(id: ConnectionLogWindow.id)
+                    }
+                }
                 Button("OK") { model.errorAlert = nil }
             } message: { alert in
                 Text(alert.message)

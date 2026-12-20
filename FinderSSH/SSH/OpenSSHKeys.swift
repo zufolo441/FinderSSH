@@ -299,25 +299,81 @@ final class RSASHA512PrivateKey: NIOSSHPrivateKeyProtocol {
 final class PrivateKeyAuthDelegate: NIOSSHClientUserAuthenticationDelegate, @unchecked Sendable {
     private let username: String
     private let key: NIOSSHPrivateKey
+    private let log: ConnectionLogger
     private var offered = false
 
-    init(username: String, key: NIOSSHPrivateKey) {
+    init(username: String, key: NIOSSHPrivateKey, log: ConnectionLogger) {
         self.username = username
         self.key = key
+        self.log = log
     }
 
     func nextAuthenticationType(
         availableMethods: NIOSSHAvailableUserAuthenticationMethods,
         nextChallengePromise: EventLoopPromise<NIOSSHUserAuthenticationOffer?>
     ) {
-        guard !offered, availableMethods.contains(.publicKey) else {
+        guard availableMethods.contains(.publicKey) else {
+            log.error(String(localized: "Il server non accetta le chiavi SSH (metodi riconosciuti: \(availableMethods.names))."))
+            nextChallengePromise.fail(MethodNotAccepted())
+            return
+        }
+        guard !offered else {
+            log.error(String(localized: "Il server ha rifiutato la chiave SSH: probabilmente non è tra le chiavi autorizzate (authorized_keys) per questo utente."))
             nextChallengePromise.fail(PublicKeyRejected())
             return
         }
         offered = true
+        log.info(String(localized: "Invio della chiave SSH al server…"))
         nextChallengePromise.succeed(NIOSSHUserAuthenticationOffer(
             username: username, serviceName: "", offer: .privateKey(.init(privateKey: key))))
     }
 }
 
+/// Autenticazione con password: distingue la password sbagliata dal server che non accetta il metodo "password".
+final class PasswordAuthDelegate: NIOSSHClientUserAuthenticationDelegate, @unchecked Sendable {
+    private let username: String
+    private let password: String
+    private let log: ConnectionLogger
+    private var offered = false
+
+    init(username: String, password: String, log: ConnectionLogger) {
+        self.username = username
+        self.password = password
+        self.log = log
+    }
+
+    func nextAuthenticationType(
+        availableMethods: NIOSSHAvailableUserAuthenticationMethods,
+        nextChallengePromise: EventLoopPromise<NIOSSHUserAuthenticationOffer?>
+    ) {
+        guard availableMethods.contains(.password) else {
+            log.error(String(localized: "Il server non accetta il metodo “password” (metodi riconosciuti: \(availableMethods.names))."))
+            nextChallengePromise.fail(MethodNotAccepted())
+            return
+        }
+        guard !offered else {
+            log.error(String(localized: "Il server ha rifiutato la password."))
+            nextChallengePromise.fail(PasswordRejected())
+            return
+        }
+        offered = true
+        log.info(String(localized: "Invio della password al server…"))
+        nextChallengePromise.succeed(NIOSSHUserAuthenticationOffer(
+            username: username, serviceName: "", offer: .password(.init(password: password))))
+    }
+}
+
 struct PublicKeyRejected: Error {}
+struct PasswordRejected: Error {}
+/// Il server non accetta il metodo di autenticazione della connessione.
+struct MethodNotAccepted: Error {}
+
+extension NIOSSHAvailableUserAuthenticationMethods {
+    var names: String {
+        var list: [String] = []
+        if contains(.publicKey) { list.append("publickey") }
+        if contains(.password) { list.append("password") }
+        if contains(.hostBased) { list.append("hostbased") }
+        return list.isEmpty ? String(localized: "nessuno") : list.joined(separator: ", ")
+    }
+}

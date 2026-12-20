@@ -112,10 +112,18 @@ final class TOFUHostKeyValidator: NIOSSHClientServerAuthenticationDelegate, @unc
         let openSSH = String(openSSHPublicKey: hostKey)
         let store = KnownHostsStore.shared
         let stored = store.lookup(host: host, port: port)
+        let log = ConnectionLogger(source: "\(host):\(port)")
+        let description = "\(HostKeyInfo.keyType(ofOpenSSH: openSSH)) \(HostKeyInfo.fingerprint(ofOpenSSH: openSSH))"
 
         if stored == openSSH {
+            log.info(String(localized: "Chiave del server già nota e verificata: \(description)."))
             validationCompletePromise.succeed(())
             return
+        }
+        if stored == nil {
+            log.info(String(localized: "Chiave del server sconosciuta (\(description)): richiesta conferma."))
+        } else {
+            log.warning(String(localized: "La chiave del server è CAMBIATA (\(description)): richiesta conferma."))
         }
 
         let info = HostKeyInfo(
@@ -130,9 +138,11 @@ final class TOFUHostKeyValidator: NIOSSHClientServerAuthenticationDelegate, @unc
 
         Task {
             if await ask(info, check) {
+                log.info(String(localized: "Chiave del server accettata e memorizzata."))
                 store.trust(host: host, port: port, openSSH: openSSH)
                 validationCompletePromise.succeed(())
             } else {
+                log.warning(String(localized: "Chiave del server rifiutata: connessione annullata."))
                 validationCompletePromise.fail(HostKeyRejected())
             }
         }

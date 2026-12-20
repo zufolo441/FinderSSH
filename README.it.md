@@ -23,6 +23,8 @@ App macOS nativa (SwiftUI) per sfogliare file system remoti via SSH/SFTP con l'a
   nessuna password da digitare e nessuna conferma della chiave del server. "Apri nel Terminale" nel menu
   contestuale di una connessione salvata (barra laterale o icone delle connessioni) apre la shell direttamente,
   senza connettere il file manager.
+- Finestra **Registro connessioni** (menu Server, ⌥⌘L): fasi della connessione, chiave del server, autenticazione
+  ed errori; se il server non accetta il metodo di accesso usato, l'errore dice quali metodi accetta.
 - Vista ramificata come nel Finder: la freccetta accanto a una cartella ne mostra il contenuto senza entrarci
   (→ / ← da tastiera, ⌥-clic apre anche le sottocartelle, fino a tre livelli).
 - Barra strumenti: Indietro/Avanti, vista, Azioni, Carica, Scarica, Trasferimenti, **Connessioni**, Informazioni, ricerca.

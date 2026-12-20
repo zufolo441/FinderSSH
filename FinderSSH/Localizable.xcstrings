@@ -194,6 +194,22 @@
         }
       }
     },
+    "Accesso rifiutato: richiesta al server dei metodi di autenticazione accettati…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Access denied: asking the server which authentication methods it accepts…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesso rifiutato: richiesta al server dei metodi di autenticazione accettati…"
+          }
+        }
+      }
+    },
     "Accetta la nuova chiave": {
       "localizations": {
         "en": {
@@ -418,6 +434,22 @@
         }
       }
     },
+    "Apertura del canale SFTP non riuscita: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opening the SFTP channel failed: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apertura del canale SFTP non riuscita: %@"
+          }
+        }
+      }
+    },
     "Apri": {
       "localizations": {
         "en": {
@@ -514,6 +546,38 @@
         }
       }
     },
+    "Autenticazione con chiave SSH: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authenticating with SSH key: %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autenticazione con chiave SSH: %@."
+          }
+        }
+      }
+    },
+    "Autenticazione con password (la password non viene registrata).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authenticating with password (the password is not logged)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autenticazione con password (la password non viene registrata)."
+          }
+        }
+      }
+    },
     "Autenticazione non riuscita: controlla nome utente, password o chiave.": {
       "localizations": {
         "en": {
@@ -526,6 +590,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autenticazione non riuscita: controlla nome utente, password o chiave."
+          }
+        }
+      }
+    },
+    "Autenticazione riuscita.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authentication succeeded."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autenticazione riuscita."
           }
         }
       }
@@ -606,6 +686,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cambia la modalità di visualizzazione"
+          }
+        }
+      }
+    },
+    "Canale SFTP aperto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SFTP channel open."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Canale SFTP aperto."
           }
         }
       }
@@ -882,6 +978,22 @@
         }
       }
     },
+    "Cerca nel registro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Log"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca nel registro"
+          }
+        }
+      }
+    },
     "Cerca server SSH nella rete": {
       "localizations": {
         "en": {
@@ -930,6 +1042,70 @@
         }
       }
     },
+    "Chiave del server accettata e memorizzata.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server key accepted and stored."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave del server accettata e memorizzata."
+          }
+        }
+      }
+    },
+    "Chiave del server già nota e verificata: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server key already known and verified: %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave del server già nota e verificata: %@."
+          }
+        }
+      }
+    },
+    "Chiave del server rifiutata: connessione annullata.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server key rejected: connection cancelled."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave del server rifiutata: connessione annullata."
+          }
+        }
+      }
+    },
+    "Chiave del server sconosciuta (%@): richiesta conferma.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown server key (%@): asking for confirmation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave del server sconosciuta (%@): richiesta conferma."
+          }
+        }
+      }
+    },
     "Chiave privata": {
       "localizations": {
         "en": {
@@ -942,6 +1118,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chiave privata"
+          }
+        }
+      }
+    },
+    "Chiave privata non utilizzabile: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private key unusable: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave privata non utilizzabile: %@"
           }
         }
       }
@@ -1074,6 +1266,22 @@
         }
       }
     },
+    "Connessione a %@:%lld come “%@”…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecting to %1$@:%2$lld as “%3$@”…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione a %@:%lld come “%@”…"
+          }
+        }
+      }
+    },
     "Connessione a %@…": {
       "localizations": {
         "en": {
@@ -1118,6 +1326,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connessione al server persa."
+          }
+        }
+      }
+    },
+    "Connessione annullata.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection cancelled."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione annullata."
           }
         }
       }
@@ -1186,6 +1410,22 @@
         }
       }
     },
+    "Connessione non riuscita: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection failed: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connessione non riuscita: %@"
+          }
+        }
+      }
+    },
     "Connessione salvata: clic per connetterti": {
       "localizations": {
         "en": {
@@ -1230,6 +1470,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connessioni…"
+          }
+        }
+      }
+    },
+    "Connesso. Cartella Inizio: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected. Home folder: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connesso. Cartella Inizio: %@"
           }
         }
       }
@@ -1310,6 +1566,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connetti…"
+          }
+        }
+      }
+    },
+    "Copia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia"
+          }
+        }
+      }
+    },
+    "Copia i messaggi mostrati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy the messages shown"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia i messaggi mostrati"
           }
         }
       }
@@ -1410,6 +1698,22 @@
         }
       }
     },
+    "Dettagli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dettagli"
+          }
+        }
+      }
+    },
     "Dimensione": {
       "localizations": {
         "en": {
@@ -1470,6 +1774,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dimentica la chiave del server"
+          }
+        }
+      }
+    },
+    "Disconnesso.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnected."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnesso."
           }
         }
       }
@@ -1954,6 +2274,134 @@
         }
       }
     },
+    "Il server accetta le chiavi SSH, ma ha rifiutato questa: probabilmente non è tra le chiavi autorizzate (authorized_keys) per questo utente.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server accepts SSH keys but rejected this one: it's probably not among the authorized keys (authorized_keys) for this user."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server accetta le chiavi SSH, ma ha rifiutato questa: probabilmente non è tra le chiavi autorizzate (authorized_keys) per questo utente."
+          }
+        }
+      }
+    },
+    "Il server accetta le password, ma ha rifiutato quella inviata.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server accepts passwords but rejected the one sent."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server accetta le password, ma ha rifiutato quella inviata."
+          }
+        }
+      }
+    },
+    "Il server ha rifiutato la chiave SSH: probabilmente non è tra le chiavi autorizzate (authorized_keys) per questo utente.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server rejected the SSH key: it's probably not among the authorized keys (authorized_keys) for this user."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server ha rifiutato la chiave SSH: probabilmente non è tra le chiavi autorizzate (authorized_keys) per questo utente."
+          }
+        }
+      }
+    },
+    "Il server ha rifiutato la password.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server rejected the password."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server ha rifiutato la password."
+          }
+        }
+      }
+    },
+    "Il server non accetta il metodo “password” (metodi riconosciuti: %@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server doesn't accept the “password” method (recognized methods: %@)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server non accetta il metodo “password” (metodi riconosciuti: %@)."
+          }
+        }
+      }
+    },
+    "Il server non accetta l'accesso con chiave SSH.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server doesn't accept SSH key login."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server non accetta l'accesso con chiave SSH."
+          }
+        }
+      }
+    },
+    "Il server non accetta l'accesso con password (metodo SSH “password”): la password non è stata nemmeno verificata.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server doesn't accept password login (SSH “password” method): the password wasn't even checked."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server non accetta l'accesso con password (metodo SSH “password”): la password non è stata nemmeno verificata."
+          }
+        }
+      }
+    },
+    "Il server non accetta le chiavi SSH (metodi riconosciuti: %@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server doesn't accept SSH keys (recognized methods: %@)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il server non accetta le chiavi SSH (metodi riconosciuti: %@)."
+          }
+        }
+      }
+    },
     "Il server non offre il sottosistema SFTP (necessario per sfogliare i file).": {
       "localizations": {
         "en": {
@@ -2094,6 +2542,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impossibile leggere la chiave privata in %@."
+          }
+        }
+      }
+    },
+    "Impossibile ottenere l'elenco dei metodi accettati dal server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't get the list of methods accepted by the server."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile ottenere l'elenco dei metodi accettati dal server."
           }
         }
       }
@@ -2290,6 +2754,38 @@
         }
       }
     },
+    "Invio della chiave SSH al server…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending the SSH key to the server…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invio della chiave SSH al server…"
+          }
+        }
+      }
+    },
+    "Invio della password al server…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending the password to the server…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invio della password al server…"
+          }
+        }
+      }
+    },
     "La chiave del server verrà mostrata alla prima connessione per conferma.": {
       "localizations": {
         "en": {
@@ -2302,6 +2798,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "La chiave del server verrà mostrata alla prima connessione per conferma."
+          }
+        }
+      }
+    },
+    "La chiave del server è CAMBIATA (%@): richiesta conferma.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server key has CHANGED (%@): asking for confirmation."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La chiave del server è CAMBIATA (%@): richiesta conferma."
           }
         }
       }
@@ -2370,6 +2882,22 @@
         }
       }
     },
+    "La connessione è stata chiusa dal server o dalla rete.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection was closed by the server or the network."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La connessione è stata chiusa dal server o dalla rete."
+          }
+        }
+      }
+    },
     "La passphrase della chiave non è corretta.": {
       "localizations": {
         "en": {
@@ -2434,6 +2962,22 @@
         }
       }
     },
+    "Metodi accettati dal server: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Methods accepted by the server: %@."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metodi accettati dal server: %@."
+          }
+        }
+      }
+    },
     "Metodo": {
       "localizations": {
         "en": {
@@ -2446,6 +2990,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Metodo"
+          }
+        }
+      }
+    },
+    "Metodo di accesso non accettato dal server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Login method not accepted by the server"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metodo di accesso non accettato dal server"
           }
         }
       }
@@ -2478,6 +3038,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Modifica…"
+          }
+        }
+      }
+    },
+    "Mostra anche i messaggi di dettaglio della libreria SSH": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also show detailed messages from the SSH library"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra anche i messaggi di dettaglio della libreria SSH"
           }
         }
       }
@@ -2578,6 +3154,22 @@
         }
       }
     },
+    "Mostra registro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Log"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra registro"
+          }
+        }
+      }
+    },
     "Nascondi file nascosti": {
       "localizations": {
         "en": {
@@ -2590,6 +3182,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nascondi file nascosti"
+          }
+        }
+      }
+    },
+    "Nessun messaggio corrisponde alla ricerca.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No messages match the search."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun messaggio corrisponde alla ricerca."
+          }
+        }
+      }
+    },
+    "Nessun messaggio: connettiti a un server per vedere qui le fasi della connessione.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No messages: connect to a server to see the connection steps here."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun messaggio: connettiti a un server per vedere qui le fasi della connessione."
           }
         }
       }
@@ -3042,6 +3666,22 @@
         }
       }
     },
+    "Per accedere con la password, abilita sul server “PasswordAuthentication yes” in /etc/ssh/sshd_config e riavvia il servizio SSH; in alternativa usa una chiave SSH.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To log in with a password, enable “PasswordAuthentication yes” in /etc/ssh/sshd_config on the server and restart the SSH service; alternatively, use an SSH key."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per accedere con la password, abilita sul server “PasswordAuthentication yes” in /etc/ssh/sshd_config e riavvia il servizio SSH; in alternativa usa una chiave SSH."
+          }
+        }
+      }
+    },
     "Percorso completo": {
       "localizations": {
         "en": {
@@ -3218,6 +3858,22 @@
         }
       }
     },
+    "Registro connessioni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection Log"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro connessioni"
+          }
+        }
+      }
+    },
     "Rete": {
       "localizations": {
         "en": {
@@ -3374,6 +4030,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Salva come connessione…"
+          }
+        }
+      }
+    },
+    "Salva il registro in un file di testo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save the log to a text file"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva il registro in un file di testo"
+          }
+        }
+      }
+    },
+    "Salva…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save…"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salva…"
           }
         }
       }
@@ -3730,6 +4418,38 @@
         }
       }
     },
+    "Svuota": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svuota"
+          }
+        }
+      }
+    },
+    "Svuota il registro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear the log"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svuota il registro"
+          }
+        }
+      }
+    },
     "Terminale": {
       "localizations": {
         "en": {
@@ -3998,6 +4718,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "esempio.it oppure 192.168.1.10"
+          }
+        }
+      }
+    },
+    "nessuno": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "none"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nessuno"
           }
         }
       }

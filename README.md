@@ -22,6 +22,8 @@ A native macOS app (SwiftUI) for browsing remote file systems over SSH/SFTP, wit
   (from the context menu also in a selected folder), using the connection's saved credentials:
   no password to type and no host key confirmation. "Open in Terminal" in the context menu of a saved
   connection (sidebar or connection icons) opens the shell directly, without connecting the browser.
+- **Connection Log** window (Server menu, ⌥⌘L): connection steps, server key, authentication and errors;
+  if the server doesn't accept the login method used, the error says which methods it accepts.
 - Finder-style outline: the disclosure triangle next to a folder shows its contents without entering it
   (→ / ← on the keyboard, ⌥-click also expands subfolders, up to three levels).
 - Toolbar: Back/Forward, view mode, Actions, Upload, Download, Transfers, **Connections**, Info, search.

@@ -1,6 +1,7 @@
 import Foundation
 import Citadel
 import NIOCore
+import NIOSSH
 
 enum SessionError: LocalizedError {
     case keyFileUnreadable(String)
@@ -8,6 +9,10 @@ enum SessionError: LocalizedError {
     case wrongPassphrase
     case unsupportedKey(String)
     case sftpUnavailable
+    /// Il server non accetta il metodo "password"; `serverMethods` sono quelli che accetta (se noti).
+    case passwordMethodNotAccepted(serverMethods: [String]?)
+    /// Il server non accetta le chiavi SSH.
+    case publicKeyMethodNotAccepted(serverMethods: [String]?)
 
     var errorDescription: String? {
         switch self {
@@ -21,6 +26,19 @@ enum SessionError: LocalizedError {
             return reason
         case .sftpUnavailable:
             return String(localized: "Il server non offre il sottosistema SFTP (necessario per sfogliare i file).")
+        case .passwordMethodNotAccepted(let methods):
+            var text = String(localized: "Il server non accetta l'accesso con password (metodo SSH “password”): la password non è stata nemmeno verificata.")
+            if let methods, !methods.isEmpty {
+                text += "\n\n" + String(localized: "Metodi accettati dal server: \(methods.joined(separator: ", ")).")
+            }
+            text += "\n\n" + String(localized: "Per accedere con la password, abilita sul server “PasswordAuthentication yes” in /etc/ssh/sshd_config e riavvia il servizio SSH; in alternativa usa una chiave SSH.")
+            return text
+        case .publicKeyMethodNotAccepted(let methods):
+            var text = String(localized: "Il server non accetta l'accesso con chiave SSH.")
+            if let methods, !methods.isEmpty {
+                text += "\n\n" + String(localized: "Metodi accettati dal server: \(methods.joined(separator: ", ")).")
+            }
+            return text
         }
     }
 }
@@ -49,15 +67,25 @@ final class SFTPSession: @unchecked Sendable {
         validator: TOFUHostKeyValidator
     ) async throws -> SFTPSession {
         let username = profile.trimmedUser
+        let log = ConnectionLogger(source: profile.displayName)
         let makeAuth: @Sendable () -> SSHAuthenticationMethod
 
+        log.info(String(localized: "Connessione a \(profile.trimmedHost):\(profile.port) come “\(username)”…"))
         switch profile.auth {
         case .password:
             let pwd = password ?? ""
-            makeAuth = { .passwordBased(username: username, password: pwd) }
+            log.info(String(localized: "Autenticazione con password (la password non viene registrata)."))
+            makeAuth = { .custom(PasswordAuthDelegate(username: username, password: pwd, log: log)) }
         case .privateKey:
-            let key = try OpenSSHKeyParser.load(path: profile.expandedKeyPath, passphrase: passphrase)
-            makeAuth = { .custom(PrivateKeyAuthDelegate(username: username, key: key)) }
+            log.info(String(localized: "Autenticazione con chiave SSH: \(profile.privateKeyPath)."))
+            let key: NIOSSHPrivateKey
+            do {
+                key = try OpenSSHKeyParser.load(path: profile.expandedKeyPath, passphrase: passphrase)
+            } catch {
+                log.error(String(localized: "Chiave privata non utilizzabile: \(ErrorText.describe(error))"))
+                throw error
+            }
+            makeAuth = { .custom(PrivateKeyAuthDelegate(username: username, key: key, log: log)) }
         }
 
         var settings = SSHClientSettings(
@@ -68,11 +96,39 @@ final class SFTPSession: @unchecked Sendable {
         )
         settings.connectTimeout = .seconds(20)
 
-        let client = try await SSHClient.connect(to: settings)
+        let client: SSHClient
+        do {
+            client = try await SSHClient.connect(to: settings)
+        } catch where error is MethodNotAccepted || ErrorText.isAuthenticationFailure(error) {
+            // Accesso rifiutato: password o chiave sbagliate, oppure metodo non accettato dal server.
+            // La libreria SSH non riporta i metodi che non conosce (es. "keyboard-interactive"):
+            // chiediamo l'elenco completo al server con ssh di sistema, senza inviare credenziali.
+            log.info(String(localized: "Accesso rifiutato: richiesta al server dei metodi di autenticazione accettati…"))
+            let methods = await AuthMethodsProbe.serverMethods(host: profile.trimmedHost, port: profile.port, username: username)
+            guard let methods else {
+                log.warning(String(localized: "Impossibile ottenere l'elenco dei metodi accettati dal server."))
+                throw error
+            }
+            log.info(String(localized: "Metodi accettati dal server: \(methods.joined(separator: ", "))."))
+            switch profile.auth {
+            case .password where !methods.contains("password"):
+                throw SessionError.passwordMethodNotAccepted(serverMethods: methods)
+            case .privateKey where !methods.contains("publickey"):
+                throw SessionError.publicKeyMethodNotAccepted(serverMethods: methods)
+            case .password:
+                log.error(String(localized: "Il server accetta le password, ma ha rifiutato quella inviata."))
+            case .privateKey:
+                log.error(String(localized: "Il server accetta le chiavi SSH, ma ha rifiutato questa: probabilmente non è tra le chiavi autorizzate (authorized_keys) per questo utente."))
+            }
+            throw error
+        }
+        log.info(String(localized: "Autenticazione riuscita."))
         do {
             let sftp = try await client.openSFTP()
+            log.info(String(localized: "Canale SFTP aperto."))
             return SFTPSession(client: client, sftp: sftp)
         } catch {
+            log.error(String(localized: "Apertura del canale SFTP non riuscita: \(ErrorText.describe(error))"))
             try? await client.close()
             throw SessionError.sftpUnavailable
         }
@@ -383,7 +439,7 @@ enum ErrorText {
     }
 
     static func isAuthenticationFailure(_ error: Error) -> Bool {
-        if error is AuthenticationFailed || error is PublicKeyRejected { return true }
+        if error is AuthenticationFailed || error is PublicKeyRejected || error is PasswordRejected { return true }
         if let e = error as? SSHClientError, case .allAuthenticationOptionsFailed = e { return true }
         return false
     }

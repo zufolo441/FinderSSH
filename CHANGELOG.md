@@ -2,6 +2,15 @@
 
 🇬🇧 English · [🇮🇹 Italiano](CHANGELOG.it.md)
 
+### 0.43.9 (2026-12-20) - Connection log and clearer login errors
+- New "Connection Log" window (Server menu, ⌥⌘L, and "Show Log" button in connection errors): connection steps,
+  server key, authentication method, errors and SSH library messages, with search, copy, save and clear;
+  passwords and passphrases are never logged
+- When login is refused, Finder SSH asks the server (with the system `ssh`, sending no credentials) which methods
+  it accepts: if it doesn't accept passwords (as FreeBSD by default) the message says so and explains how to enable
+  them on the server, instead of reporting a wrong password and asking for it again
+- Clearer messages for SSH keys that the server rejects or doesn't accept
+
 ### 0.42.8 (2026-12-19) - Terminal without opening the browser
 - "Open in Terminal" in the context menu of saved connections, in the sidebar and on the connection icons
   shown when not connected: opens an SSH shell directly, with the saved credentials, without connecting the browser;

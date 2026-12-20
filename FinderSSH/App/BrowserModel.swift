@@ -58,6 +58,8 @@ final class BrowserModel: ObservableObject {
         let id = UUID()
         let title: String
         let message: String
+        /// Mostra il pulsante "Mostra registro" (errori di connessione).
+        var showsLog = false
     }
 
     struct UploadConflict: Identifiable {
@@ -318,6 +320,7 @@ final class BrowserModel: ObservableObject {
                     Task { @MainActor in self?.handleRemoteDisconnect(session) }
                 }
                 self.homePath = (try? await session.realPath(".")) ?? "/"
+                ConnectionLogger(source: profile.displayName).info(String(localized: "Connesso. Cartella Inizio: \(self.homePath)"))
                 self.connectionState = .connected
                 self.backStack = []
                 self.forwardStack = []
@@ -339,6 +342,7 @@ final class BrowserModel: ObservableObject {
         session = nil
         self.profile = nil
         connectionState = .disconnected
+        ConnectionLogger(source: profile.displayName).error(String(localized: "Connessione non riuscita: \(ErrorText.describe(error))"))
 
         if let e = error as? SessionError {
             switch e {
@@ -349,6 +353,11 @@ final class BrowserModel: ObservableObject {
                 Keychain.delete(profile.passphraseAccount)
                 activeSheet = .password(PasswordPrompt(profile: profile, kind: .passphrase,
                                                        errorMessage: String(localized: "Passphrase errata, riprova.")))
+                return
+            case .passwordMethodNotAccepted, .publicKeyMethodNotAccepted:
+                // Non è una password sbagliata: inutile richiederla.
+                errorAlert = ErrorAlert(title: String(localized: "Metodo di accesso non accettato dal server"),
+                                        message: e.localizedDescription, showsLog: true)
                 return
             default:
                 break
@@ -365,18 +374,23 @@ final class BrowserModel: ObservableObject {
         if !(error is SessionError) && !ErrorText.isAuthenticationFailure(error) {
             message = String(localized: "Impossibile connettersi a \(profile.trimmedHost):\(profile.port).\n\n\(message)")
         }
-        errorAlert = ErrorAlert(title: String(localized: "Connessione non riuscita"), message: message)
+        errorAlert = ErrorAlert(title: String(localized: "Connessione non riuscita"), message: message, showsLog: true)
     }
 
     private func handleRemoteDisconnect(_ closed: SFTPSession) {
         guard session === closed, connectionState == .connected else { return }
         let name = profile?.displayName ?? "server"
+        ConnectionLogger(source: name).warning(String(localized: "La connessione è stata chiusa dal server o dalla rete."))
         disconnect()
         errorAlert = ErrorAlert(title: String(localized: "Connessione interrotta"),
-                                message: String(localized: "La connessione con \(name) è stata chiusa."))
+                                message: String(localized: "La connessione con \(name) è stata chiusa."), showsLog: true)
     }
 
     func disconnect() {
+        if let profile, connectionState != .disconnected {
+            ConnectionLogger(source: profile.displayName).info(
+                connectionState == .connecting ? String(localized: "Connessione annullata.") : String(localized: "Disconnesso."))
+        }
         connectTask?.cancel()
         connectTask = nil
         if let p = hostKeyPrompt {
