@@ -24,3 +24,13 @@ and choose **Open in Terminal**. The shell starts in the connection's initial fo
   The password is never written to disk.
 - The server key already verified by Finder SSH is passed to `ssh`, so the Terminal doesn't ask you to confirm it again.
 - For one-off connections, or when nothing is saved, `ssh` asks its questions in the Terminal as usual.
+
+## If the Terminal asks for the password anyway
+
+If Finder SSH can't pass the saved password, it tells you why in an alert and in the
+[Connection Log](../connection-log). The most common cause is that its data folder,
+`~/Library/Application Support/FinderSSH`, can't be written (for example a symbolic link to a folder that
+doesn't exist): fix the folder and open the Terminal again.
+
+In the Terminal, a line starting with "Finder SSH:" explains why the password must be typed by hand
+(for example after a wrong password, because the one-time code has already been used).

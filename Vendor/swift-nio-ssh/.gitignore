@@ -1,0 +1,4 @@
+# File generati da SwiftPM e dagli strumenti di sviluppo
+.build/
+.swiftpm/
+Package.resolved

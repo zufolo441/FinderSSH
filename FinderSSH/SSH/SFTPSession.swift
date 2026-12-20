@@ -197,33 +197,124 @@ final class SFTPSession: @unchecked Sendable {
     }
 
     /// Elimina file e cartelle (ricorsivamente). I link vengono rimossi senza seguirli.
+    /// Elimina un elemento; le cartelle con tutto il contenuto, in parallelo come i trasferimenti:
+    /// si esplora l'albero, si eliminano file e link, poi le cartelle dalle più interne.
     func remove(_ item: RemoteItem) async throws {
-        if item.kind == .directory {
-            for child in try await list(item.path) {
-                try Task.checkCancellation()
-                try await remove(child)
-            }
-            try await sftp.rmdir(at: item.path)
-        } else {
+        guard item.kind == .directory else {
             try await sftp.remove(at: item.path)
+            return
+        }
+        var levels: [[String]] = []
+        var entries: [String] = []
+        var level = [item.path]
+        while !level.isEmpty {
+            levels.append(level)
+            let listings = try await Self.map(level) { try await self.list($0) }
+            level = []
+            for child in listings.joined() {
+                if child.kind == .directory { level.append(child.path) } else { entries.append(child.path) }
+            }
+        }
+        try await Self.forEach(entries) { try await self.sftp.remove(at: $0) }
+        for level in levels.reversed() {
+            try await Self.forEach(level) { try await self.sftp.rmdir(at: $0) }
         }
     }
 
     // MARK: - Download
 
-    /// Scarica un file o una cartella (ricorsivamente) in `localURL`.
-    func download(_ item: RemoteItem, to localURL: URL, progress: ProgressCounter?, followLinks: Bool = true) async throws {
+    /// Scarica un file o una cartella (ricorsivamente) in `localURL`, come farebbe il Finder:
+    /// dentro le cartelle i link simbolici restano link (essenziale per app e framework),
+    /// e vengono conservati permessi e date di modifica.
+    /// L'elemento scaricato, se è un link, viene invece seguito.
+    func download(_ item: RemoteItem, to localURL: URL, progress: ProgressCounter?) async throws {
         try Task.checkCancellation()
+        guard item.kind != .other else { return }
+        // Attributi veri dell'elemento: per un link, quelli della sua destinazione.
+        var mode = item.permissions
+        var modified = item.modified
+        if item.isSymlink, let attrs = try? await sftp.getAttributes(at: item.path) {
+            mode = attrs.permissions
+            modified = attrs.accessModificationTime?.modificationTime
+        }
         if item.isDirectory {
-            // Dentro le cartelle non seguiamo i link a cartelle per evitare cicli.
-            if item.isSymlink && !followLinks { return }
             try FileManager.default.createDirectory(at: localURL, withIntermediateDirectories: true)
-            for child in try await list(item.path) {
-                try await download(child, to: localURL.appendingPathComponent(child.name), progress: progress, followLinks: false)
-            }
-        } else if item.kind != .other {
+            try await downloadTree(item.path, into: localURL, progress: progress)
+            mode = mode.map { $0 | 0o700 }
+        } else {
             try await downloadFile(item.path, to: localURL, progress: progress)
         }
+        Self.applyLocal(mode: mode, modified: modified, to: localURL)
+    }
+
+    /// Scarica il contenuto di una cartella. Su un server reale ogni file costa alcuni scambi col server,
+    /// quindi si lavora in parallelo: prima si esplorano le cartelle (più alla volta), creando cartelle e
+    /// annotando file e link; poi si copiano file e link (fino a `parallelFiles` alla volta); infine si
+    /// applicano permessi e date alle cartelle, dopo che il loro contenuto non cambia più.
+    private func downloadTree(_ remoteRoot: String, into localRoot: URL, progress: ProgressCounter?) async throws {
+        let fm = FileManager.default
+        var files: [(remote: RemoteItem, local: URL)] = []
+        var links: [(remote: String, local: URL)] = []
+        var folders: [(local: URL, mode: UInt32?, modified: Date?)] = []
+
+        var level: [(remote: String, local: URL)] = [(remoteRoot, localRoot)]
+        while !level.isEmpty {
+            let listings = try await Self.map(level) { dir in (dir, try await self.list(dir.remote)) }
+            var next: [(remote: String, local: URL)] = []
+            for (dir, children) in listings {
+                var seen = Set<String>()
+                for child in children {
+                    // Nomi non validi o ripetuti (server anomalo): mai scrivere fuori dalla cartella.
+                    guard !child.name.isEmpty, !child.name.contains("/"), child.name != ".", child.name != "..",
+                          seen.insert(child.name).inserted else { continue }
+                    let local = dir.local.appendingPathComponent(child.name)
+                    // Non si scrive mai attraverso un link già presente.
+                    if (try? fm.destinationOfSymbolicLink(atPath: local.path)) != nil {
+                        throw CocoaError(.fileWriteFileExists, userInfo: [NSFilePathErrorKey: local.path])
+                    }
+                    switch child.kind {
+                    case .symlink:
+                        links.append((child.path, local))
+                    case .directory:
+                        try fm.createDirectory(at: local, withIntermediateDirectories: true)
+                        folders.append((local, child.permissions, child.modified))
+                        next.append((child.path, local))
+                    case .file:
+                        files.append((child, local))
+                    case .other:
+                        continue
+                    }
+                }
+            }
+            level = next
+        }
+
+        try await Self.forEach(links) { link in
+            let target = try await self.sftp.readLink(at: link.remote)
+            let fm = FileManager.default
+            if fm.fileExists(atPath: link.local.path) { try fm.removeItem(at: link.local) }
+            try fm.createSymbolicLink(atPath: link.local.path, withDestinationPath: target)
+        }
+        try await Self.forEach(files) { file in
+            try await self.downloadFile(file.remote.path, to: file.local, progress: progress)
+            Self.applyLocal(mode: file.remote.permissions, modified: file.remote.modified, to: file.local)
+        }
+        // Dalle cartelle più interne, quando il loro contenuto non cambia più. Le cartelle restano
+        // sempre accessibili e scrivibili dal proprietario: una cartella in sola lettura non si potrebbe
+        // né copiare (il sistema la ricrea già bloccata e non riesce a riempirla) né eliminare.
+        for folder in folders.reversed() {
+            Self.applyLocal(mode: folder.mode.map { $0 | 0o700 }, modified: folder.modified, to: folder.local)
+        }
+    }
+
+    /// Permessi (senza setuid/setgid) e data di modifica di un elemento locale, mai attraverso un link.
+    private static func applyLocal(mode: UInt32?, modified: Date?, to url: URL) {
+        let fm = FileManager.default
+        guard (try? fm.destinationOfSymbolicLink(atPath: url.path)) == nil else { return }
+        var attributes: [FileAttributeKey: Any] = [:]
+        if let mode { attributes[.posixPermissions] = NSNumber(value: mode & 0o1777) }
+        if let modified { attributes[.modificationDate] = modified }
+        if !attributes.isEmpty { try? fm.setAttributes(attributes, ofItemAtPath: url.path) }
     }
 
     func downloadFile(_ remotePath: String, to localURL: URL, progress: ProgressCounter?) async throws {
@@ -301,24 +392,132 @@ final class SFTPSession: @unchecked Sendable {
 
     // MARK: - Upload
 
-    /// Carica un file o una cartella locale (ricorsivamente) dentro `directory`.
+    /// Carica un file o una cartella locale (ricorsivamente) dentro `directory`, come farebbe il Finder:
+    /// dentro le cartelle i link simbolici restano link, e vengono conservati permessi e date di modifica.
+    /// L'elemento caricato, se è un link, viene invece seguito.
+    /// Un pacchetto (es. una .app) già presente viene sostituito per intero, non unito.
     func upload(_ localURL: URL, toDirectory directory: String, progress: ProgressCounter?) async throws {
         try Task.checkCancellation()
+        let resolved = localURL.resolvingSymlinksInPath()
         let remote = RemoteItem.join(directory, localURL.lastPathComponent)
         var isDir: ObjCBool = false
-        guard FileManager.default.fileExists(atPath: localURL.path, isDirectory: &isDir) else { return }
-
+        guard FileManager.default.fileExists(atPath: resolved.path, isDirectory: &isDir) else { return }
         if isDir.boolValue {
-            if !(await exists(remote)) {
-                try await sftp.createDirectory(atPath: remote)
+            if RemoteItem.packageType(name: localURL.lastPathComponent, isDirectory: true) != nil,
+               let existing = try? await sftp.getLinkAttributes(at: remote) {
+                try await remove(RemoteItem(component: SFTPPathComponent(filename: localURL.lastPathComponent, longname: "",
+                                                                       attributes: existing), parent: directory))
             }
-            let children = try FileManager.default.contentsOfDirectory(
-                at: localURL, includingPropertiesForKeys: nil, options: [])
-            for child in children {
-                try await upload(child, toDirectory: remote, progress: progress)
-            }
+            try await uploadTree(resolved, to: remote, progress: progress)
         } else {
-            try await uploadFile(localURL, to: remote, progress: progress)
+            try await uploadFile(resolved, to: remote, progress: progress)
+            try await applyRemote(of: resolved, to: remote)
+        }
+    }
+
+    /// Carica il contenuto di una cartella, in parallelo come `downloadTree`: si esplora la cartella locale,
+    /// si creano le cartelle sul server (un livello alla volta, più cartelle insieme), poi si copiano
+    /// link e file e infine si applicano permessi e date alle cartelle.
+    private func uploadTree(_ localRoot: URL, to remoteRoot: String, progress: ProgressCounter?) async throws {
+        let fm = FileManager.default
+        var levels: [[(local: URL, remote: String)]] = []
+        var files: [(local: URL, remote: String)] = []
+        var links: [(target: String, remote: String)] = []
+
+        var level: [(local: URL, remote: String)] = [(localRoot, remoteRoot)]
+        while !level.isEmpty {
+            levels.append(level)
+            var next: [(local: URL, remote: String)] = []
+            for dir in level {
+                for child in try fm.contentsOfDirectory(at: dir.local, includingPropertiesForKeys: nil, options: []) {
+                    try Task.checkCancellation()
+                    let remoteChild = RemoteItem.join(dir.remote, child.lastPathComponent)
+                    // attributesOfItem non segue i link.
+                    switch (try fm.attributesOfItem(atPath: child.path))[.type] as? FileAttributeType {
+                    case .typeSymbolicLink?:
+                        links.append((try fm.destinationOfSymbolicLink(atPath: child.path), remoteChild))
+                    case .typeDirectory?:
+                        next.append((child, remoteChild))
+                    case .typeRegular?:
+                        files.append((child, remoteChild))
+                    default:
+                        continue
+                    }
+                }
+            }
+            level = next
+        }
+
+        for level in levels {
+            try await Self.forEach(level) { dir in
+                if !(await self.exists(dir.remote)) {
+                    try await self.sftp.createDirectory(atPath: dir.remote)
+                }
+            }
+        }
+        try await Self.forEach(links) { link in
+            if let existing = try? await self.sftp.getLinkAttributes(at: link.remote),
+               RemoteItem.kind(fromMode: existing.permissions) != .directory {
+                try await self.sftp.remove(at: link.remote)
+            }
+            try await self.sftp.createSymbolicLink(at: link.remote, pointingTo: link.target)
+        }
+        try await Self.forEach(files) { file in
+            try await self.uploadFile(file.local, to: file.remote, progress: progress)
+            try await self.applyRemote(of: file.local, to: file.remote)
+        }
+        // Dalle cartelle più interne, quando il loro contenuto non cambia più.
+        for level in levels.reversed() {
+            try await Self.forEach(level) { dir in try await self.applyRemote(of: dir.local, to: dir.remote) }
+        }
+    }
+
+    // MARK: - Lavoro in parallelo
+
+    /// Quanti file (o cartelle) si trasferiscono insieme. Ogni file ha già fino a `window` letture in volo.
+    static let parallelFiles = 8
+
+    /// Esegue `body` su tutti gli elementi, fino a `parallelFiles` alla volta; al primo errore annulla il resto.
+    static func forEach<T: Sendable>(_ items: [T], _ body: @escaping @Sendable (T) async throws -> Void) async throws {
+        _ = try await map(items) { try await body($0) }
+    }
+
+    /// Come `forEach`, restituendo i risultati nell'ordine degli elementi.
+    static func map<T: Sendable, R: Sendable>(_ items: [T], _ body: @escaping @Sendable (T) async throws -> R) async throws -> [R] {
+        guard !items.isEmpty else { return [] }
+        return try await withThrowingTaskGroup(of: (Int, R).self) { group in
+            var results = [R?](repeating: nil, count: items.count)
+            var nextIndex = 0
+            func startNext() {
+                guard nextIndex < items.count else { return }
+                let index = nextIndex, item = items[index]
+                nextIndex += 1
+                group.addTask { (index, try await body(item)) }
+            }
+            for _ in 0..<min(parallelFiles, items.count) { startNext() }
+            while let (index, result) = try await group.next() {
+                results[index] = result
+                try Task.checkCancellation()
+                startNext()
+            }
+            return results.map { $0! }
+        }
+    }
+
+    /// Copia sul server permessi (senza setuid/setgid) e data di modifica di un elemento locale.
+    private func applyRemote(of local: URL, to remote: String) async throws {
+        guard let attributes = try? FileManager.default.attributesOfItem(atPath: local.path) else { return }
+        var remoteAttributes = SFTPFileAttributes()
+        if let mode = (attributes[.posixPermissions] as? NSNumber)?.uint32Value {
+            remoteAttributes.permissions = mode & 0o1777
+        }
+        if let modified = attributes[.modificationDate] as? Date {
+            remoteAttributes.accessModificationTime = .init(accessTime: modified, modificationTime: modified)
+        }
+        do {
+            try await sftp.setAttributes(at: remote, to: remoteAttributes)
+        } catch {
+            ConnectionLog.log(.warning, "SFTP", String(localized: "Impossibile impostare permessi e data di \(remote): \(ErrorText.describe(error))"))
         }
     }
 

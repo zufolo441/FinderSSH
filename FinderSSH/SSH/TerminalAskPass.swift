@@ -21,21 +21,23 @@ enum TerminalAskPass {
     }
 
     private static var tokensURL: URL {
-        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("FinderSSH", isDirectory: true)
-            .appendingPathComponent("askpass-tokens.json")
+        AppDataDirectory.url.appendingPathComponent("askpass-tokens.json")
     }
 
     // MARK: - Lato app
 
     /// Crea un codice monouso per il segreto salvato con `account` nel Portachiavi.
-    static func issueToken(for account: String) -> String? {
+    /// Se non è possibile, lancia un errore che spiega perché.
+    static func issueToken(for account: String) throws -> String {
         var bytes = [UInt8](repeating: 0, count: 32)
-        guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else { return nil }
+        guard SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes) == errSecSuccess else {
+            throw AppDataDirectory.Problem(String(localized: "Impossibile generare un codice casuale."))
+        }
         let token = bytes.map { String(format: "%02x", $0) }.joined()
         var entries = load().filter { $0.value.expires > Date() }
         entries[token] = Entry(account: account, expires: Date().addingTimeInterval(lifetime))
-        return save(entries) ? token : nil
+        try save(entries)
+        return token
     }
 
     private static func load() -> [String: Entry] {
@@ -44,11 +46,10 @@ enum TerminalAskPass {
         return entries
     }
 
-    @discardableResult
-    private static func save(_ entries: [String: Entry]) -> Bool {
+    private static func save(_ entries: [String: Entry]) throws {
         let fm = FileManager.default
-        try? fm.createDirectory(at: tokensURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        guard let data = try? JSONEncoder().encode(entries) else { return false }
+        try AppDataDirectory.prepare()
+        let data = try JSONEncoder().encode(entries)
         // Il file è leggibile solo dall'utente.
         if !fm.fileExists(atPath: tokensURL.path) {
             fm.createFile(atPath: tokensURL.path, contents: nil, attributes: [.posixPermissions: 0o600])
@@ -56,9 +57,8 @@ enum TerminalAskPass {
         do {
             try data.write(to: tokensURL)
             try fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: tokensURL.path)
-            return true
         } catch {
-            return false
+            throw AppDataDirectory.Problem(AppDataDirectory.describeWriteFailure(tokensURL, error: error))
         }
     }
 
@@ -66,7 +66,7 @@ enum TerminalAskPass {
     private static func consume(_ token: String) -> String? {
         var entries = load()
         guard let entry = entries.removeValue(forKey: token) else { return nil }
-        save(entries.filter { $0.value.expires > Date() })
+        try? save(entries.filter { $0.value.expires > Date() })
         return entry.expires > Date() ? entry.account : nil
     }
 
@@ -78,12 +78,25 @@ enum TerminalAskPass {
         guard let token = env[tokenVariable], env["SSH_ASKPASS_REQUIRE"] != nil else { return }
         let prompt = CommandLine.arguments.dropFirst().first ?? "Password:"
         let lower = prompt.lowercased()
-        if lower.contains("password") || lower.contains("passphrase"),
-           let account = consume(token), let secret = Keychain.get(account) {
-            FileHandle.standardOutput.write(Data((secret + "\n").utf8))
-            exit(0)
+        if lower.contains("password") || lower.contains("passphrase") {
+            if let account = consume(token) {
+                if let secret = Keychain.get(account) {
+                    FileHandle.standardOutput.write(Data((secret + "\n").utf8))
+                    exit(0)
+                }
+                note(String(localized: "Finder SSH: la password salvata non è più nel Portachiavi, inseriscila a mano."))
+            } else {
+                note(String(localized: "Finder SSH: la password salvata è già stata usata (o il codice è scaduto), inseriscila a mano."))
+            }
         }
         askInTerminal(prompt)
+    }
+
+    /// Scrive un avviso nel Terminale, prima della domanda.
+    private static func note(_ text: String) {
+        guard let tty = FileHandle(forWritingAtPath: "/dev/tty") else { return }
+        tty.write(Data((text + "\n").utf8))
+        try? tty.close()
     }
 
     /// Pone la domanda nel Terminale (senza eco per password e codici, con eco per le conferme).

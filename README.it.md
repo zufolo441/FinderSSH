@@ -18,7 +18,7 @@ App macOS nativa (SwiftUI) per sfogliare file system remoti via SSH/SFTP con l'a
 
 ## Installazione
 
-Richiede macOS 15 Sequoia o successivo.
+Richiede macOS 14 Sonoma o successivo.
 
 ```sh
 brew install --cask zufolo441/tap/finder-ssh
@@ -64,12 +64,15 @@ Per aggiungere una lingua: in Xcode, progetto › Info › Localizations › **+
 - `FinderSSH/Views` – interfaccia SwiftUI.
 - `FinderSSH/CBcrypt` – bcrypt_pbkdf (OpenBSD) per decifrare le chiavi protette da passphrase.
 - `docs` – guida utente (Hugo + Hextra).
+- `Vendor/Citadel` – la libreria SSH Citadel con una piccola aggiunta per i link simbolici (vedi `Vendor/README.md`).
+- `Vendor/swift-nio-ssh` – l'implementazione SSH usata da Citadel, con la correzione della rinegoziazione delle chiavi.
 
 ## Limiti noti
 
 - Non legge `~/.ssh/known_hosts` né usa `ssh-agent`: le chiavi vanno indicate come file.
 - Solo autenticazione con password o chiave: i codici monouso (OTP/2FA) non sono supportati.
 - I file aperti con doppio clic sono copie temporanee: le modifiche non vengono ricaricate sul server.
+- SFTP non trasporta gli attributi estesi di macOS (etichette, commenti del Finder, resource fork): non vengono copiati.
 
 ## Licenza
 

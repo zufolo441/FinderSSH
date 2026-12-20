@@ -50,6 +50,22 @@
         }
       }
     },
+    "%@ esiste ma non è una cartella.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ exists but is not a folder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ esiste ma non è una cartella."
+          }
+        }
+      }
+    },
     "%@ scaricati": {
       "localizations": {
         "en": {
@@ -62,6 +78,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ scaricati"
+          }
+        }
+      }
+    },
+    "%@ è un collegamento simbolico a %@, che non esiste. Crea quella cartella oppure elimina il collegamento.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is a symbolic link to %2$@, which doesn't exist. Create that folder or delete the link."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ è un collegamento simbolico a %@, che non esiste. Crea quella cartella oppure elimina il collegamento."
+          }
+        }
+      }
+    },
+    "%@ è un collegamento simbolico a %@, che non è una cartella.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is a symbolic link to %2$@, which is not a folder."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ è un collegamento simbolico a %@, che non è una cartella."
           }
         }
       }
@@ -1074,6 +1122,22 @@
         }
       }
     },
+    "Chiave del server non salvata, verrà chiesta di nuovo alla prossima apertura dell'app: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server key not saved, it will be asked again the next time the app opens: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiave del server non salvata, verrà chiesta di nuovo alla prossima apertura dell'app: %@"
+          }
+        }
+      }
+    },
     "Chiave del server rifiutata: connessione annullata.": {
       "localizations": {
         "en": {
@@ -2034,6 +2098,38 @@
         }
       }
     },
+    "Finder SSH: la password salvata non è più nel Portachiavi, inseriscila a mano.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder SSH: the saved password is no longer in the Keychain, please type it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder SSH: la password salvata non è più nel Portachiavi, inseriscila a mano."
+          }
+        }
+      }
+    },
+    "Finder SSH: la password salvata è già stata usata (o il codice è scaduto), inseriscila a mano.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder SSH: the saved password has already been used (or the code has expired), please type it."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder SSH: la password salvata è già stata usata (o il codice è scaduto), inseriscila a mano."
+          }
+        }
+      }
+    },
     "Fine del file inattesa.": {
       "localizations": {
         "en": {
@@ -2562,6 +2658,22 @@
         }
       }
     },
+    "Impossibile creare la cartella %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't create the folder %1$@: %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile creare la cartella %@: %@"
+          }
+        }
+      }
+    },
     "Impossibile creare la cartella “%@”": {
       "localizations": {
         "en": {
@@ -2578,6 +2690,38 @@
         }
       }
     },
+    "Impossibile generare un codice casuale.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't generate a random code."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile generare un codice casuale."
+          }
+        }
+      }
+    },
+    "Impossibile impostare permessi e data di %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't set permissions and date of %1$@: %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile impostare permessi e data di %@: %@"
+          }
+        }
+      }
+    },
     "Impossibile leggere la chiave privata in %@.": {
       "localizations": {
         "en": {
@@ -2590,6 +2734,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impossibile leggere la chiave privata in %@."
+          }
+        }
+      }
+    },
+    "Impossibile leggere le chiavi dei server accettate da %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't read the accepted server keys from %1$@: %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile leggere le chiavi dei server accettate da %@: %@"
           }
         }
       }
@@ -2622,6 +2782,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Impossibile rinominare “%@”"
+          }
+        }
+      }
+    },
+    "Impossibile scrivere %@: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't write %1$@: %2$@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile scrivere %@: %@"
           }
         }
       }
@@ -2834,6 +3010,22 @@
         }
       }
     },
+    "La cartella %@ non è scrivibile: controlla i permessi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The folder %@ is not writable: check its permissions."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cartella %@ non è scrivibile: controlla i permessi."
+          }
+        }
+      }
+    },
     "La chiave del server verrà mostrata alla prima connessione per conferma.": {
       "localizations": {
         "en": {
@@ -2962,6 +3154,22 @@
         }
       }
     },
+    "La password salvata non è stata passata al Terminale": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Saved Password Wasn't Passed to Terminal"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La password salvata non è stata passata al Terminale"
+          }
+        }
+      }
+    },
     "La password viene salvata nel Portachiavi di macOS. Lasciala vuota per inserirla a ogni connessione.": {
       "localizations": {
         "en": {
@@ -2974,6 +3182,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "La password viene salvata nel Portachiavi di macOS. Lasciala vuota per inserirla a ogni connessione."
+          }
+        }
+      }
+    },
+    "Le chiavi dei server accettate non potranno essere salvate: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepted server keys can't be saved: %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le chiavi dei server accettate non potranno essere salvate: %@"
           }
         }
       }
@@ -4514,6 +4738,70 @@
         }
       }
     },
+    "Terminale: connessione non salvata, ssh chiederà le credenziali nel Terminale.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal: connection not saved, ssh will ask for credentials in Terminal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminale: connessione non salvata, ssh chiederà le credenziali nel Terminale."
+          }
+        }
+      }
+    },
+    "Terminale: impossibile passare a ssh la password salvata, la chiederà nel Terminale. %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal: couldn't pass the saved password to ssh, it will ask for it in Terminal. %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminale: impossibile passare a ssh la password salvata, la chiederà nel Terminale. %@"
+          }
+        }
+      }
+    },
+    "Terminale: la password salvata verrà passata a ssh con un codice monouso.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal: the saved password will be passed to ssh with a one-time code."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminale: la password salvata verrà passata a ssh con un codice monouso."
+          }
+        }
+      }
+    },
+    "Terminale: nessuna password o passphrase salvata: se servirà, ssh la chiederà nel Terminale.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal: no saved password or passphrase: if needed, ssh will ask for it in Terminal."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminale: nessuna password o passphrase salvata: se servirà, ssh la chiederà nel Terminale."
+          }
+        }
+      }
+    },
     "Tipo": {
       "localizations": {
         "en": {
@@ -4798,6 +5086,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "questo Mac"
+          }
+        }
+      }
+    },
+    "ssh la chiederà nel Terminale.\n\n%@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ssh will ask for it in Terminal.\n\n%@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ssh la chiederà nel Terminale.\n\n%@"
           }
         }
       }

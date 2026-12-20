@@ -50,13 +50,17 @@ final class KnownHostsStore: @unchecked Sendable {
     private let fileURL: URL
 
     private init() {
-        let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("FinderSSH", isDirectory: true)
-        try? FileManager.default.createDirectory(at: support, withIntermediateDirectories: true)
-        fileURL = support.appendingPathComponent("known_hosts.json")
-        if let data = try? Data(contentsOf: fileURL),
-           let decoded = try? JSONDecoder().decode([String: String].self, from: data) {
-            entries = decoded
+        fileURL = AppDataDirectory.url.appendingPathComponent("known_hosts.json")
+        do {
+            try AppDataDirectory.prepare()
+        } catch {
+            ConnectionLog.log(.error, "Finder SSH", String(localized: "Le chiavi dei server accettate non potranno essere salvate: \(error.localizedDescription)"))
+        }
+        guard FileManager.default.fileExists(atPath: fileURL.path) else { return }
+        do {
+            entries = try JSONDecoder().decode([String: String].self, from: Data(contentsOf: fileURL))
+        } catch {
+            ConnectionLog.log(.error, "Finder SSH", String(localized: "Impossibile leggere le chiavi dei server accettate da \(fileURL.path): \(error.localizedDescription)"))
         }
     }
 
@@ -87,8 +91,12 @@ final class KnownHostsStore: @unchecked Sendable {
     }
 
     private func persist(_ snapshot: [String: String]) {
-        if let data = try? JSONEncoder().encode(snapshot) {
-            try? data.write(to: fileURL, options: .atomic)
+        do {
+            let data = try JSONEncoder().encode(snapshot)
+            try data.write(to: fileURL, options: .atomic)
+        } catch {
+            let reason = AppDataDirectory.describeWriteFailure(fileURL, error: error)
+            ConnectionLog.log(.error, "Finder SSH", String(localized: "Chiave del server non salvata, verrà chiesta di nuovo alla prossima apertura dell'app: \(reason)"))
         }
     }
 }

@@ -516,7 +516,7 @@ final class BrowserModel: ObservableObject {
 
     /// Apre o chiude una cartella con la freccetta. Con ⌥ apre anche le sottocartelle.
     func setExpanded(_ item: RemoteItem, _ open: Bool) {
-        guard item.isDirectory else { return }
+        guard item.isExpandableFolder else { return }
         let recursive = NSEvent.modifierFlags.contains(.option)
         if open {
             Task { await expand(item.path, depth: recursive ? Self.maxRecursiveDepth : 0) }
@@ -538,7 +538,7 @@ final class BrowserModel: ObservableObject {
             Task { await loadChildren(of: path) }
         }
         guard depth > 0 else { return }
-        for child in displayedChildren(of: path) where child.isDirectory && !child.isSymlink {
+        for child in displayedChildren(of: path) where child.isExpandableFolder && !child.isSymlink {
             await expand(child.path, depth: depth - 1)
         }
     }
@@ -726,29 +726,48 @@ final class BrowserModel: ObservableObject {
     }
 
     /// Cartella temporanea per i file trascinati verso il Finder.
-    static let dragDirectory = FileManager.default.temporaryDirectory
+    nonisolated static let dragDirectory = FileManager.default.temporaryDirectory
         .appendingPathComponent("FinderSSH-drag", isDirectory: true)
 
+    /// Nome suggerito per il trascinamento: per i pacchetti il sistema aggiunge da sé
+    /// l'estensione del tipo (AltTab.app diventerebbe AltTab.app.app), quindi va tolta.
+    private static func dragName(for item: RemoteItem, type: UTType) -> String {
+        let name = item.name as NSString
+        guard item.isPackage, let ext = type.preferredFilenameExtension,
+              name.pathExtension.lowercased() == ext.lowercased() else { return item.name }
+        return name.deletingPathExtension
+    }
+
     /// Fornitore per il trascinamento: verso il Finder scarica file o cartella al momento del rilascio;
-    /// dentro Finder SSH porta solo il percorso, così l'elemento si sposta sul server senza scaricarlo.
+    /// dentro Finder SSH consegna solo un segnaposto con il percorso, così l'elemento si sposta
+    /// sul server senza scaricarlo (vedi `InternalDragMarker`).
     func dragProvider(for item: RemoteItem) -> NSItemProvider? {
         guard session != nil, let profile else { return nil }
+        let drag = InternalDragMarker.issue(profileID: profile.id, paths: [item.path])
+        // Cartelle e pacchetti col loro tipo vero (una .app non è una cartella, e il Finder lo controlla);
+        // i file con il tipo di Finder SSH, che il Finder accetta come dati generici (certi tipi,
+        // come il testo, li rifiuta) e che dentro l'app non si confonde con i file del Finder.
+        let type = item.isDirectory ? item.contentType : UTType.finderSSHFile
         let provider = NSItemProvider()
-        provider.suggestedName = item.name
-        if let data = try? JSONEncoder().encode(InternalDrag(profileID: profile.id, paths: [item.path])) {
-            provider.registerDataRepresentation(forTypeIdentifier: UTType.finderSSHItems.identifier,
-                                                visibility: .ownProcess) { completion in
-                completion(data, nil)
-                return nil
-            }
-        }
-        let type = item.isDirectory ? UTType.folder : item.contentType
+        provider.suggestedName = Self.dragName(for: item, type: type)
         provider.registerFileRepresentation(forTypeIdentifier: type.identifier,
                                             fileOptions: [], visibility: .all) { [weak self] completion in
+            // Il file viene chiesto al rilascio: conta dove si trova il puntatore in quel momento.
+            let target = InternalDragMarker.windowNumberUnderPointer()
             let progress = Progress(totalUnitCount: 1)
             Task { @MainActor in
                 guard let self else {
                     completion(nil, false, CancellationError())
+                    return
+                }
+                if InternalDragMarker.isOwnWindow(target) {
+                    do {
+                        let marker = try InternalDragMarker.write(drag, named: item.name, in: Self.dragDirectory)
+                        progress.completedUnitCount = 1
+                        completion(marker, false, nil)
+                    } catch {
+                        completion(nil, false, error)
+                    }
                     return
                 }
                 self.exportForDrag(item, progress: progress, completion: completion)
@@ -805,6 +824,7 @@ final class BrowserModel: ObservableObject {
             case .local(let url):
                 if url.isFileURL { urls.append(url) }
             case .remote(let drag):
+                guard InternalDragMarker.isIssued(drag) else { continue }
                 if drag.profileID == profile?.id { remote += drag.paths } else { foreign = true }
             }
         }
@@ -1110,6 +1130,7 @@ final class BrowserModel: ObservableObject {
                                     message: String(localized: "Indica almeno server, porta e nome utente."))
             return
         }
+        terminalCredentialProblem = nil
         let terminal = terminalScript(for: profile, at: directory)
         let safeName = profile.displayName.replacingOccurrences(of: "/", with: "-")
         let folder = directory.map { " – " + ($0 as NSString).lastPathComponent } ?? ""
@@ -1122,11 +1143,18 @@ final class BrowserModel: ObservableObject {
             try terminal.script.write(to: url, atomically: true, encoding: .utf8)
             try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: url.path)
             NSWorkspace.shared.open(url)
+            if let problem = terminalCredentialProblem {
+                errorAlert = ErrorAlert(title: String(localized: "La password salvata non è stata passata al Terminale"),
+                                        message: String(localized: "ssh la chiederà nel Terminale.\n\n\(problem)"), showsLog: true)
+            }
         } catch {
             errorAlert = ErrorAlert(title: String(localized: "Impossibile aprire il Terminale"),
                                     message: error.localizedDescription)
         }
     }
+
+    /// Motivo per cui l'ultimo script del Terminale non ha potuto usare la password salvata.
+    private var terminalCredentialProblem: String?
 
     static let terminalDirectory = FileManager.default.temporaryDirectory
         .appendingPathComponent("FinderSSH-terminal", isDirectory: true)
@@ -1146,10 +1174,22 @@ final class BrowserModel: ObservableObject {
         case .password: account = profile.passwordAccount
         case .privateKey: account = profile.passphraseAccount
         }
-        if store.profile(id: profile.id) != nil, let account, Keychain.get(account) != nil,
-           let executable = Bundle.main.executablePath, let token = TerminalAskPass.issueToken(for: account) {
-            lines.append("SSH_ASKPASS=\(Self.shellQuote(executable)) SSH_ASKPASS_REQUIRE=force \(TerminalAskPass.tokenVariable)=\(token)")
-            lines.append("export SSH_ASKPASS SSH_ASKPASS_REQUIRE \(TerminalAskPass.tokenVariable)")
+        let log = ConnectionLogger(source: profile.displayName)
+        if store.profile(id: profile.id) == nil {
+            log.info(String(localized: "Terminale: connessione non salvata, ssh chiederà le credenziali nel Terminale."))
+        } else if let account, Keychain.get(account) == nil {
+            log.info(String(localized: "Terminale: nessuna password o passphrase salvata: se servirà, ssh la chiederà nel Terminale."))
+        } else if let account, let executable = Bundle.main.executablePath {
+            do {
+                let token = try TerminalAskPass.issueToken(for: account)
+                lines.append("SSH_ASKPASS=\(Self.shellQuote(executable)) SSH_ASKPASS_REQUIRE=force \(TerminalAskPass.tokenVariable)=\(token)")
+                lines.append("export SSH_ASKPASS SSH_ASKPASS_REQUIRE \(TerminalAskPass.tokenVariable)")
+                log.info(String(localized: "Terminale: la password salvata verrà passata a ssh con un codice monouso."))
+            } catch {
+                let reason = error.localizedDescription
+                log.error(String(localized: "Terminale: impossibile passare a ssh la password salvata, la chiederà nel Terminale. \(reason)"))
+                terminalCredentialProblem = reason
+            }
         }
 
         var args = ["/usr/bin/ssh", "-t"]

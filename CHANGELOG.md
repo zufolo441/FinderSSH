@@ -2,6 +2,37 @@
 
 🇬🇧 English · [🇮🇹 Italiano](CHANGELOG.it.md)
 
+### 0.46.13 (2026-12-20) - macOS 14 Sonoma support
+- Now runs on macOS 14 Sonoma or later (it required macOS 15 Sequoia)
+- Fixed large transfers hanging and every following one failing: when the server renegotiated the
+  encryption keys (OpenSSH does it after some amount of data or time) a request was lost and the connection hung.
+  The SSH implementation (swift-nio-ssh) is now included in the project (`Vendor/swift-nio-ssh`) with the fix
+- Faster transfers of folders with many files (apps, projects): up to 8 files are copied at the same time,
+  and folders are explored and deleted in parallel too
+- Downloaded folders always stay writable by you, even when they are read-only on the server:
+  otherwise the Finder couldn't copy them and you couldn't delete them
+
+### 0.45.12 (2026-12-20) - macOS apps and faithful copies
+- Apps (`.app`) and other packages are recognized: kind ("Application"…) and no disclosure triangle
+- Dragging to the Finder fixed: it used to receive a few-byte file (Finder SSH's internal reference)
+  instead of the app, folder or file. The drag now carries only the item; moves inside Finder SSH
+  are recognized when dropped on its own windows and still happen on the server, without downloading
+- Downloads and uploads now copy folders faithfully: symbolic links stay links, permissions
+  (e.g. the executable bit) and modification dates are kept; copied apps keep a valid code signature
+- Uploading a package that already exists replaces it entirely instead of merging it
+- Safer downloads: nothing is ever written through a symbolic link, and invalid names sent by the server are ignored
+- The Citadel SSH library is now included in the project (`Vendor/Citadel`) with a small addition
+  for symbolic links over SFTP and a fix for reading them
+
+### 0.44.11 (2026-12-20) - No more silent failures when saving app data
+- If the saved password can't be passed to Terminal, Finder SSH now says why (alert with "Show Log" and
+  a Connection Log entry) instead of silently letting `ssh` ask for it
+- Problems with the data folder `~/Library/Application Support/FinderSSH` are explained precisely,
+  including a symbolic link pointing to a folder that doesn't exist
+- Server keys that can't be saved are reported in the Connection Log
+- In Terminal, when the saved password can't be used (code already used or expired, password no longer
+  in the Keychain), a message explains why before `ssh` asks for it
+
 ### 0.44.10 (2026-12-20) - User guide
 - New user guide, in English and Italian, published at <https://zufolo441.github.io/FinderSSH/>
   (Hugo + Hextra site in `docs/`, published to GitHub Pages by a GitHub Action)

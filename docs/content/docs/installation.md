@@ -3,7 +3,7 @@ title: Installation
 weight: 1
 ---
 
-Finder SSH requires **macOS 15 Sequoia** or later, on Apple Silicon or Intel Macs.
+Finder SSH requires **macOS 14 Sonoma** or later, on Apple Silicon or Intel Macs.
 
 ## With Homebrew
 
@@ -26,8 +26,8 @@ brew upgrade --cask finder-ssh
 3. Open Finder SSH from Launchpad or from the Applications folder.
 
 {{< callout type="warning" >}}
-If macOS says that it can't verify the developer, right-click the app in the Applications folder,
-choose **Open** and confirm. You only need to do this the first time.
+Finder SSH is not signed with a Developer ID. If macOS blocks it on first launch, open
+**System Settings › Privacy & Security** and click **Open Anyway**. You only need to do this the first time.
 {{< /callout >}}
 
 ## Permissions macOS may ask for

@@ -162,13 +162,13 @@ private struct FileRow: TableRowContent {
         self.item = item
         self.model = model
         self.tree = tree
-        self.children = tree && item.isDirectory ? model.displayedChildren(of: item.path) : []
-        self.branch = tree && item.isDirectory && model.isExpanded(item) ? model.visibleBranch(under: item.path) : []
+        self.children = tree && item.isExpandableFolder ? model.displayedChildren(of: item.path) : []
+        self.branch = tree && item.isExpandableFolder && model.isExpanded(item) ? model.visibleBranch(under: item.path) : []
     }
 
     @TableRowBuilder<RemoteItem>
     var tableRowBody: some TableRowContent<RemoteItem> {
-        if tree && item.isDirectory {
+        if tree && item.isExpandableFolder {
             DisclosureTableRow(item, isExpanded: Binding(
                 get: { model.isExpanded(item) },
                 set: { model.setExpanded(item, $0) }
@@ -537,9 +537,10 @@ enum IconProvider {
     private static var cache: [String: NSImage] = [:]
 
     static func icon(for item: RemoteItem) -> NSImage {
-        let key = item.isDirectory ? "public.folder" : item.contentType.identifier
+        let type = item.contentType
+        let key = type.identifier
         if let cached = cache[key] { return cached }
-        let image = NSWorkspace.shared.icon(for: item.isDirectory ? .folder : item.contentType)
+        let image = NSWorkspace.shared.icon(for: type)
         cache[key] = image
         return image
     }

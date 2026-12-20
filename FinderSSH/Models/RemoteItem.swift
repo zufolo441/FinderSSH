@@ -30,8 +30,15 @@ struct RemoteItem: Identifiable, Hashable, Sendable {
 
     var fileExtension: String { (name as NSString).pathExtension }
 
+    /// Tipo del pacchetto di macOS (app, bundle, documenti a pacchetto), se la cartella lo è:
+    /// il Finder lo mostra come un unico elemento.
+    var packageType: UTType? { RemoteItem.packageType(name: name, isDirectory: isDirectory) }
+    var isPackage: Bool { packageType != nil }
+    /// Cartella che si può aprire con la freccetta (i pacchetti no, come nel Finder).
+    var isExpandableFolder: Bool { isDirectory && !isPackage }
+
     var contentType: UTType {
-        if isDirectory { return .folder }
+        if isDirectory { return packageType ?? .folder }
         return UTType(filenameExtension: fileExtension) ?? .data
     }
 
@@ -82,7 +89,19 @@ struct RemoteItem: Identifiable, Hashable, Sendable {
         kind(fromMode: mode) == .directory
     }
 
+    static func packageType(name: String, isDirectory: Bool) -> UTType? {
+        let ext = (name as NSString).pathExtension
+        guard isDirectory, !ext.isEmpty,
+              let type = UTType(filenameExtension: ext, conformingTo: .directory),
+              type.conforms(to: .package) else { return nil }
+        return type
+    }
+
     static func describeKind(name: String, kind: Kind, isDirectory: Bool) -> String {
+        if kind != .symlink, let package = packageType(name: name, isDirectory: isDirectory),
+           let description = package.localizedDescription {
+            return description.capitalizedFirst
+        }
         switch kind {
         case .directory:
             return String(localized: "Cartella")

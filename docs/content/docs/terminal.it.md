@@ -24,3 +24,13 @@ e scegli **Apri nel Terminale**. La shell parte dalla cartella iniziale della co
   La password non viene mai scritta su disco.
 - La chiave del server già verificata da Finder SSH viene passata a `ssh`, che quindi non chiede di confermarla di nuovo.
 - Per le connessioni estemporanee, o quando non c'è niente di salvato, `ssh` fa le sue domande nel Terminale come sempre.
+
+## Se il Terminale chiede comunque la password
+
+Se Finder SSH non riesce a passare la password salvata, te ne spiega il motivo in un avviso e nel
+[Registro connessioni](../connection-log). La causa più comune è che la sua cartella dei dati,
+`~/Library/Application Support/FinderSSH`, non è scrivibile (per esempio un collegamento simbolico a una cartella
+che non esiste): sistema la cartella e riapri il Terminale.
+
+Nel Terminale, una riga che inizia con "Finder SSH:" spiega perché la password va scritta a mano
+(per esempio dopo una password sbagliata, perché il codice monouso è già stato usato).

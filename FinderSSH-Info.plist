@@ -13,9 +13,9 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>eu.zacware.finderssh.items</string>
+			<string>eu.zacware.finderssh.file</string>
 			<key>UTTypeDescription</key>
-			<string>Finder SSH items</string>
+			<string>Finder SSH file</string>
 			<key>UTTypeConformsTo</key>
 			<array>
 				<string>public.data</string>

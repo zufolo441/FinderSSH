@@ -2,6 +2,38 @@
 
 [🇬🇧 English](CHANGELOG.md) · 🇮🇹 Italiano
 
+### 0.46.13 (20/12/2026) - Supporto per macOS 14 Sonoma
+- Ora funziona su macOS 14 Sonoma o successivo (prima richiedeva macOS 15 Sequoia)
+- Corretti i trasferimenti grandi che si bloccavano facendo poi fallire tutti i successivi: quando il server
+  rinegoziava le chiavi di cifratura (OpenSSH lo fa dopo una certa quantità di dati o di tempo) una richiesta
+  andava persa e la connessione restava appesa. L'implementazione SSH (swift-nio-ssh) è ora inclusa nel progetto
+  (`Vendor/swift-nio-ssh`) con la correzione
+- Trasferimenti più veloci per le cartelle con molti file (app, progetti): si copiano fino a 8 file alla volta,
+  e anche l'esplorazione e l'eliminazione delle cartelle avvengono in parallelo
+- Le cartelle scaricate restano sempre scrivibili da te, anche se sul server sono in sola lettura:
+  altrimenti il Finder non riuscirebbe a copiarle e tu a eliminarle
+
+### 0.45.12 (20/12/2026) - App di macOS e copie fedeli
+- Le app (`.app`) e gli altri pacchetti vengono riconosciuti: tipo ("Applicazione"…) e niente freccetta
+- Corretto il trascinamento verso il Finder: riceveva un file di pochi byte (il riferimento interno di Finder SSH)
+  al posto dell'app, della cartella o del file. Ora il trascinamento porta solo l'elemento; gli spostamenti
+  dentro Finder SSH vengono riconosciuti al rilascio sulle sue finestre e restano sul server, senza scaricare
+- Download e upload copiano ora le cartelle fedelmente: i link simbolici restano link, permessi
+  (es. il bit di esecuzione) e date di modifica vengono conservati; le app copiate mantengono una firma valida
+- Caricare un pacchetto già presente lo sostituisce per intero invece di unirlo
+- Download più sicuri: non si scrive mai attraverso un link simbolico, e i nomi non validi inviati dal server vengono ignorati
+- La libreria SSH Citadel è ora inclusa nel progetto (`Vendor/Citadel`) con una piccola aggiunta per i link
+  simbolici via SFTP e la correzione della loro lettura
+
+### 0.44.11 (20/12/2026) - Niente più errori silenziosi nel salvataggio dei dati
+- Se la password salvata non può essere passata al Terminale, Finder SSH ora spiega perché (avviso con
+  "Mostra registro" e voce nel Registro connessioni) invece di lasciare in silenzio che `ssh` la chieda
+- I problemi della cartella dei dati `~/Library/Application Support/FinderSSH` vengono spiegati con precisione,
+  compreso un collegamento simbolico che punta a una cartella inesistente
+- Le chiavi dei server che non possono essere salvate vengono segnalate nel Registro connessioni
+- Nel Terminale, quando la password salvata non si può usare (codice già usato o scaduto, password non più
+  nel Portachiavi), un messaggio spiega il motivo prima che `ssh` la chieda
+
 ### 0.44.10 (20/12/2026) - Guida utente
 - Nuova guida utente, in italiano e inglese, pubblicata su <https://zufolo441.github.io/FinderSSH/it/>
   (sito Hugo + Hextra in `docs/`, pubblicato su GitHub Pages da una GitHub Action)
