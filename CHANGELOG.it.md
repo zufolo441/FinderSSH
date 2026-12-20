@@ -2,6 +2,12 @@
 
 [🇬🇧 English](CHANGELOG.md) · 🇮🇹 Italiano
 
+### 0.44.10 (20/12/2026) - Guida utente
+- Nuova guida utente, in italiano e inglese, pubblicata su <https://zufolo441.github.io/FinderSSH/it/>
+  (sito Hugo + Hextra in `docs/`, pubblicato su GitHub Pages da una GitHub Action)
+- Aiuto › Guida di Finder SSH (⌘?) e un link nella finestra Informazioni aprono la guida nella lingua dell'interfaccia
+- Il README ora descrive il progetto; le istruzioni d'uso sono passate nella guida
+
 ### 0.43.9 (20/12/2026) - Registro connessioni e errori di accesso più chiari
 - Nuova finestra "Registro connessioni" (menu Server, ⌥⌘L, e pulsante "Mostra registro" negli errori di connessione):
   fasi della connessione, chiave del server, metodo di autenticazione, errori e messaggi della libreria SSH,

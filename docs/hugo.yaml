@@ -1,0 +1,89 @@
+# Guida utente di Finder SSH (Hugo + Hextra).
+# Anteprima locale:  cd docs && hugo server   →  http://localhost:1313/FinderSSH/
+baseURL: https://zufolo441.github.io/FinderSSH/
+title: Finder SSH
+enableRobotsTXT: true
+disableKinds: [taxonomy, term]
+
+module:
+  imports:
+    - path: github.com/imfing/hextra
+
+defaultContentLanguage: en
+languages:
+  en:
+    label: English
+    weight: 1
+    title: Finder SSH – User Guide
+    menus:
+      main:
+        - name: Guide
+          pageRef: /docs
+          weight: 1
+        - name: Changelog
+          url: https://github.com/zufolo441/FinderSSH/blob/master/CHANGELOG.md
+          weight: 2
+        - name: Search
+          weight: 3
+          params:
+            type: search
+        - name: GitHub
+          weight: 4
+          url: https://github.com/zufolo441/FinderSSH
+          params:
+            icon: github
+  it:
+    label: Italiano
+    weight: 2
+    title: Finder SSH – Guida utente
+    menus:
+      main:
+        - name: Guida
+          pageRef: /docs
+          weight: 1
+        - name: Changelog
+          url: https://github.com/zufolo441/FinderSSH/blob/master/CHANGELOG.it.md
+          weight: 2
+        - name: Cerca
+          weight: 3
+          params:
+            type: search
+        - name: GitHub
+          weight: 4
+          url: https://github.com/zufolo441/FinderSSH
+          params:
+            icon: github
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  highlight:
+    noClasses: false
+
+params:
+  description: Finder SSH – browse remote files over SSH/SFTP on macOS, the Finder way.
+  navbar:
+    displayTitle: true
+    displayLogo: true
+    logo:
+      path: images/icon.png
+      dark: images/icon.png
+      width: 28
+      height: 28
+  page:
+    width: normal
+  theme:
+    default: system
+    displayToggle: true
+  footer:
+    enable: true
+    displayCopyright: true
+    displayPoweredBy: true
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content
+  editURL:
+    enable: false

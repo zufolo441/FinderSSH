@@ -46,6 +46,11 @@ struct BrowserCommands: Commands {
                 .disabled(model == nil)
         }
 
+        CommandGroup(replacing: .help) {
+            Button("Guida di Finder SSH") { NSWorkspace.shared.open(AppInfo.guideURL) }
+                .keyboardShortcut("?", modifiers: .command)
+        }
+
         CommandGroup(after: .newItem) {
             Button("Nuova cartella") { model?.beginNewFolder() }
                 .keyboardShortcut("n", modifiers: [.command, .shift])

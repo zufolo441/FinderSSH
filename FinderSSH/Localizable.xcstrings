@@ -2162,6 +2162,54 @@
         }
       }
     },
+    "Guida di Finder SSH": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder SSH Help"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guida di Finder SSH"
+          }
+        }
+      }
+    },
+    "Guida utente di Finder SSH": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder SSH User Guide"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guida utente di Finder SSH"
+          }
+        }
+      }
+    },
+    "Guida:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guide:"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guida:"
+          }
+        }
+      }
+    },
     "Icone": {
       "localizations": {
         "en": {

@@ -2,6 +2,12 @@
 
 🇬🇧 English · [🇮🇹 Italiano](CHANGELOG.it.md)
 
+### 0.44.10 (2026-12-20) - User guide
+- New user guide, in English and Italian, published at <https://zufolo441.github.io/FinderSSH/>
+  (Hugo + Hextra site in `docs/`, published to GitHub Pages by a GitHub Action)
+- Help › Finder SSH Help (⌘?) and a link in the About window open the guide in the interface language
+- The README now describes the project; usage instructions moved to the guide
+
 ### 0.43.9 (2026-12-20) - Connection log and clearer login errors
 - New "Connection Log" window (Server menu, ⌥⌘L, and "Show Log" button in connection errors): connection steps,
   server key, authentication method, errors and SSH library messages, with search, copy, save and clear;
