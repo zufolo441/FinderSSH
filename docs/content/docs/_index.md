@@ -8,6 +8,8 @@ Finder SSH lets you work with the files of a remote computer as if it were a fol
 It talks to the server with **SFTP**, the file transfer part of SSH: if you can log in to a server
 with `ssh`, you can browse it with Finder SSH, with nothing to install on the server.
 
+This guide covers version **{{< app-version >}}**.
+
 {{< cards >}}
   {{< card link="installation" title="Installation" icon="download" >}}
   {{< card link="connections" title="Connections" icon="server" >}}

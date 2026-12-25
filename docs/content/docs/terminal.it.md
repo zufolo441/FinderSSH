@@ -14,7 +14,7 @@ per partire invece da quella.
 
 ## Senza connettere il file manager
 
-Fai clic sul pulsante {{< icon "terminal" >}} accanto a una connessione salvata, nella barra laterale
+Fai clic sul pulsante {{< icon "terminal" >}} (dalla versione 0.47.14) accanto a una connessione salvata, nella barra laterale
 o sulla sua icona quando non sei connesso (oppure fai clic destro e scegli **Apri nel Terminale**).
 La shell parte dalla cartella iniziale della connessione, oppure dalla cartella Inizio.
 Sul server a cui sei connesso, il pulsante nella barra laterale apre la shell nella cartella che stai guardando.

@@ -62,6 +62,8 @@ markup:
     noClasses: false
 
 params:
+  # Versione dell'app descritta dalla guida: aggiornala insieme a MARKETING_VERSION.
+  appVersion: "0.47.14"
   description: Finder SSH – browse remote files over SSH/SFTP on macOS, the Finder way.
   navbar:
     displayTitle: true

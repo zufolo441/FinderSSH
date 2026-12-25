@@ -8,6 +8,8 @@ Finder SSH ti fa lavorare con i file di un computer remoto come se fossero una c
 Comunica col server tramite **SFTP**, la parte di SSH dedicata ai file: se puoi entrare in un server
 con `ssh`, puoi sfogliarlo con Finder SSH, senza installare niente sul server.
 
+Questa guida si riferisce alla versione **{{< app-version >}}**.
+
 {{< cards >}}
   {{< card link="installation" title="Installazione" icon="download" >}}
   {{< card link="connections" title="Connessioni" icon="server" >}}

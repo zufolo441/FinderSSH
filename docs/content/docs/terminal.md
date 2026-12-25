@@ -14,7 +14,7 @@ to start in that folder instead.
 
 ## Without connecting the browser
 
-Click the {{< icon "terminal" >}} button next to a saved connection, in the sidebar
+Click the {{< icon "terminal" >}} button (since version 0.47.14) next to a saved connection, in the sidebar
 or on its icon when you're not connected (or right-click it and choose **Open in Terminal**).
 The shell starts in the connection's initial folder, or in the home folder.
 For the server you're connected to, the sidebar button opens the shell in the folder you're looking at.
