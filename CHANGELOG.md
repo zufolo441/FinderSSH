@@ -2,6 +2,10 @@
 
 🇬🇧 English · [🇮🇹 Italiano](CHANGELOG.it.md)
 
+### 0.47.14 (2026-12-25) - Terminal in one click
+- A Terminal button next to each server in the sidebar and on the server icons of the start screen opens
+  an SSH shell with one click, without the context menu; for the connected server it opens in the folder you're looking at
+
 ### 0.46.13 (2026-12-20) - macOS 14 Sonoma support
 - Now runs on macOS 14 Sonoma or later (it required macOS 15 Sequoia)
 - Fixed large transfers hanging and every following one failing: when the server renegotiated the

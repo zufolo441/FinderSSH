@@ -485,6 +485,19 @@ struct WelcomeView: View {
                                 .contentShape(Rectangle())
                             }
                             .buttonStyle(.plain)
+                            .overlay(alignment: .topTrailing) {
+                                Button {
+                                    model.openTerminal(for: profile)
+                                } label: {
+                                    Image(systemName: "apple.terminal")
+                                        .font(.system(size: 13))
+                                        .foregroundStyle(.secondary)
+                                        .padding(8)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .help("Apri nel Terminale")
+                            }
                             .contextMenu {
                                 Button("Connetti") { model.connect(profile) }
                                 Button("Apri nel Terminale") { model.openTerminal(for: profile) }

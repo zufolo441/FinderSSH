@@ -228,6 +228,16 @@ private struct ServerRow: View {
                 Image(systemName: temporary ? "bolt.horizontal" : "server.rack")
             }
             Spacer(minLength: 4)
+            Button {
+                // Sul server connesso il Terminale si apre nella cartella che stai guardando.
+                if isActive && model.isConnected { model.openTerminal() } else { model.openTerminal(for: profile) }
+            } label: {
+                Image(systemName: "apple.terminal")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .help("Apri nel Terminale")
             if isActive && model.connectionState == .connecting {
                 ProgressView().controlSize(.mini)
             } else if isActive && model.isConnected {

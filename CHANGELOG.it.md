@@ -2,6 +2,10 @@
 
 [🇬🇧 English](CHANGELOG.md) · 🇮🇹 Italiano
 
+### 0.47.14 (25/12/2026) - Terminale con un clic
+- Un pulsante Terminale accanto a ogni server nella barra laterale e sulle icone dei server nella schermata iniziale
+  apre una shell SSH con un clic, senza menu contestuale; per il server connesso si apre nella cartella che stai guardando
+
 ### 0.46.13 (20/12/2026) - Supporto per macOS 14 Sonoma
 - Ora funziona su macOS 14 Sonoma o successivo (prima richiedeva macOS 15 Sequoia)
 - Corretti i trasferimenti grandi che si bloccavano facendo poi fallire tutti i successivi: quando il server
