@@ -215,7 +215,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.47.14;
+				MARKETING_VERSION = 0.47.15;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.zacware.FinderSSH;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -246,7 +246,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.47.14;
+				MARKETING_VERSION = 0.47.15;
 				PRODUCT_BUNDLE_IDENTIFIER = eu.zacware.FinderSSH;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
