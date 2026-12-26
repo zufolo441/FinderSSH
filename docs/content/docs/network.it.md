@@ -17,6 +17,18 @@ Nelle reti aziendali o universitarie, la scansione degli indirizzi può essere n
 Nel dubbio, chiedi all'amministratore di rete prima di cercare in altre subnet.
 {{< /callout >}}
 
+## Mac collegati con un cavo Thunderbolt
+
+Dalla versione 0.50.17, quando colleghi due Mac con un cavo Thunderbolt (o USB4) e sull'altro Mac è attivo il
+**Login remoto**, il Mac compare in **Rete** con l'icona {{< icon "lightning-bolt" >}} e la scritta **Thunderbolt**,
+anche se è già in elenco tramite il Wi-Fi o la rete cablata. Collegandoti da quella voce i file passano sul cavo,
+di solito molto più veloce. La voce sparisce quando stacchi il cavo; se eri connesso, dopo pochi secondi
+Finder SSH chiude la connessione e ti avvisa (lo stesso succede con qualunque rete, per esempio spegnendo il Wi-Fi).
+
+Per salvarla, nella finestra di connessione scegli **Crea connessione…**: il nome proposto finisce con "(Thunderbolt)".
+L'indirizzo (169.254.x.x) viene assegnato dai Mac stessi e di solito resta uguale, ma può cambiare: se la connessione
+salvata non risponde più, collegati di nuovo dalla voce in **Rete**.
+
 ## Connettersi a un server trovato
 
 Fai clic su un server: Finder SSH chiede l'utente e la password o la chiave.

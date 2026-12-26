@@ -40,18 +40,24 @@ public final class SFTPClient: Sendable {
     fileprivate static func setupChannelHanders(channel: Channel, logger: Logger) -> EventLoopFuture<SFTPClient> {
         let responses = SFTPResponses(sftpVersion: channel.eventLoop.makePromise())
         
-        let deserializeHandler = ByteToMessageHandler(SFTPMessageParser())
-        let serializeHandler = MessageToByteHandler(SFTPMessageSerializer())
-        let sftpInboundHandler = SFTPClientInboundHandler(responses: responses, logger: logger)
-        
-        return channel.pipeline.addHandlers(
-            SSHChannelDataUnwrapper(),
-            SSHOutboundChannelDataWrapper(),
-            deserializeHandler,
-            serializeHandler,
-            sftpInboundHandler,
-            CloseErrorHandler(logger: logger)
-        ).map {
+        // [Finder SSH] Handlers are added one at a time with their static types. `addHandlers(...)` takes
+        // existentials and casts each one to the inbound/outbound protocols at run time; on macOS 14 the Swift
+        // runtime can't do that for ByteToMessageHandler (its generic parameter is ~Copyable), both casts fail
+        // and NIO stops the app ("Illegal instruction") when opening SFTP.
+        @Sendable func addAll() throws {
+            let sync = channel.pipeline.syncOperations
+            try sync.addHandler(SSHChannelDataUnwrapper())
+            try sync.addHandler(SSHOutboundChannelDataWrapper())
+            try sync.addHandler(ByteToMessageHandler(SFTPMessageParser()))
+            try sync.addHandler(MessageToByteHandler(SFTPMessageSerializer()))
+            try sync.addHandler(SFTPClientInboundHandler(responses: responses, logger: logger))
+            try sync.addHandler(CloseErrorHandler(logger: logger))
+        }
+        let added: EventLoopFuture<Void> = channel.eventLoop.inEventLoop
+            ? channel.eventLoop.makeCompletedFuture(Result { try addAll() })
+            : channel.eventLoop.submit { try addAll() }
+
+        return added.map {
             let client = SFTPClient(channel: channel, responses: responses, logger: logger)
 
             client.channel.closeFuture.whenComplete { _ in

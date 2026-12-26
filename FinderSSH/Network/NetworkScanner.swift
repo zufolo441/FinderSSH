@@ -17,8 +17,13 @@ struct DiscoveredServer: Identifiable, Hashable, Sendable {
     var viaBonjour = false
     /// È questo Mac.
     var isThisMac = false
+    /// Interfaccia del collegamento diretto su cui è stato trovato (es. "bridge0" per Thunderbolt), se c'è.
+    var linkInterface: String?
 
     var id: String { "\(address):\(port)" }
+
+    /// Raggiunto con un cavo Thunderbolt tra due Mac (rete "Bridge Thunderbolt").
+    var isThunderbolt: Bool { linkInterface?.hasPrefix("bridge") ?? false }
 
     private var trimmedDNSName: String? {
         guard var n = dnsName, !n.isEmpty else { return nil }
@@ -36,7 +41,8 @@ struct DiscoveredServer: Identifiable, Hashable, Sendable {
     }
 
     /// Nome da usare per collegarsi: il nome DNS se c'è (resta valido se l'IP cambia), altrimenti l'IP.
-    var connectHost: String { trimmedDNSName ?? address }
+    /// Via Thunderbolt sempre l'IP: il nome porterebbe anche sul Wi-Fi o sulla rete cablata.
+    var connectHost: String { isThunderbolt ? address : (trimmedDNSName ?? address) }
 
     /// Descrizione breve del software del server, es. "OpenSSH 9.6 · Ubuntu".
     var softwareDescription: String? {
@@ -175,6 +181,21 @@ final class NetworkScanner: ObservableObject {
         return result
     }
 
+    /// Tutti gli indirizzi IPv4 di questo Mac, compresi quelli 169.254.x.x (es. sul cavo Thunderbolt).
+    nonisolated static func ownAddresses() -> Set<UInt32> {
+        var result = Set<UInt32>()
+        var list: UnsafeMutablePointer<ifaddrs>?
+        guard getifaddrs(&list) == 0, let first = list else { return [] }
+        defer { freeifaddrs(list) }
+        for ptr in sequence(first: first, next: { $0.pointee.ifa_next }) {
+            guard let addr = ptr.pointee.ifa_addr, addr.pointee.sa_family == UInt8(AF_INET) else { continue }
+            result.insert(addr.withMemoryRebound(to: sockaddr_in.self, capacity: 1) {
+                UInt32(bigEndian: $0.pointee.sin_addr.s_addr)
+            })
+        }
+        return result
+    }
+
     /// Descrizione delle subnet del Mac, es. "192.168.1.0/24".
     var localSubnetDescriptions: [String] {
         Self.localSubnets().map { s in
@@ -265,40 +286,104 @@ final class NetworkScanner: ObservableObject {
 
     // MARK: - Bonjour
 
+    /// Ultimi risultati di ciascun browser Bonjour (per tipo di servizio).
+    private var bonjourResults: [String: Set<NWBrowser.Result>] = [:]
+
     private func startBonjour() {
         for type in ["_ssh._tcp", "_sftp-ssh._tcp"] {
             let browser = NWBrowser(for: .bonjour(type: type, domain: "local."), using: .tcp)
             browser.browseResultsChangedHandler = { [weak self] results, _ in
-                let endpoints = results.map(\.endpoint)
-                Task { @MainActor in self?.resolve(endpoints) }
+                Task { @MainActor in self?.bonjourChanged(type: type, results: results) }
             }
             browser.start(queue: .main)
             browsers.append(browser)
         }
     }
 
-    private func resolve(_ endpoints: [NWEndpoint]) {
-        for endpoint in endpoints {
-            guard case .service(let name, _, _, _) = endpoint else { continue }
-            if servers.contains(where: { $0.viaBonjour && $0.name == name }) { continue }
-            Task { [weak self] in
-                guard let found = await Probe.resolve(endpoint) else { return }
-                guard let self else { return }
-                let own = Set(Self.localSubnets().map(\.own))
-                var server = DiscoveredServer(address: found.address, port: found.port, name: name,
-                                              banner: found.banner, viaBonjour: true)
-                server.isThisMac = IPv4Range.parse(found.address).map(own.contains) ?? false
-                server.dnsName = await Probe.reverseName(found.address)
-                if let i = self.servers.firstIndex(where: { $0.address == found.address && $0.port == found.port }) {
-                    // Trovato prima dalla scansione: il nome Bonjour è più leggibile.
-                    server.banner = server.banner ?? self.servers[i].banner
-                    server.dnsName = server.dnsName ?? self.servers[i].dnsName
-                    self.servers[i] = server
-                } else if !self.servers.contains(where: { $0.viaBonjour && $0.name == name }) {
-                    self.servers.append(server)
-                }
-                self.sort()
+    private static func isBridge(_ interface: NWInterface) -> Bool { interface.name.hasPrefix("bridge") }
+
+    private func bonjourChanged(type: String, results: Set<NWBrowser.Result>) {
+        bonjourResults[type] = results
+        // Un Mac collegato via Thunderbolt compare su "bridgeN": quando il cavo si stacca la voce sparisce.
+        var linked = Set<String>()
+        for result in bonjourResults.values.joined() {
+            guard case .service(let name, _, _, _) = result.endpoint else { continue }
+            for interface in result.interfaces where Self.isBridge(interface) { linked.insert("\(name)|\(interface.name)") }
+        }
+        servers.removeAll { server in
+            guard server.viaBonjour, let link = server.linkInterface else { return false }
+            return !linked.contains("\(server.name ?? "")|\(link)")
+        }
+        resolve(Array(results))
+    }
+
+    private func resolve(_ results: [NWBrowser.Result]) {
+        for result in results {
+            guard case .service(let name, _, _, _) = result.endpoint else { continue }
+            let bridges = result.interfaces.filter(Self.isBridge)
+            // Una voce per il collegamento Thunderbolt, risolta proprio su quell'interfaccia…
+            for bridge in bridges where !servers.contains(where: { $0.viaBonjour && $0.name == name && $0.linkInterface == bridge.name }) {
+                resolve(result.endpoint, name: name, through: bridge)
             }
+            // …e una per la rete normale, se il Mac si annuncia anche lì.
+            let others = result.interfaces.filter { !Self.isBridge($0) }
+            if (others.isEmpty && !bridges.isEmpty)
+                || servers.contains(where: { $0.viaBonjour && $0.name == name && $0.linkInterface == nil }) { continue }
+            resolve(result.endpoint, name: name, avoiding: bridges)
+        }
+    }
+
+    /// Risoluzioni via cavo in corso ("nome|interfaccia"), per non avviarne due uguali.
+    private var linkResolutions = Set<String>()
+
+    /// Il Mac annunciato è ancora visto su quell'interfaccia?
+    private func isAnnounced(_ name: String, on link: String) -> Bool {
+        bonjourResults.values.joined().contains { result in
+            guard case .service(let n, _, _, _) = result.endpoint, n == name else { return false }
+            return result.interfaces.contains { $0.name == link }
+        }
+    }
+
+    private func resolve(_ endpoint: NWEndpoint, name: String, through link: NWInterface? = nil,
+                         avoiding: [NWInterface] = []) {
+        let key = link.map { "\(name)|\($0.name)" }
+        if let key {
+            guard !linkResolutions.contains(key) else { return }
+            linkResolutions.insert(key)
+        }
+        Task { [weak self] in
+            var found = await Probe.resolve(endpoint, through: link, avoiding: avoiding)
+            // Appena collegato il cavo, Bonjour vede subito l'altro Mac, ma l'indirizzo 169.254.x.x sul cavo
+            // arriva solo dopo 10-20 secondi: finché il Mac resta annunciato lì, riprova per un minuto.
+            if let link {
+                var attempts = 0
+                while found == nil, attempts < 12 {
+                    attempts += 1
+                    try? await Task.sleep(for: .seconds(5))
+                    guard let self, self.isAnnounced(name, on: link.name) else { break }
+                    found = await Probe.resolve(endpoint, through: link)
+                }
+            }
+            if let key { self?.linkResolutions.remove(key) }
+            guard let found, let self else { return }
+            if let link, !self.isAnnounced(name, on: link.name) { return }
+            let own = Self.ownAddresses()
+            var server = DiscoveredServer(address: found.address, port: found.port, name: name,
+                                          banner: found.banner, viaBonjour: true)
+            server.linkInterface = link?.name
+            server.isThisMac = IPv4Range.parse(found.address).map(own.contains) ?? false
+            // Questo Mac vede il proprio annuncio anche sul cavo Thunderbolt: non serve elencarlo lì.
+            if link != nil && server.isThisMac { return }
+            if link == nil { server.dnsName = await Probe.reverseName(found.address) }
+            if let i = self.servers.firstIndex(where: { $0.address == found.address && $0.port == found.port }) {
+                // Trovato prima dalla scansione: il nome Bonjour è più leggibile.
+                server.banner = server.banner ?? self.servers[i].banner
+                server.dnsName = server.dnsName ?? self.servers[i].dnsName
+                self.servers[i] = server
+            } else if !self.servers.contains(where: { $0.viaBonjour && $0.name == name && $0.linkInterface == link?.name }) {
+                self.servers.append(server)
+            }
+            self.sort()
         }
     }
 }
@@ -312,17 +397,22 @@ enum Probe {
     }
 
     /// Risolve un servizio Bonjour in indirizzo IPv4 e porta, leggendo anche il saluto SSH.
-    static func resolve(_ endpoint: NWEndpoint) async -> (address: String, port: Int, banner: String?)? {
-        guard let result = await banner(of: endpoint, timeout: 4, ipv4Only: true),
+    /// `link`: risolvi solo attraverso quell'interfaccia; `avoiding`: interfacce da non usare.
+    static func resolve(_ endpoint: NWEndpoint, through link: NWInterface? = nil, avoiding: [NWInterface] = [])
+        async -> (address: String, port: Int, banner: String?)? {
+        guard let result = await banner(of: endpoint, timeout: 4, ipv4Only: true, through: link, avoiding: avoiding),
               let remote = result.remote, case .hostPort(let host, let port) = remote else { return nil }
         var address = "\(host)"
         if let percent = address.firstIndex(of: "%") { address = String(address[..<percent]) }
         return (address, Int(port.rawValue), result.banner)
     }
 
-    private static func banner(of endpoint: NWEndpoint, timeout: TimeInterval, ipv4Only: Bool = false)
+    private static func banner(of endpoint: NWEndpoint, timeout: TimeInterval, ipv4Only: Bool = false,
+                               through link: NWInterface? = nil, avoiding: [NWInterface] = [])
         async -> (banner: String?, remote: NWEndpoint?)? {
         let parameters = NWParameters.tcp
+        parameters.requiredInterface = link
+        if !avoiding.isEmpty { parameters.prohibitedInterfaces = avoiding }
         if ipv4Only, let ip = parameters.defaultProtocolStack.internetProtocol as? NWProtocolIP.Options {
             ip.version = .v4
         }

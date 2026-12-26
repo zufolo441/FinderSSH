@@ -18,7 +18,12 @@ Every change is marked with `[Finder SSH]` in the source.
 2. `Sources/Citadel/SFTP/SFTPMessage.swift`: the `SFTPRequest` enum gets the `lstat`, `readlink` and `symlink`
    cases (and the matching lines in its three `switch` statements).
 3. `Sources/Citadel/SFTP/SFTPSerializer.swift`: bug fix, READLINK was sent with the SYMLINK message id.
-4. `Package.swift`: library only (no example, tests or ColorizeSwift dependency); compiler warnings
+4. `Sources/Citadel/SFTP/Client/SFTPClient.swift`: the SFTP handlers are added one at a time with their static
+   types instead of `addHandlers(...)`, which crashed on macOS 14 (run-time cast of `ByteToMessageHandler`,
+   whose generic parameter is `~Copyable`, fails on the macOS 14 Swift runtime).
+5. `Sources/Citadel/Client.swift`: public `localIPAddress` (local address of the TCP connection), used to notice
+   when the Mac loses the network the connection runs on.
+6. `Package.swift`: library only (no example, tests or ColorizeSwift dependency); compiler warnings
    of Citadel's own code are turned off.
 
 `README.md` and `LICENSE` are the original ones.
@@ -26,7 +31,7 @@ Every change is marked with `[Finder SSH]` in the source.
 ### Updating Citadel
 
 1. Replace `Sources/` with the `Sources/Citadel` and `Sources/CCitadelBcrypt` folders of the new version.
-2. Copy `SFTPClient+Links.swift` back and redo changes 2 and 3 (if still needed).
+2. Copy `SFTPClient+Links.swift` back and redo changes 2–5 (if still needed).
 3. Compare the new upstream `Package.swift` with ours (dependencies and versions, keeping swift-nio-ssh
    as `.package(path: "../swift-nio-ssh")`) and update the version above.
 4. Build, then test copying an app with frameworks in both directions (`codesign --verify --deep --strict`).

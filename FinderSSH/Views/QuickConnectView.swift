@@ -19,7 +19,7 @@ struct QuickConnectView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
-                Image(systemName: server.isThisMac ? "desktopcomputer" : "server.rack")
+                Image(systemName: server.isThisMac ? "desktopcomputer" : (server.isThunderbolt ? "bolt.fill" : "server.rack"))
                     .font(.system(size: 30, weight: .light))
                     .foregroundStyle(Color.accentColor)
                     .frame(width: 40)
@@ -89,12 +89,13 @@ struct QuickConnectView: View {
         var parts = [server.connectHost == server.address ? server.address : "\(server.connectHost) (\(server.address))"]
         if server.port != 22 { parts[0] += ":\(server.port)" }
         if let software = server.softwareDescription { parts.append(software) }
+        if server.isThunderbolt { parts.append("Thunderbolt") }
         return parts.joined(separator: " · ")
     }
 
     private func makeProfile() -> ConnectionProfile {
         var profile = ConnectionProfile()
-        profile.name = server.displayName
+        profile.name = server.isThunderbolt ? "\(server.displayName) (Thunderbolt)" : server.displayName
         profile.host = server.connectHost
         profile.port = server.port
         profile.username = username.trimmingCharacters(in: .whitespaces)

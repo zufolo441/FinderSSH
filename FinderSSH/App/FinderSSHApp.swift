@@ -49,6 +49,8 @@ struct BrowserCommands: Commands {
         CommandGroup(replacing: .help) {
             Button("Guida di Finder SSH") { NSWorkspace.shared.open(AppInfo.guideURL) }
                 .keyboardShortcut("?", modifiers: .command)
+            Divider()
+            Button("Comprami un caffè") { NSWorkspace.shared.open(AppInfo.coffeeURL) }
         }
 
         CommandGroup(after: .newItem) {

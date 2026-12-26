@@ -1266,6 +1266,22 @@
         }
       }
     },
+    "Collegato con un cavo Thunderbolt: i file passano sul cavo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connected with a Thunderbolt cable: files travel over the cable"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collegato con un cavo Thunderbolt: i file passano sul cavo"
+          }
+        }
+      }
+    },
     "Clic per connetterti o creare una connessione": {
       "localizations": {
         "en": {
@@ -1310,6 +1326,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Come icone"
+          }
+        }
+      }
+    },
+    "Comprami un caffè": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy Me a Coffee"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprami un caffè"
           }
         }
       }
@@ -3102,6 +3134,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "La chiave è in un formato vecchio (PEM). Convertila nel formato OpenSSH con:\nssh-keygen -p -f %@"
+          }
+        }
+      }
+    },
+    "Il Mac non è più collegato alla rete che portava a %@ (per esempio è stato staccato il cavo o spento il Wi-Fi).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Mac is no longer connected to the network that led to %@ (for example the cable was unplugged or Wi-Fi was turned off)."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Mac non è più collegato alla rete che portava a %@ (per esempio è stato staccato il cavo o spento il Wi-Fi)."
+          }
+        }
+      }
+    },
+    "Il Mac non è più collegato alla rete usata da questa connessione.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Mac is no longer connected to the network used by this connection."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il Mac non è più collegato alla rete usata da questa connessione."
           }
         }
       }

@@ -134,6 +134,9 @@ final class SFTPSession: @unchecked Sendable {
         }
     }
 
+    /// Indirizzo IP locale della connessione TCP (es. quello sul cavo Thunderbolt).
+    var localIPAddress: String? { client.localIPAddress }
+
     func onDisconnect(_ handler: @escaping @Sendable () -> Void) {
         client.onDisconnect(perform: handler)
     }

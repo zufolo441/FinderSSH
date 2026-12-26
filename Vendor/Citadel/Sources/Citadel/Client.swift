@@ -123,6 +123,11 @@ public final class SSHClient {
         session.channel.isActive
     }
     
+    /// [Finder SSH] Local IP address of the TCP connection (e.g. "169.254.10.20"), if known.
+    public var localIPAddress: String? {
+        session.channel.localAddress?.ipAddress
+    }
+
     /// The event loop that this SSH connection is running on.
     public var eventLoop: EventLoop {
         session.channel.eventLoop

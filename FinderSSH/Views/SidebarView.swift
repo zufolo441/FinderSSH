@@ -134,7 +134,9 @@ struct SidebarView: View {
 
     /// Connessione salvata che punta allo stesso server (per nome o indirizzo e porta).
     private func savedProfile(for server: DiscoveredServer) -> ConnectionProfile? {
-        let names = Set([server.address, server.connectHost, server.displayName].map { $0.lowercased() })
+        // Via Thunderbolt conta solo l'indirizzo: una connessione salvata per nome passerebbe da un'altra rete.
+        let names = Set((server.isThunderbolt ? [server.address] : [server.address, server.connectHost, server.displayName])
+            .map { $0.lowercased() })
         return store.profiles.first { names.contains($0.trimmedHost.lowercased()) && $0.port == server.port }
     }
 }
@@ -193,7 +195,8 @@ private struct NetworkServerRow: View {
                     .lineLimit(1)
             }
         } icon: {
-            Image(systemName: server.isThisMac ? "desktopcomputer" : (saved ? "server.rack" : "network"))
+            Image(systemName: server.isThisMac ? "desktopcomputer"
+                  : server.isThunderbolt ? "bolt.fill" : (saved ? "server.rack" : "network"))
         }
         .help(help)
     }
@@ -201,12 +204,14 @@ private struct NetworkServerRow: View {
     private var subtitle: String {
         var s = server.displayName == server.address ? (server.softwareDescription ?? server.address) : server.address
         if server.isThisMac { s += " · " + String(localized: "questo Mac") }
+        if server.isThunderbolt { s = "Thunderbolt · " + s }
         return s
     }
 
     private var help: String {
         var lines = [server.connectHost == server.address ? server.address : "\(server.connectHost) – \(server.address)"]
         if let banner = server.banner { lines.append(banner) }
+        if server.isThunderbolt { lines.append(String(localized: "Collegato con un cavo Thunderbolt: i file passano sul cavo")) }
         lines.append(saved ? String(localized: "Connessione salvata: clic per connetterti")
                            : String(localized: "Clic per connetterti o creare una connessione"))
         return lines.joined(separator: "\n")

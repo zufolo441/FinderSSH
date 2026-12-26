@@ -117,6 +117,8 @@ final class BrowserModel: ObservableObject {
     /// Password o passphrase della connessione estemporanea, salvate solo se la si rende stabile.
     private var temporarySecret: (password: String?, passphrase: String?)
     private var connectTask: Task<Void, Never>?
+    /// Si accorge se il Mac perde la rete usata dalla connessione (es. cavo staccato).
+    private var linkWatcher: LinkWatcher?
     private var backStack: [String] = []
     private var forwardStack: [String] = []
     private var loadToken = 0
@@ -319,6 +321,10 @@ final class BrowserModel: ObservableObject {
                 session.onDisconnect { [weak self] in
                     Task { @MainActor in self?.handleRemoteDisconnect(session) }
                 }
+                self.linkWatcher = LinkWatcher(localAddress: session.localIPAddress,
+                                               host: profile.trimmedHost, port: profile.port) { [weak self] in
+                    self?.handleLinkLost(session)
+                }
                 self.homePath = (try? await session.realPath(".")) ?? "/"
                 ConnectionLogger(source: profile.displayName).info(String(localized: "Connesso. Cartella Inizio: \(self.homePath)"))
                 self.connectionState = .connected
@@ -386,6 +392,16 @@ final class BrowserModel: ObservableObject {
                                 message: String(localized: "La connessione con \(name) è stata chiusa."), showsLog: true)
     }
 
+    private func handleLinkLost(_ lost: SFTPSession) {
+        guard session === lost, connectionState == .connected else { return }
+        let name = profile?.displayName ?? "server"
+        ConnectionLogger(source: name).warning(String(localized: "Il Mac non è più collegato alla rete usata da questa connessione."))
+        disconnect()
+        errorAlert = ErrorAlert(title: String(localized: "Connessione interrotta"),
+                                message: String(localized: "Il Mac non è più collegato alla rete che portava a \(name) (per esempio è stato staccato il cavo o spento il Wi-Fi)."),
+                                showsLog: true)
+    }
+
     func disconnect() {
         if let profile, connectionState != .disconnected {
             ConnectionLogger(source: profile.displayName).info(
@@ -393,6 +409,8 @@ final class BrowserModel: ObservableObject {
         }
         connectTask?.cancel()
         connectTask = nil
+        linkWatcher?.stop()
+        linkWatcher = nil
         if let p = hostKeyPrompt {
             hostKeyPrompt = nil
             p.continuation.resume(returning: false)

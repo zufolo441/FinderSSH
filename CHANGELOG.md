@@ -2,6 +2,15 @@
 
 🇬🇧 English · [🇮🇹 Italiano](CHANGELOG.it.md)
 
+### 0.50.17 (2026-12-26) - Macs over Thunderbolt, fix for macOS 14 Sonoma
+- A Mac connected with a Thunderbolt cable (and Remote Login on) appears under Network as a separate
+  "Thunderbolt" item: connecting from it sends files over the cable; it disappears when the cable is unplugged
+- When the Mac loses the network a connection was using (cable unplugged, Wi-Fi turned off), the connection
+  is closed within a few seconds with a message, instead of staying open with a file list that no longer responds
+- On macOS 14 the app quit as soon as a connection opened, when it was about to show the files:
+  the SFTP channel set-up used a run-time type check that the macOS 14 Swift runtime can't perform
+- New "Buy Me a Coffee" item in the Help menu, to support development
+
 ### 0.47.14 (2026-12-25) - Terminal in one click
 - A Terminal button next to each server in the sidebar and on the server icons of the start screen opens
   an SSH shell with one click, without the context menu; for the connected server it opens in the folder you're looking at

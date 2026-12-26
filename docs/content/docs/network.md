@@ -17,6 +17,18 @@ On company or university networks, scanning addresses may be noticed by security
 If in doubt, ask your network administrator before using the search in other subnets.
 {{< /callout >}}
 
+## Macs connected with a Thunderbolt cable
+
+Since version 0.50.17, when you connect two Macs with a Thunderbolt (or USB4) cable and the other Mac has
+**Remote Login** turned on, that Mac appears under **Network** with the {{< icon "lightning-bolt" >}} icon and the label
+**Thunderbolt**, even if it's already listed through Wi-Fi or the wired network. Connecting from that item sends
+files over the cable, usually much faster. The item disappears when you unplug the cable; if you were connected, after a few seconds
+Finder SSH closes the connection and tells you (the same happens with any network, for example when you turn off Wi-Fi).
+
+To save it, choose **Create Connection…** in the connection window: the suggested name ends with "(Thunderbolt)".
+The address (169.254.x.x) is assigned by the Macs themselves and usually stays the same, but it can change: if the
+saved connection stops answering, connect again from the item under **Network**.
+
 ## Connecting to a found server
 
 Click a server: Finder SSH asks for the user and the password or key.
