@@ -2,6 +2,12 @@
 
 🇬🇧 English · [🇮🇹 Italiano](CHANGELOG.it.md)
 
+### 0.60.19 (2026-12-27) - Server services on the start screen
+- The server cards on the start screen show name and address, then a row of icons, one per service:
+  files (SFTP), Terminal, and Screen Sharing and SMB when the server offers them; each opens with one click
+  and has a tooltip
+- SMB file sharing (port 445) is recognised: it opens in the Finder from the card, the context menu and the Server menu
+
 ### 0.51.18 (2026-12-27) - Screen Sharing
 - When a server has macOS Screen Sharing on (port 5900), a button next to it in the sidebar (saved connections
   and Network), on its icon in the start screen, in its context menu and in the Server menu opens the

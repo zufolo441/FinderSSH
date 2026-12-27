@@ -514,6 +514,22 @@
         }
       }
     },
+    "Apri condivisione SMB nel Finder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open SMB Share in Finder"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri condivisione SMB nel Finder"
+          }
+        }
+      }
+    },
     "Apri in Condivisione schermo": {
       "localizations": {
         "en": {
@@ -4670,6 +4686,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server sconosciuto"
+          }
+        }
+      }
+    },
+    "Sfoglia i file (SFTP)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse Files (SFTP)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sfoglia i file (SFTP)"
           }
         }
       }

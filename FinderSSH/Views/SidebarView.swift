@@ -137,8 +137,11 @@ struct SidebarView: View {
 
     @ViewBuilder
     private func screenSharingMenuItem(host: String, user: String?) -> some View {
-        if ScreenSharing.shared.isAvailable(host) {
-            Button("Apri in Condivisione schermo") { ScreenSharing.shared.open(host: host, user: user) }
+        if RemoteServices.shared.isAvailable(.screenSharing, on: host) {
+            Button("Apri in Condivisione schermo") { RemoteServices.shared.openScreenSharing(host: host, user: user) }
+        }
+        if RemoteServices.shared.isAvailable(.smb, on: host) {
+            Button("Apri condivisione SMB nel Finder") { RemoteServices.shared.openSMB(host: host, user: user) }
         }
     }
 
@@ -194,18 +197,18 @@ private struct NetworkSectionHeader: View {
 private struct NetworkServerRow: View {
     let server: DiscoveredServer
     let saved: Bool
-    @ObservedObject private var screenSharing = ScreenSharing.shared
+    @ObservedObject private var services = RemoteServices.shared
 
     var body: some View {
         HStack(spacing: 4) {
             label
             Spacer(minLength: 4)
-            if !server.isThisMac && screenSharing.isAvailable(server.connectHost) {
+            if !server.isThisMac && services.isAvailable(.screenSharing, on: server.connectHost) {
                 ScreenSharingButton(host: server.connectHost, user: nil, size: 11)
             }
         }
         .help(help)
-        .task(id: server.connectHost) { if !server.isThisMac { screenSharing.check(server.connectHost) } }
+        .task(id: server.connectHost) { if !server.isThisMac { services.check(server.connectHost) } }
     }
 
     private var label: some View {
@@ -244,7 +247,7 @@ private struct ServerRow: View {
     let profile: ConnectionProfile
     var temporary = false
     @EnvironmentObject private var model: BrowserModel
-    @ObservedObject private var screenSharing = ScreenSharing.shared
+    @ObservedObject private var services = RemoteServices.shared
 
     private var isActive: Bool { model.profile?.id == profile.id }
 
@@ -256,7 +259,7 @@ private struct ServerRow: View {
                 Image(systemName: temporary ? "bolt.horizontal" : "server.rack")
             }
             Spacer(minLength: 4)
-            if screenSharing.isAvailable(profile.trimmedHost) {
+            if services.isAvailable(.screenSharing, on: profile.trimmedHost) {
                 ScreenSharingButton(host: profile.trimmedHost, user: profile.trimmedUser, size: 11)
             }
             Button {
@@ -285,7 +288,7 @@ private struct ServerRow: View {
         }
         .help(temporary ? String(localized: "\(profile.endpointDescription) – connessione estemporanea, non salvata")
                         : profile.endpointDescription)
-        .task(id: profile.trimmedHost) { screenSharing.check(profile.trimmedHost) }
+        .task(id: profile.trimmedHost) { services.check(profile.trimmedHost) }
     }
 }
 
@@ -298,7 +301,7 @@ struct ScreenSharingButton: View {
 
     var body: some View {
         Button {
-            ScreenSharing.shared.open(host: host, user: user)
+            RemoteServices.shared.openScreenSharing(host: host, user: user)
         } label: {
             Image(systemName: "display")
                 .font(.system(size: size))

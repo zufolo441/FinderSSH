@@ -401,6 +401,39 @@ enum Probe {
         await banner(of: .hostPort(host: NWEndpoint.Host(host), port: 5900), timeout: timeout, prefix: "RFB ") != nil
     }
 
+    /// Vero se host:port accetta connessioni TCP (per servizi che non mandano un saluto, come SMB).
+    static func isOpen(host: String, port: Int, timeout: TimeInterval = 2) async -> Bool {
+        guard let p = NWEndpoint.Port(rawValue: UInt16(port)) else { return false }
+        let connection = NWConnection(to: .hostPort(host: NWEndpoint.Host(host), port: p), using: .tcp)
+        let once = Once<Bool>()
+        return await withTaskCancellationHandler {
+            await withCheckedContinuation { continuation in
+                once.continuation = continuation
+                let queue = DispatchQueue(label: "Probe.isOpen")
+                connection.stateUpdateHandler = { state in
+                    switch state {
+                    case .ready:
+                        once.finish(true)
+                        connection.cancel()
+                    case .failed, .cancelled, .waiting:
+                        once.finish(false)
+                        connection.cancel()
+                    default:
+                        break
+                    }
+                }
+                connection.start(queue: queue)
+                queue.asyncAfter(deadline: .now() + timeout) {
+                    once.finish(false)
+                    connection.cancel()
+                }
+            }
+        } onCancel: {
+            connection.cancel()
+            once.finish(false)
+        }
+    }
+
     /// Risolve un servizio Bonjour in indirizzo IPv4 e porta, leggendo anche il saluto SSH.
     /// `link`: risolvi solo attraverso quell'interfaccia; `avoiding`: interfacce da non usare.
     static func resolve(_ endpoint: NWEndpoint, through link: NWInterface? = nil, avoiding: [NWInterface] = [])

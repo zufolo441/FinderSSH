@@ -59,8 +59,10 @@ nel gestore e fai clic su **Dimentica la chiave del server** nella sezione **Sic
 
 ## Modificare, connettersi, disconnettersi
 
-- **Connettersi**: fai clic su una connessione nella barra laterale o sulla sua icona; oppure usa il menu
-  a freccia accanto a **Connessioni** nella barra strumenti per un elenco veloce.
+- **Connettersi**: fai clic su una connessione nella barra laterale; oppure, nella schermata iniziale, sull'icona
+  {{< icon "server" >}} della sua scheda (dalla versione 0.60.19 ogni scheda mostra un'icona per ciascun servizio
+  del server, vedi [Condivisione schermo e SMB](../screen-sharing)); oppure usa il menu a freccia accanto a
+  **Connessioni** nella barra strumenti per un elenco veloce.
 - **Modificare**: clic destro su una connessione e scegli **Modifica…**.
 - **Disconnettersi**: **Server › Disconnetti** (⌘E).
 

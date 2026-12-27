@@ -59,8 +59,10 @@ and click **Forget Server Key** in the **Security** section.
 
 ## Edit, connect, disconnect
 
-- **Connect**: click a connection in the sidebar or its icon; or use the arrow menu next to **Connections**
-  in the toolbar for a quick list.
+- **Connect**: click a connection in the sidebar; or, on the start screen, the {{< icon "server" >}} icon on its card
+  (since version 0.60.19 each card shows one icon per service the server offers, see
+  [Screen Sharing and SMB](../screen-sharing)); or use the arrow menu next to **Connections** in the toolbar
+  for a quick list.
 - **Edit**: right-click a connection and choose **Edit…**.
 - **Disconnect**: **Server › Disconnect** (⌘E).
 

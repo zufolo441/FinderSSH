@@ -446,8 +446,6 @@ struct StatusBarView: View {
 struct WelcomeView: View {
     @EnvironmentObject private var model: BrowserModel
     @EnvironmentObject private var store: ConnectionStore
-    @ObservedObject private var screenSharing = ScreenSharing.shared
-
     private let columns = [GridItem(.adaptive(minimum: 150, maximum: 180), spacing: 12)]
 
     var body: some View {
@@ -466,58 +464,7 @@ struct WelcomeView: View {
                 if !store.profiles.isEmpty {
                     LazyVGrid(columns: columns, spacing: 12) {
                         ForEach(store.profiles) { profile in
-                            Button {
-                                model.connect(profile)
-                            } label: {
-                                VStack(spacing: 6) {
-                                    Image(systemName: "server.rack")
-                                        .font(.system(size: 26))
-                                    Text(profile.displayName)
-                                        .font(.headline)
-                                        .lineLimit(1)
-                                    Text(profile.endpointDescription)
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                        .lineLimit(1)
-                                }
-                                .frame(maxWidth: .infinity)
-                                .padding(12)
-                                .background(RoundedRectangle(cornerRadius: 10).fill(.quaternary.opacity(0.6)))
-                                .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .overlay(alignment: .topTrailing) {
-                                HStack(spacing: 0) {
-                                    if screenSharing.isAvailable(profile.trimmedHost) {
-                                        ScreenSharingButton(host: profile.trimmedHost, user: profile.trimmedUser,
-                                                            size: 13, padding: 8)
-                                    }
-                                    Button {
-                                        model.openTerminal(for: profile)
-                                    } label: {
-                                        Image(systemName: "apple.terminal")
-                                            .font(.system(size: 13))
-                                            .foregroundStyle(.secondary)
-                                            .padding(8)
-                                            .contentShape(Rectangle())
-                                    }
-                                    .buttonStyle(.plain)
-                                    .help("Apri nel Terminale")
-                                }
-                            }
-                            .task(id: profile.trimmedHost) { screenSharing.check(profile.trimmedHost) }
-                            .contextMenu {
-                                Button("Connetti") { model.connect(profile) }
-                                Button("Apri nel Terminale") { model.openTerminal(for: profile) }
-                                if screenSharing.isAvailable(profile.trimmedHost) {
-                                    Button("Apri in Condivisione schermo") {
-                                        screenSharing.open(host: profile.trimmedHost, user: profile.trimmedUser)
-                                    }
-                                }
-                                Divider()
-                                Button("Modifica…") { model.activeSheet = .editConnection(profile.id) }
-                            }
-                            .help(String(localized: "\(profile.endpointDescription) – clic per connetterti; clic destro per aprirla nel Terminale"))
+                            ServerCard(profile: profile)
                         }
                     }
                     .frame(maxWidth: 560)
@@ -534,6 +481,72 @@ struct WelcomeView: View {
             .frame(maxWidth: .infinity)
             .padding(24)
         }
+    }
+}
+
+/// Scheda di una connessione salvata nella schermata iniziale: nome, indirizzo e i servizi del server
+/// (file via SFTP, Terminale, Condivisione schermo e SMB se attivi), ognuno apribile con un clic.
+private struct ServerCard: View {
+    let profile: ConnectionProfile
+    @EnvironmentObject private var model: BrowserModel
+    @ObservedObject private var services = RemoteServices.shared
+
+    private var host: String { profile.trimmedHost }
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Text(profile.displayName)
+                .font(.headline)
+                .lineLimit(1)
+            Text(profile.endpointDescription)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .help(profile.endpointDescription)
+            HStack(spacing: 4) {
+                serviceButton("server.rack", help: "Sfoglia i file (SFTP)") { model.connect(profile) }
+                serviceButton("apple.terminal", help: "Apri nel Terminale") { model.openTerminal(for: profile) }
+                if services.isAvailable(.screenSharing, on: host) {
+                    serviceButton("display", help: "Apri in Condivisione schermo") {
+                        services.openScreenSharing(host: host, user: profile.trimmedUser)
+                    }
+                }
+                if services.isAvailable(.smb, on: host) {
+                    serviceButton("externaldrive.connected.to.line.below", help: "Apri condivisione SMB nel Finder") {
+                        services.openSMB(host: host, user: profile.trimmedUser)
+                    }
+                }
+            }
+            .padding(.top, 4)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 10).fill(.quaternary.opacity(0.6)))
+        .task(id: host) { services.check(host) }
+        .contextMenu {
+            Button("Connetti") { model.connect(profile) }
+            Button("Apri nel Terminale") { model.openTerminal(for: profile) }
+            if services.isAvailable(.screenSharing, on: host) {
+                Button("Apri in Condivisione schermo") { services.openScreenSharing(host: host, user: profile.trimmedUser) }
+            }
+            if services.isAvailable(.smb, on: host) {
+                Button("Apri condivisione SMB nel Finder") { services.openSMB(host: host, user: profile.trimmedUser) }
+            }
+            Divider()
+            Button("Modifica…") { model.activeSheet = .editConnection(profile.id) }
+        }
+    }
+
+    private func serviceButton(_ symbol: String, help: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 15))
+                .foregroundStyle(Color.accentColor)
+                .frame(width: 30, height: 26)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help(help)
     }
 }
 

@@ -2,6 +2,12 @@
 
 [🇬🇧 English](CHANGELOG.md) · 🇮🇹 Italiano
 
+### 0.60.19 (27/12/2026) - Servizi dei server nella schermata iniziale
+- Le schede dei server nella schermata iniziale mostrano nome e indirizzo, poi una riga di icone, una per servizio:
+  file (SFTP), Terminale, e Condivisione schermo e SMB quando il server li offre; ognuna si apre con un clic
+  e ha il suo suggerimento
+- Viene riconosciuta la condivisione file SMB (porta 445): si apre nel Finder dalla scheda, dal menu contestuale e dal menu Server
+
 ### 0.51.18 (27/12/2026) - Condivisione schermo
 - Quando su un server è attiva la Condivisione schermo di macOS (porta 5900), un pulsante accanto al server nella
   barra laterale (connessioni salvate e Rete), sulla sua icona nella schermata iniziale, nel menu contestuale e nel
