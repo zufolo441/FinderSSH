@@ -1,6 +1,6 @@
 ---
 title: Keyboard shortcuts
-weight: 8
+weight: 9
 ---
 
 | Action | Keys |

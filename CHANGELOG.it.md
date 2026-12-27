@@ -2,6 +2,11 @@
 
 [🇬🇧 English](CHANGELOG.md) · 🇮🇹 Italiano
 
+### 0.51.18 (27/12/2026) - Condivisione schermo
+- Quando su un server è attiva la Condivisione schermo di macOS (porta 5900), un pulsante accanto al server nella
+  barra laterale (connessioni salvate e Rete), sulla sua icona nella schermata iniziale, nel menu contestuale e nel
+  menu Server apre l'app Condivisione schermo collegata al server
+
 ### 0.50.17 (26/12/2026) - Mac via Thunderbolt, correzione per macOS 14 Sonoma
 - Un Mac collegato con un cavo Thunderbolt (e con Login remoto attivo) compare in Rete come voce "Thunderbolt" a parte:
   collegandoti da lì i file passano sul cavo; la voce sparisce quando stacchi il cavo

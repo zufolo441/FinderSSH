@@ -1,6 +1,6 @@
 ---
 title: Scorciatoie da tastiera
-weight: 8
+weight: 9
 ---
 
 | Azione | Tasti |

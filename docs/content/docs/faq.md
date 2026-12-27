@@ -1,7 +1,7 @@
 ---
 title: Questions and answers
 linkTitle: FAQ
-weight: 9
+weight: 10
 ---
 
 {{% details title="Do I need to install anything on the server?" closed="true" %}}

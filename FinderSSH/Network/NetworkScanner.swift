@@ -396,6 +396,11 @@ enum Probe {
         return await banner(of: .hostPort(host: NWEndpoint.Host(host), port: p), timeout: timeout)?.banner
     }
 
+    /// Vero se su host:5900 risponde Condivisione schermo (o un altro server VNC): il saluto inizia con "RFB ".
+    static func screenSharing(host: String, timeout: TimeInterval = 2) async -> Bool {
+        await banner(of: .hostPort(host: NWEndpoint.Host(host), port: 5900), timeout: timeout, prefix: "RFB ") != nil
+    }
+
     /// Risolve un servizio Bonjour in indirizzo IPv4 e porta, leggendo anche il saluto SSH.
     /// `link`: risolvi solo attraverso quell'interfaccia; `avoiding`: interfacce da non usare.
     static func resolve(_ endpoint: NWEndpoint, through link: NWInterface? = nil, avoiding: [NWInterface] = [])
@@ -408,7 +413,8 @@ enum Probe {
     }
 
     private static func banner(of endpoint: NWEndpoint, timeout: TimeInterval, ipv4Only: Bool = false,
-                               through link: NWInterface? = nil, avoiding: [NWInterface] = [])
+                               through link: NWInterface? = nil, avoiding: [NWInterface] = [],
+                               prefix: String = "SSH-")
         async -> (banner: String?, remote: NWEndpoint?)? {
         let parameters = NWParameters.tcp
         parameters.requiredInterface = link
@@ -430,7 +436,7 @@ enum Probe {
                             let text = data.map { String(decoding: $0, as: UTF8.self) }?
                                 .components(separatedBy: .newlines).first?
                                 .trimmingCharacters(in: .whitespacesAndNewlines)
-                            if let text, text.hasPrefix("SSH-") {
+                            if let text, text.hasPrefix(prefix) {
                                 once.finish((text, remote))
                             } else {
                                 once.finish(nil)

@@ -2,6 +2,11 @@
 
 🇬🇧 English · [🇮🇹 Italiano](CHANGELOG.it.md)
 
+### 0.51.18 (2026-12-27) - Screen Sharing
+- When a server has macOS Screen Sharing on (port 5900), a button next to it in the sidebar (saved connections
+  and Network), on its icon in the start screen, in its context menu and in the Server menu opens the
+  Screen Sharing app connected to it
+
 ### 0.50.17 (2026-12-26) - Macs over Thunderbolt, fix for macOS 14 Sonoma
 - A Mac connected with a Thunderbolt cable (and Remote Login on) appears under Network as a separate
   "Thunderbolt" item: connecting from it sends files over the cable; it disappears when the cable is unplugged

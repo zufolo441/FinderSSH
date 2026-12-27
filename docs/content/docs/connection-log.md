@@ -1,7 +1,7 @@
 ---
 title: Connection log and login problems
 linkTitle: Connection log
-weight: 7
+weight: 8
 ---
 
 ## The Connection Log window

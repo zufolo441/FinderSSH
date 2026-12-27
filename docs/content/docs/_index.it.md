@@ -17,6 +17,7 @@ Questa guida si riferisce alla versione **{{< app-version >}}**.
   {{< card link="transfers" title="Download, upload e trascinamento" icon="switch-vertical" >}}
   {{< card link="network" title="Server della rete" icon="globe-alt" >}}
   {{< card link="terminal" title="Terminale" icon="terminal" >}}
+  {{< card link="screen-sharing" title="Condivisione schermo" icon="desktop-computer" >}}
   {{< card link="connection-log" title="Registro connessioni e problemi di accesso" icon="clipboard-list" >}}
   {{< card link="shortcuts" title="Scorciatoie da tastiera" icon="hashtag" >}}
   {{< card link="faq" title="Domande e risposte" icon="question-mark-circle" >}}

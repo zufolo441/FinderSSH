@@ -17,6 +17,7 @@ This guide covers version **{{< app-version >}}**.
   {{< card link="transfers" title="Downloads, uploads and drag and drop" icon="switch-vertical" >}}
   {{< card link="network" title="Servers on the network" icon="globe-alt" >}}
   {{< card link="terminal" title="Terminal" icon="terminal" >}}
+  {{< card link="screen-sharing" title="Screen Sharing" icon="desktop-computer" >}}
   {{< card link="connection-log" title="Connection log and login problems" icon="clipboard-list" >}}
   {{< card link="shortcuts" title="Keyboard shortcuts" icon="hashtag" >}}
   {{< card link="faq" title="Questions and answers" icon="question-mark-circle" >}}

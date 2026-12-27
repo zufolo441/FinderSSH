@@ -321,6 +321,7 @@ final class BrowserModel: ObservableObject {
                 session.onDisconnect { [weak self] in
                     Task { @MainActor in self?.handleRemoteDisconnect(session) }
                 }
+                ScreenSharing.shared.check(profile.trimmedHost)
                 self.linkWatcher = LinkWatcher(localAddress: session.localIPAddress,
                                                host: profile.trimmedHost, port: profile.port) { [weak self] in
                     self?.handleLinkLost(session)

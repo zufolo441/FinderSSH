@@ -1,7 +1,7 @@
 ---
 title: Domande e risposte
 linkTitle: Domande frequenti
-weight: 9
+weight: 10
 ---
 
 {{% details title="Devo installare qualcosa sul server?" closed="true" %}}

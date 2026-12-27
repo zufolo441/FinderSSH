@@ -514,6 +514,22 @@
         }
       }
     },
+    "Apri in Condivisione schermo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in Screen Sharing"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri in Condivisione schermo"
+          }
+        }
+      }
+    },
     "Apri nel Terminale": {
       "localizations": {
         "en": {

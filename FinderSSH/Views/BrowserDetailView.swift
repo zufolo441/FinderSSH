@@ -446,6 +446,7 @@ struct StatusBarView: View {
 struct WelcomeView: View {
     @EnvironmentObject private var model: BrowserModel
     @EnvironmentObject private var store: ConnectionStore
+    @ObservedObject private var screenSharing = ScreenSharing.shared
 
     private let columns = [GridItem(.adaptive(minimum: 150, maximum: 180), spacing: 12)]
 
@@ -486,21 +487,33 @@ struct WelcomeView: View {
                             }
                             .buttonStyle(.plain)
                             .overlay(alignment: .topTrailing) {
-                                Button {
-                                    model.openTerminal(for: profile)
-                                } label: {
-                                    Image(systemName: "apple.terminal")
-                                        .font(.system(size: 13))
-                                        .foregroundStyle(.secondary)
-                                        .padding(8)
-                                        .contentShape(Rectangle())
+                                HStack(spacing: 0) {
+                                    if screenSharing.isAvailable(profile.trimmedHost) {
+                                        ScreenSharingButton(host: profile.trimmedHost, user: profile.trimmedUser,
+                                                            size: 13, padding: 8)
+                                    }
+                                    Button {
+                                        model.openTerminal(for: profile)
+                                    } label: {
+                                        Image(systemName: "apple.terminal")
+                                            .font(.system(size: 13))
+                                            .foregroundStyle(.secondary)
+                                            .padding(8)
+                                            .contentShape(Rectangle())
+                                    }
+                                    .buttonStyle(.plain)
+                                    .help("Apri nel Terminale")
                                 }
-                                .buttonStyle(.plain)
-                                .help("Apri nel Terminale")
                             }
+                            .task(id: profile.trimmedHost) { screenSharing.check(profile.trimmedHost) }
                             .contextMenu {
                                 Button("Connetti") { model.connect(profile) }
                                 Button("Apri nel Terminale") { model.openTerminal(for: profile) }
+                                if screenSharing.isAvailable(profile.trimmedHost) {
+                                    Button("Apri in Condivisione schermo") {
+                                        screenSharing.open(host: profile.trimmedHost, user: profile.trimmedUser)
+                                    }
+                                }
                                 Divider()
                                 Button("Modifica…") { model.activeSheet = .editConnection(profile.id) }
                             }

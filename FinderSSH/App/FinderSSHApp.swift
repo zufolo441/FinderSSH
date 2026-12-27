@@ -36,6 +36,7 @@ enum ConnectionLogWindow {
 struct BrowserCommands: Commands {
     @FocusedObject private var model: BrowserModel?
     @Environment(\.openWindow) private var openWindow
+    @ObservedObject private var screenSharing = ScreenSharing.shared
 
     private var connected: Bool { model?.isConnected ?? false }
     private var hasSelection: Bool { !(model?.selection.isEmpty ?? true) }
@@ -138,6 +139,10 @@ struct BrowserCommands: Commands {
             Button("Apri shell SSH nel Terminale") { model?.openInTerminal() }
                 .keyboardShortcut("t", modifiers: [.command, .option])
                 .disabled(model?.profile == nil)
+            Button("Apri in Condivisione schermo") {
+                if let profile = model?.profile { screenSharing.open(host: profile.trimmedHost, user: profile.trimmedUser) }
+            }
+            .disabled(!(model?.profile.map { screenSharing.isAvailable($0.trimmedHost) } ?? false))
             Button("Disconnetti") { model?.disconnect() }
                 .keyboardShortcut("e", modifiers: .command)
                 .disabled(model?.connectionState == .disconnected || model == nil)

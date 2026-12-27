@@ -86,6 +86,7 @@ struct SidebarView: View {
                         .contextMenu {
                             Button("Salva come connessione…") { model.saveTemporaryConnection() }
                             Button("Apri nel Terminale") { model.openTerminal() }
+                            screenSharingMenuItem(host: profile.trimmedHost, user: profile.trimmedUser)
                             Button("Disconnetti") { model.disconnect() }
                         }
                 }
@@ -95,6 +96,7 @@ struct SidebarView: View {
                         .contextMenu {
                             Button("Connetti") { model.connect(profile) }
                             Button("Apri nel Terminale") { model.openTerminal(for: profile) }
+                            screenSharingMenuItem(host: profile.trimmedHost, user: profile.trimmedUser)
                             Button("Modifica…") { model.activeSheet = .editConnection(profile.id) }
                             if model.profile?.id == profile.id {
                                 Button("Disconnetti") { model.disconnect() }
@@ -113,6 +115,7 @@ struct SidebarView: View {
                             } else {
                                 Button("Connetti…") { model.activeSheet = .quickConnect(server) }
                             }
+                            screenSharingMenuItem(host: server.connectHost, user: nil)
                             Button("Copia indirizzo") {
                                 NSPasteboard.general.clearContents()
                                 NSPasteboard.general.setString(server.address, forType: .string)
@@ -130,6 +133,13 @@ struct SidebarView: View {
         }
         .listStyle(.sidebar)
         .onAppear { scanner.startIfNeeded() }
+    }
+
+    @ViewBuilder
+    private func screenSharingMenuItem(host: String, user: String?) -> some View {
+        if ScreenSharing.shared.isAvailable(host) {
+            Button("Apri in Condivisione schermo") { ScreenSharing.shared.open(host: host, user: user) }
+        }
     }
 
     /// Connessione salvata che punta allo stesso server (per nome o indirizzo e porta).
@@ -184,8 +194,21 @@ private struct NetworkSectionHeader: View {
 private struct NetworkServerRow: View {
     let server: DiscoveredServer
     let saved: Bool
+    @ObservedObject private var screenSharing = ScreenSharing.shared
 
     var body: some View {
+        HStack(spacing: 4) {
+            label
+            Spacer(minLength: 4)
+            if !server.isThisMac && screenSharing.isAvailable(server.connectHost) {
+                ScreenSharingButton(host: server.connectHost, user: nil, size: 11)
+            }
+        }
+        .help(help)
+        .task(id: server.connectHost) { if !server.isThisMac { screenSharing.check(server.connectHost) } }
+    }
+
+    private var label: some View {
         Label {
             VStack(alignment: .leading, spacing: 0) {
                 Text(server.displayName).lineLimit(1)
@@ -198,7 +221,6 @@ private struct NetworkServerRow: View {
             Image(systemName: server.isThisMac ? "desktopcomputer"
                   : server.isThunderbolt ? "bolt.fill" : (saved ? "server.rack" : "network"))
         }
-        .help(help)
     }
 
     private var subtitle: String {
@@ -222,6 +244,7 @@ private struct ServerRow: View {
     let profile: ConnectionProfile
     var temporary = false
     @EnvironmentObject private var model: BrowserModel
+    @ObservedObject private var screenSharing = ScreenSharing.shared
 
     private var isActive: Bool { model.profile?.id == profile.id }
 
@@ -233,6 +256,9 @@ private struct ServerRow: View {
                 Image(systemName: temporary ? "bolt.horizontal" : "server.rack")
             }
             Spacer(minLength: 4)
+            if screenSharing.isAvailable(profile.trimmedHost) {
+                ScreenSharingButton(host: profile.trimmedHost, user: profile.trimmedUser, size: 11)
+            }
             Button {
                 // Sul server connesso il Terminale si apre nella cartella che stai guardando.
                 if isActive && model.isConnected { model.openTerminal() } else { model.openTerminal(for: profile) }
@@ -259,5 +285,28 @@ private struct ServerRow: View {
         }
         .help(temporary ? String(localized: "\(profile.endpointDescription) – connessione estemporanea, non salvata")
                         : profile.endpointDescription)
+        .task(id: profile.trimmedHost) { screenSharing.check(profile.trimmedHost) }
+    }
+}
+
+/// Pulsante che apre l'app Condivisione schermo collegata all'host.
+struct ScreenSharingButton: View {
+    let host: String
+    let user: String?
+    var size: CGFloat = 11
+    var padding: CGFloat = 0
+
+    var body: some View {
+        Button {
+            ScreenSharing.shared.open(host: host, user: user)
+        } label: {
+            Image(systemName: "display")
+                .font(.system(size: size))
+                .foregroundStyle(.secondary)
+                .padding(padding)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help("Apri in Condivisione schermo")
     }
 }
