@@ -1346,22 +1346,6 @@
         }
       }
     },
-    "Comprami un caffè": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buy Me a Coffee"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Comprami un caffè"
-          }
-        }
-      }
-    },
     "Condivisione e permessi": {
       "localizations": {
         "en": {
@@ -3854,6 +3838,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "Offrimi un caffè": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy Me a Coffee"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offrimi un caffè"
           }
         }
       }

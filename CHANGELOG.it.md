@@ -14,7 +14,7 @@
   entro pochi secondi con un messaggio, invece di restare aperta con un elenco di file che non risponde più
 - Su macOS 14 l'app si chiudeva appena aperta la connessione, al momento di mostrare i file:
   l'apertura del canale SFTP usava una verifica dei tipi a esecuzione in corso che il runtime Swift di macOS 14 non sa fare
-- Nuova voce "Comprami un caffè" nel menu Aiuto, per sostenere lo sviluppo
+- Nuova voce "Offrimi un caffè" nel menu Aiuto, per sostenere lo sviluppo
 
 ### 0.47.14 (25/12/2026) - Terminale con un clic
 - Un pulsante Terminale accanto a ogni server nella barra laterale e sulle icone dei server nella schermata iniziale
