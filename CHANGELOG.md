@@ -2,6 +2,10 @@
 
 🇬🇧 English · [🇮🇹 Italiano](CHANGELOG.it.md)
 
+### 0.60.20 (2026-12-29) - Drop on the empty part of the list
+- In list view, files can be dropped on the empty area below the rows and between rows: they go to the
+  open folder (before, the drop was accepted only on a row or on the thin border of the window)
+
 ### 0.60.19 (2026-12-27) - Server services on the start screen
 - The server cards on the start screen show name and address, then a row of icons, one per service:
   files (SFTP), Terminal, and Screen Sharing and SMB when the server offers them; each opens with one click

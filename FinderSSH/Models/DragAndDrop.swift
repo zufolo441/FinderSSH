@@ -86,6 +86,11 @@ enum DropPayload: Transferable {
         }
     }
 
+    /// Per i rilasci ricevuti direttamente da AppKit (file promessi già scritti in una cartella temporanea).
+    static func received(_ file: URL) throws -> DropPayload {
+        try DropPayload(file: file, isOriginal: false)
+    }
+
     private init(file: URL, isOriginal: Bool) throws {
         if let drag = InternalDragMarker.read(file) {
             self = .remote(drag)

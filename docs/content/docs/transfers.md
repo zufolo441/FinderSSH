@@ -15,7 +15,8 @@ Folders are downloaded with all their contents.
 ## Upload
 
 - **Drag** files or folders from the Finder into the window: drop them on a folder to upload them there,
-  or on an empty area to upload them to the current folder.
+  or on an empty area to upload them to the current folder (in list view, since version 0.60.20, also below
+  the last row and between rows).
 - Or choose **Upload Files…** (⌘U).
 
 If items with the same name already exist, Finder SSH asks whether to **Replace** them,

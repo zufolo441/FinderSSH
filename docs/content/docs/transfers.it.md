@@ -15,7 +15,8 @@ Le cartelle vengono scaricate con tutto il contenuto.
 ## Caricare
 
 - **Trascina** file o cartelle dal Finder nella finestra: rilasciali su una cartella per caricarli lì,
-  oppure su uno spazio vuoto per caricarli nella cartella corrente.
+  oppure su uno spazio vuoto per caricarli nella cartella corrente (nella vista a elenco, dalla versione 0.60.20,
+  anche sotto l'ultima riga e tra una riga e l'altra).
 - Oppure scegli **Carica file…** (⌘U).
 
 Se esistono già elementi con lo stesso nome, Finder SSH chiede se **Sostituirli**,

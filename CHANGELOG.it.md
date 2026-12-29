@@ -2,6 +2,10 @@
 
 [🇬🇧 English](CHANGELOG.md) · 🇮🇹 Italiano
 
+### 0.60.20 (29/12/2026) - Rilascio nella parte vuota dell'elenco
+- Nella vista a elenco i file si possono rilasciare nella parte vuota sotto le righe e tra una riga e l'altra:
+  vanno nella cartella aperta (prima il rilascio veniva accettato solo su una riga o sulla sottile cornice della finestra)
+
 ### 0.60.19 (27/12/2026) - Servizi dei server nella schermata iniziale
 - Le schede dei server nella schermata iniziale mostrano nome e indirizzo, poi una riga di icone, una per servizio:
   file (SFTP), Terminale, e Condivisione schermo e SMB quando il server li offre; ognuna si apre con un clic

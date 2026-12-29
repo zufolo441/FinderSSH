@@ -133,6 +133,10 @@ struct FileListView: View {
             }
         }
         .tableStyle(.inset(alternatesRowBackgrounds: true))
+        // Rilascio nella parte vuota o tra le righe: va nella cartella aperta (SwiftUI lo rifiuterebbe).
+        .background(TableDropFallback { payloads in
+            model.handleDrop(payloads, into: model.currentPath)
+        })
         .contextMenu(forSelectionType: RemoteItem.ID.self) { ids in
             ItemContextMenu(ids: ids)
         } primaryAction: { ids in
